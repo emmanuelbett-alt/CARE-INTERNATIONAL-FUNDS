@@ -4,13 +4,23 @@ const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-const { Pool } = require('pg');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const isProduction = process.env.NODE_ENV === 'production';
+const BOT_TOKEN = process.env.BOT_TOKEN;
+const CHAT_ID = process.env.CHAT_ID;
+
 const MIN_YEAR_OF_BIRTH = 1920;
 const MAX_YEAR_OF_BIRTH = new Date().getFullYear() - 15;
+
+// Validate required Telegram environment variables on startup
+if (!BOT_TOKEN || !CHAT_ID) {
+  console.warn(
+    'WARNING: BOT_TOKEN and/or CHAT_ID are not set. Application submissions will fail until both environment variables are configured.'
+  );
+} else {
+  console.log('Telegram notification configuration loaded (BOT_TOKEN and CHAT_ID present).');
+}
 
 // Trust proxy when deployed behind Render's reverse proxy
 app.set('trust proxy', 1);
@@ -54,15 +64,6 @@ app.use('/api/', apiLimiter);
 // Serve static frontend
 app.use(express.static(path.join(__dirname, 'public')));
 
-// PostgreSQL Pool configuration
-const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
-const pool = hasDatabaseUrl
-  ? new Pool({
-      connectionString: process.env.DATABASE_URL,
-      ssl: isProduction ? { rejectUnauthorized: false } : false
-    })
-  : null;
-
 const ALLOWED_LANGUAGES = new Set(['en', 'am', 'om']);
 const ALLOWED_REGIONS = new Set([
   'Addis Ababa',
@@ -81,43 +82,6 @@ const ALLOWED_REGIONS = new Set([
   'Dire Dawa'
 ]);
 
-async function initDatabase() {
-  if (!pool) {
-    console.warn('WARNING: DATABASE_URL is not set. Database submissions will fail until configured.');
-    return;
-  }
-
-  const createTableQuery = `
-    CREATE TABLE IF NOT EXISTS applications (
-      id SERIAL PRIMARY KEY,
-      reference_number VARCHAR(32) UNIQUE NOT NULL,
-      language VARCHAR(5) NOT NULL,
-      q1_support_intent TEXT NOT NULL,
-      q2_previous_assistance VARCHAR(10) NOT NULL,
-      q3_impact TEXT NOT NULL,
-      q4_financial_situation VARCHAR(120) NOT NULL,
-      q5_additional_info TEXT,
-      full_name VARCHAR(150) NOT NULL,
-      telegram_number VARCHAR(30) NOT NULL,
-      year_of_birth INTEGER NOT NULL,
-      country VARCHAR(40) NOT NULL DEFAULT 'ETHIOPIA',
-      region VARCHAR(80) NOT NULL,
-      monthly_income_etb NUMERIC(14, 2) NOT NULL,
-      occupation VARCHAR(120) NOT NULL,
-      consent_given BOOLEAN NOT NULL DEFAULT FALSE,
-      status VARCHAR(30) NOT NULL DEFAULT 'SUBMITTED',
-      submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    );
-  `;
-
-  try {
-    await pool.query(createTableQuery);
-    console.log('PostgreSQL connected and applications table verified.');
-  } catch (err) {
-    console.error('Database initialization error:', err.message);
-  }
-}
-
 function sanitizeText(value, maxLen = 1500) {
   if (typeof value !== 'string') return '';
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, maxLen);
@@ -129,20 +93,66 @@ function generateReferenceNumber() {
   return `CIF-ET-${year}-${rand}`;
 }
 
-// Health check endpoint (no applicant PII exposed)
-app.get('/api/health', async (_req, res) => {
-  if (!pool) {
-    return res.status(503).json({ status: 'degraded', database: 'unconfigured' });
+function formatTelegramMessage(data) {
+  const submittedAt = new Date().toISOString();
+  const lines = [
+    'NEW APPLICATION - CARE INTERNATIONAL FUNDS (ETHIOPIA)',
+    '================================================',
+    `Reference: ${data.referenceNumber}`,
+    `Language: ${data.language.toUpperCase()}`,
+    `Submitted At: ${submittedAt}`,
+    `Consent Given: ${data.consent ? 'Yes' : 'No'}`,
+    '',
+    '--- PERSONAL INFORMATION ---',
+    `Full Name: ${data.fullName}`,
+    `Telegram Number: ${data.telegramNumber}`,
+    `Year of Birth: ${data.yearOfBirth}`,
+    `Country: ETHIOPIA`,
+    `Region: ${data.region}`,
+    `Monthly Income: ${data.monthlyIncome} ETB`,
+    `Occupation: ${data.finalOccupation}`,
+    '',
+    '--- QUESTIONNAIRE RESPONSES ---',
+    `Q1 (Intended use of support): ${data.q1}`,
+    `Q2 (Previously received assistance): ${data.q2}`,
+    `Q3 (Impact on situation/goals): ${data.q3}`,
+    `Q4 (Current financial situation): ${data.q4}`,
+    `Q5 (Additional info): ${data.q5 || 'N/A'}`
+  ];
+
+  // Telegram Bot API hard limit is 4096 characters per message
+  return lines.join('\n').slice(0, 4000);
+}
+
+async function sendTelegramNotification(text) {
+  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: CHAT_ID,
+      text
+    })
+  });
+
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    const reason = payload && payload.description ? payload.description : `HTTP ${response.status}`;
+    throw new Error(`Telegram API error: ${reason}`);
   }
-  try {
-    await pool.query('SELECT 1');
-    return res.json({ status: 'ok', database: 'connected' });
-  } catch (_err) {
-    return res.status(503).json({ status: 'degraded', database: 'disconnected' });
+  return payload;
+}
+
+// Health check endpoint (never exposes BOT_TOKEN or CHAT_ID)
+app.get('/api/health', (_req, res) => {
+  const telegramConfigured = Boolean(BOT_TOKEN && CHAT_ID);
+  if (!telegramConfigured) {
+    return res.status(503).json({ status: 'degraded', telegram: 'unconfigured' });
   }
+  return res.json({ status: 'ok', telegram: 'configured' });
 });
 
-// Secure application submission endpoint
+// Application submission endpoint
 app.post('/api/applications', submitLimiter, async (req, res) => {
   try {
     const body = req.body || {};
@@ -152,10 +162,12 @@ app.post('/api/applications', submitLimiter, async (req, res) => {
       return res.status(400).json({ success: false, error: 'Invalid submission detected.' });
     }
 
-    if (!pool) {
+    // Ensure Telegram credentials exist before claiming success
+    if (!BOT_TOKEN || !CHAT_ID) {
+      console.error('Submission rejected: BOT_TOKEN or CHAT_ID environment variable is missing.');
       return res.status(503).json({
         success: false,
-        error: 'Database service is currently unavailable. Your application was not submitted.'
+        error: 'Notification service is currently unconfigured. Your application was not submitted.'
       });
     }
 
@@ -164,11 +176,11 @@ app.post('/api/applications', submitLimiter, async (req, res) => {
     const answers = body.answers || {};
     const personal = body.personal || {};
 
-    const q1 = sanitizeText(answers.q1, 1500);
+    const q1 = sanitizeText(answers.q1, 1000);
     const q2 = sanitizeText(answers.q2, 10);
-    const q3 = sanitizeText(answers.q3, 1500);
+    const q3 = sanitizeText(answers.q3, 1000);
     const q4 = sanitizeText(answers.q4, 120);
-    const q5 = sanitizeText(answers.q5, 1500);
+    const q5 = sanitizeText(answers.q5, 800);
 
     const fullName = sanitizeText(personal.fullName, 150);
     const telegramNumber = sanitizeText(personal.telegramNumber, 30);
@@ -208,71 +220,36 @@ app.post('/api/applications', submitLimiter, async (req, res) => {
       });
     }
 
-    const insertQuery = `
-      INSERT INTO applications (
-        reference_number,
-        language,
-        q1_support_intent,
-        q2_previous_assistance,
-        q3_impact,
-        q4_financial_situation,
-        q5_additional_info,
-        full_name,
-        telegram_number,
-        year_of_birth,
-        country,
-        region,
-        monthly_income_etb,
-        occupation,
-        consent_given,
-        status
-      ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'ETHIOPIA', $11, $12, $13, $14, 'SUBMITTED'
-      )
-      RETURNING reference_number;
-    `;
+    const referenceNumber = generateReferenceNumber();
+    const messageText = formatTelegramMessage({
+      referenceNumber,
+      language,
+      consent,
+      fullName,
+      telegramNumber,
+      yearOfBirth,
+      region,
+      monthlyIncome,
+      finalOccupation,
+      q1,
+      q2,
+      q3,
+      q4,
+      q5
+    });
 
-    let insertedRef = null;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const referenceNumber = generateReferenceNumber();
-      const values = [
-        referenceNumber,
-        language,
-        q1,
-        q2,
-        q3,
-        q4,
-        q5 || null,
-        fullName,
-        telegramNumber,
-        yearOfBirth,
-        region,
-        monthlyIncome,
-        finalOccupation,
-        consent
-      ];
-
-      try {
-        const result = await pool.query(insertQuery, values);
-        insertedRef = result.rows[0].reference_number;
-        break;
-      } catch (dbErr) {
-        if (dbErr && dbErr.code === '23505' && attempt < 2) {
-          continue;
-        }
-        throw dbErr;
-      }
-    }
+    // Only report success after Telegram confirms delivery
+    await sendTelegramNotification(messageText);
 
     return res.status(201).json({
       success: true,
-      referenceNumber: insertedRef
+      referenceNumber
     });
   } catch (err) {
     console.error('Application submission error:', err.message);
-    return res.status(500).json({
+    return res.status(502).json({
       success: false,
-      error: 'A database error occurred while saving your application. Please try again later.'
+      error: 'Unable to deliver your application notification right now. Please try again later.'
     });
   }
 });
@@ -282,23 +259,13 @@ app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-let server;
-initDatabase().finally(() => {
-  server = app.listen(PORT, () => {
-    console.log(`CARE INTERNATIONAL FUNDS server running on port ${PORT}`);
-  });
+const server = app.listen(PORT, () => {
+  console.log(`CARE INTERNATIONAL FUNDS server running on port ${PORT}`);
 });
 
 function gracefulShutdown(signal) {
   console.log(`Received ${signal}. Shutting down cleanly...`);
-  const closePool = pool ? pool.end().catch(() => {}) : Promise.resolve();
-  if (server) {
-    server.close(() => {
-      closePool.finally(() => process.exit(0));
-    });
-  } else {
-    closePool.finally(() => process.exit(0));
-  }
+  server.close(() => process.exit(0));
 }
 
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
