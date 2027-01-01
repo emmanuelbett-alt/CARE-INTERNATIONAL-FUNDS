@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CARE INTERNATIONAL FUNDS – Ethiopia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --green-deep: #0b3d2e;
@@ -37,7 +34,7 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+      font-family: "Noto Sans Ethiopic", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-dark);
       background: var(--grey-bg);
       line-height: 1.6;
@@ -66,7 +63,7 @@
       max-width: 920px;
       text-align: center;
       color: var(--white);
-      animation: fadeUp 0.5s ease;
+      animation: fadeUp 0.45s ease;
     }
 
     .gate-badge {
@@ -74,7 +71,7 @@
       align-items: center;
       gap: 10px;
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(212, 160, 23, 0.5);
+      border: 1px solid rgba(212, 160, 23, 0.55);
       padding: 8px 18px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -94,10 +91,10 @@
     }
 
     .gate-subtitle {
-      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-size: clamp(1rem, 2vw, 1.18rem);
       color: #d7ebe3;
       margin-bottom: 36px;
-      max-width: 640px;
+      max-width: 680px;
       margin-inline: auto;
     }
 
@@ -110,13 +107,13 @@
     }
 
     .lang-card {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       color: var(--text-dark);
       border-radius: var(--radius);
       padding: 28px 22px;
       border: 2px solid transparent;
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -124,7 +121,7 @@
     }
 
     .lang-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--gold);
     }
 
@@ -217,8 +214,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.97);
       border-bottom: 1px solid var(--grey-border);
     }
 
@@ -230,6 +226,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
     }
 
     .brand {
@@ -308,10 +305,11 @@
     /* Hero */
     .hero {
       background:
-        linear-gradient(115deg, rgba(7, 41, 31, 0.92) 0%, rgba(11, 61, 46, 0.82) 55%, rgba(16, 124, 85, 0.72) 100%),
-        url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        radial-gradient(circle at 85% 20%, rgba(212, 160, 23, 0.22), transparent 45%),
+        linear-gradient(120deg, #06251c 0%, #0b3d2e 55%, #107c55 100%);
       color: var(--white);
       padding: 88px 20px 96px;
+      border-bottom: 4px solid var(--gold);
     }
 
     .hero-inner {
@@ -526,7 +524,7 @@
       border-radius: 18px;
       padding: 36px;
       box-shadow: var(--shadow-md);
-      animation: fadeUp 0.35s ease;
+      animation: fadeUp 0.3s ease;
     }
 
     .progress-wrap {
@@ -554,7 +552,7 @@
       height: 100%;
       background: linear-gradient(90deg, var(--green-emerald), var(--gold));
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
     .app-heading {
@@ -1157,712 +1155,742 @@
   </div>
 
   <script>
-    const MIN_AGE = 15;
-    const MAX_YEAR_OF_BIRTH = new Date().getFullYear() - MIN_AGE;
-    const MIN_YEAR_OF_BIRTH = 1920;
+    (function () {
+      const MIN_AGE = 15;
+      const MIN_YEAR_OF_BIRTH = 1920;
+      const MAX_YEAR_OF_BIRTH = new Date().getFullYear() - MIN_AGE;
 
-    // Modular country configuration (ready for future expansion to Kenya, Uganda, Rwanda, Tanzania, Burundi)
-    const ACTIVE_COUNTRY = {
-      code: 'ET',
-      name: { en: 'ETHIOPIA', am: 'ኢትዮጵያ', om: 'ITOOPHIYAA' },
-      currency: 'ETB',
-      regions: [
-        { id: 'Addis Ababa', en: 'Addis Ababa', am: 'አዲስ አበባ', om: 'Finfinnee / Addis Ababa' },
-        { id: 'Afar', en: 'Afar', am: 'አፋር', om: 'Afaar' },
-        { id: 'Amhara', en: 'Amhara', am: 'አማራ', om: 'Amaaraa' },
-        { id: 'Benishangul-Gumuz', en: 'Benishangul-Gumuz', am: 'ቤኒሻንጉል ጉሙዝ', om: 'Beenishaangul Gumuz' },
-        { id: 'Central Ethiopia', en: 'Central Ethiopia', am: 'ማዕከላዊ ኢትዮጵያ', om: 'Giddugaleessa Itoophiyaa' },
-        { id: 'Gambela', en: 'Gambela', am: 'ጋምቤላ', om: 'Gaambeellaa' },
-        { id: 'Harari', en: 'Harari', am: 'ሐረሪ', om: 'Hararii' },
-        { id: 'Oromia', en: 'Oromia', am: 'ኦሮሚያ', om: 'Oromiyaa' },
-        { id: 'Sidama', en: 'Sidama', am: 'ሲዳማ', om: 'Sidaamaa' },
-        { id: 'Somali', en: 'Somali', am: 'ሶማሌ', om: 'Somaalee' },
-        { id: 'South Ethiopia', en: 'South Ethiopia', am: 'ደቡብ ኢትዮጵያ', om: 'Kibba Itoophiyaa' },
-        { id: "South West Ethiopia Peoples' Region", en: "South West Ethiopia Peoples' Region", am: 'ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል', om: "Naannoo Ummattoota Kibba Lixa Itoophiyaa" },
-        { id: 'Tigray', en: 'Tigray', am: 'ትግራይ', om: 'Tigraay' },
-        { id: 'Dire Dawa', en: 'Dire Dawa', am: 'ድሬዳዋ', om: 'Dirree Dhawaa' }
-      ]
-    };
-
-    const OCCUPATIONS = [
-      { id: 'Self-employed', en: 'Self-employed', am: 'በግል የሚሰራ/የምትሰራ', om: 'Hojii dhuunfaa' },
-      { id: 'Government employee', en: 'Government employee', am: 'የመንግስት ሰራተኛ', om: 'Hojjetaa mootummaa' },
-      { id: 'Private-sector employee', en: 'Private-sector employee', am: 'የግል ድርጅት ሰራተኛ', om: 'Hojjetaa dhaabbata dhuunfaa' },
-      { id: 'Business owner', en: 'Business owner', am: 'የንግድ ባለቤት', om: 'Abbaa daldalaa' },
-      { id: 'Student', en: 'Student', am: 'ተማሪ', om: 'Barataa' },
-      { id: 'Farmer', en: 'Farmer', am: 'ገበሬ', om: 'Qonnaan bulaa' },
-      { id: 'Unemployed', en: 'Unemployed', am: 'ስራ አጥ', om: 'Hojii hin qabne' },
-      { id: 'Other', en: 'Other', am: 'ሌላ', om: 'Kan biroo' }
-    ];
-
-    const I18N = {
-      en: {
-        nav_home: 'Home', nav_about: 'About Us', nav_mission: 'Our Mission', nav_programs: 'Support Programs',
-        nav_how: 'How It Works', nav_contact: 'Contact Us',
-        hero_pill: 'ETHIOPIA • SUPPORT & AWARDS INITIATIVE',
-        hero_title: 'BUILDING A BETTER FUTURE, ONE OPPORTUNITY AT A TIME.',
-        hero_subtitle: 'Every opportunity begins with a step. Explore our support initiatives and learn how eligible individuals can apply for available assistance and award opportunities.',
-        btn_apply_now: 'APPLY NOW',
-        about_title: 'Empowering Communities With Transparency and Hope',
-        about_desc: 'CARE INTERNATIONAL FUNDS is a nonprofit support and awards initiative designed to guide eligible individuals in Ethiopia through available assistance opportunities and clear, fair application procedures.',
-        val1_title: 'Equal Opportunities', val1_desc: 'We provide a structured, accessible application process so individuals across Ethiopia can present their goals clearly and fairly.',
-        val2_title: 'Financial Empowerment', val2_desc: 'Our initiatives focus on helping applicants plan practical steps toward personal stability, education, and community growth.',
-        val3_title: 'Integrity & Trust', val3_desc: 'We never request passwords, banking PINs, OTP codes, or activation deposits as part of submitting an application.',
-        mission_title: 'A Promising Future Built on Community Development',
-        mission_desc: "We believe meaningful support begins with listening to people's needs, reviewing each application responsibly, and fostering long-term resilience across regions.",
-        prog1_title: 'Livelihood & Entrepreneurship', prog1_desc: 'Guidance for individuals aiming to start, stabilize, or expand small community-focused income activities.',
-        prog2_title: 'Education & Skill Growth', prog2_desc: 'Support pathways focused on learning, vocational training, and building future-ready capabilities.',
-        prog3_title: 'Community Resilience', prog3_desc: 'Assistance opportunities designed to help households overcome immediate challenges and plan ahead.',
-        how_title: 'Simple Five-Step Application Process', how_desc: 'Complete your application step by step in your preferred language.',
-        step1_title: 'Choose your language', step1_desc: 'Select English, Amharic, or Afaan Oromo.',
-        step2_title: 'Complete the questions', step2_desc: 'Answer five short questions one at a time.',
-        step3_title: 'Personal information', step3_desc: 'Provide your contact details, region, and background.',
-        step4_title: 'Review and submit', step4_desc: 'Verify your answers and provide consent.',
-        step5_title: 'Await assessment', step5_desc: 'Keep your reference number for future follow-up.',
-        commit_tag: 'Our Commitment', commit_title: 'Transparency, Responsible Assessment & Privacy',
-        commit_desc: 'All submitted applications are handled securely and evaluated solely on the information provided. Submitting an application does not guarantee qualification or an award.',
-        faq_tag: 'FAQ', faq_title: 'Frequently Asked Questions',
-        faq1_q: 'Is there a fee to submit an application?', faq1_a: 'No. Submitting an application is completely free. Never send passwords, OTPs, banking PINs, or activation deposits.',
-        faq2_q: 'Which country is currently supported?', faq2_a: 'This initial version is exclusively open to applicants residing in Ethiopia.',
-        faq3_q: 'Does submitting mean I have been awarded financial assistance?', faq3_a: 'No. Submission confirms that your application has been received for assessment. The relevant team will contact you if further clarification is needed.',
-        contact_title: 'Ready to Take the Next Step?', contact_desc: 'Begin your application online and keep your reference number safe after submission.',
-        footer_about: 'A nonprofit support and awards initiative initially serving applicants across Ethiopia with transparency and care.',
-        footer_links: 'Quick Links', footer_legal: 'Legal & Privacy', privacy_link: 'Privacy Policy', terms_link: 'Terms of Service', footer_note: 'Ethiopia (Version 1.0)',
-        privacy_notice: 'Your personal information is collected solely for reviewing your application and contacting you if additional clarification is required. It is stored securely and never exposed publicly.',
-        terms_notice: 'Submitting an application does not guarantee selection or financial assistance. All applicants must provide truthful information.',
-        btn_back: 'Back', btn_continue: 'Continue', btn_submit: 'Submit Application', btn_submitting: 'Submitting...',
-        btn_edit: 'Edit', btn_home: 'Return to Homepage', btn_close: 'Close',
-        step_label: 'Step {current} of {total}', q_label: 'Question {num} of {total}',
-        err_required: 'Please complete this field before continuing.',
-        err_personal: 'Please fill in all required personal information fields accurately.',
-        err_consent: 'You must agree to the privacy notice and consent before submitting.',
-        err_network: 'Could not reach the server. Please check your connection and try again.',
-        personal_title: 'Personal Information', personal_desc: 'Provide accurate details for your application record (Ethiopia only).',
-        lbl_name: 'Full Name *', lbl_telegram: 'Telegram Contact Number *', lbl_yob: 'Year of Birth *',
-        lbl_country: 'Country', lbl_region: 'Region *', lbl_region_ph: 'Select your region',
-        lbl_income: 'Monthly Income (ETB) *', lbl_occupation: 'Occupation / Job *', lbl_occ_ph: 'Select your occupation',
-        lbl_occ_other: 'Please specify your occupation *',
-        review_title: 'Review Your Application', review_desc: 'Please check all your information carefully before submitting.',
-        review_q_section: 'Questionnaire Answers', review_p_section: 'Personal Information',
-        consent_text: 'I confirm that the information I have provided is accurate to the best of my knowledge, and I consent to CARE INTERNATIONAL FUNDS processing my application data confidentially for assessment purposes.',
-        confirm_title: 'THANK YOU FOR YOUR APPLICATION!',
-        confirm_desc: 'Your application has been successfully submitted. The relevant team will review the information provided and contact you if additional information or clarification is required.',
-        confirm_ref_label: 'Application Reference Number',
-        confirm_note: 'Please save this reference number. Note that submitting an application does not guarantee qualification or an award.',
-        opt_yes: 'Yes', opt_no: 'No',
-        optional_hint: 'Optional — you may leave this blank or share additional context.'
-      },
-      am: {
-        nav_home: 'መነሻ', nav_about: 'ስለ እኛ', nav_mission: 'ተልዕኳችን', nav_programs: 'የድጋፍ መርሃ ግብሮች',
-        nav_how: 'እንዴት ይሰራል', nav_contact: 'ያግኙን',
-        hero_pill: 'ኢትዮጵያ • የድጋፍ እና ሽልማት ተነሳሽነት',
-        hero_title: 'የተሻለ ነገን መገንባት፣ በአንድ ጊዜ አንድ እድል።',
-        hero_subtitle: 'እያንዳንዱ እድል በአንድ እርምጃ ይጀምራል። የድጋፍ ተነሳሽነቶቻችንን ያስሱ እና ብቁ ግለሰቦች እንዴት ማመልከት እንደሚችሉ ይወቁ።',
-        btn_apply_now: 'አሁን ያመልክቱ',
-        about_title: 'ማህበረሰቦችን በግልጽነት እና በተስፋ ማብቃት',
-        about_desc: 'CARE INTERNATIONAL FUNDS በኢትዮጵያ የሚገኙ ብቁ ግለሰቦችን በድጋፍ እድሎች እና ግልጽ በሆነ የማመልከቻ ሂደት ለመምራት የተዘጋጀ ለትርፍ ያልተቋቋመ ተነሳሽነት ነው።',
-        val1_title: 'እኩል እድሎች', val1_desc: 'በኢትዮጵያ የሚገኙ ግለሰቦች ግባቸውን በግልጽ እና በፍትሃዊነት እንዲያቀርቡ የተደራጀ የማመልከቻ ሂደት እናቀርባለን።',
-        val2_title: 'የፋይናንስ ማብቃት', val2_desc: 'ተነሳሽነቶቻችን አመልካቾች ለግል መረጋጋት፣ ትምህርት እና የማህበረሰብ እድገት ተግባራዊ እርምጃዎችን እንዲያቅዱ ያግዛሉ።',
-        val3_title: 'ታማኝነት እና እምነት', val3_desc: 'የይለፍ ቃል፣ የባንክ ፒን፣ OTP ኮድ ወይም የማስነሻ ክፍያ በፍጹም አንጠይቅም።',
-        mission_title: 'በማህበረሰብ ልማት ላይ የተመሰረተ ተስፋ ሰጪ ወደፊት',
-        mission_desc: 'ትርጉም ያለው ድጋፍ የሚጀምረው የሰዎችን ፍላጎት በማዳመጥ እና እያንዳንዱን ማመልከቻ በሃላፊነት በመገምገም እንደሆነ እናምናለን።',
-        prog1_title: 'ኑሮ እና ስራ ፈጠራ', prog1_desc: 'አነስተኛ የገቢ ማስገኛ ስራዎችን ለመጀመር ወይም ለማስፋት ለሚፈልጉ ግለሰቦች መመሪያ።',
-        prog2_title: 'ትምህርት እና ክህሎት እድገት', prog2_desc: 'በትምህርት፣ በሙያ ስልጠና እና ለወደፊት ብቁ አቅም በመገንባት ላይ ያተኮሩ የድጋፍ መንገዶች።',
-        prog3_title: 'የማህበረሰብ ጥንካሬ', prog3_desc: 'ቤተሰቦች ፈታኝ ሁኔታዎችን እንዲቋቋሙ እና ለወደፊቱ እንዲያቅዱ የተዘጋጁ የድጋፍ እድሎች።',
-        how_title: 'ቀላል ባለ አምስት እርምጃ የማመልከቻ ሂደት', how_desc: 'በሚመርጡት ቋንቋ ማመልከቻዎን ደረጃ በደረጃ ይሙሉ።',
-        step1_title: 'ቋንቋዎን ይምረጡ', step1_desc: 'እንግሊዝኛ፣ አማርኛ ወይም አፋን ኦሮሞ ይምረጡ።',
-        step2_title: 'ጥያቄዎችን ይሙሉ', step2_desc: 'አምስት አጫጭር ጥያቄዎችን አንድ በአንድ ይመልሱ።',
-        step3_title: 'የግል መረጃ', step3_desc: 'የመገናኛ አድራሻዎን፣ ክልልዎን እና መረጃዎን ያቅርቡ።',
-        step4_title: 'ይገምግሙ እና ያስገቡ', step4_desc: 'መልሶችዎን ያረጋግጡ እና ፈቃድዎን ይስጡ።',
-        step5_title: 'ግምገማ ይጠብቁ', step5_desc: 'የማመልከቻ መለያ ቁጥርዎን ይያዙ።',
-        commit_tag: 'ቁርጠኝነታችን', commit_title: 'ግልጽነት፣ ሃላፊነት የተሞላበት ግምገማ እና ግላዊነት',
-        commit_desc: 'ሁሉም የቀረቡ ማመልከቻዎች በደህንነት ይያዛሉ። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
-        faq_tag: 'ተደጋጋሚ ጥያቄዎች', faq_title: 'በተደጋጋሚ የሚጠየቁ ጥያቄዎች',
-        faq1_q: 'ማመልከቻ ለማስገባት ክፍያ አለ?', faq1_a: 'አይ። ማመልከቻ ማስገባት ሙሉ በሙሉ ነፃ ነው።',
-        faq2_q: 'በአሁኑ ጊዜ የትኛው ሀገር ይደገፋል?', faq2_a: 'ይህ የመጀመሪያ ስሪት በኢትዮጵያ ለሚኖሩ አመልካቾች ብቻ ክፍት ነው።',
-        faq3_q: 'ማመልከት ድጋፍ እንዳገኘሁ ያረጋግጣል?', faq3_a: 'አይ። ማመልከቻዎ ለግምገማ መድረሱን ብቻ ያረጋግጣል።',
-        contact_title: 'ቀጣዩን እርምጃ ለመውሰድ ዝግጁ ነዎት?', contact_desc: 'ማመልከቻዎን በመስመር ላይ ይጀምሩ እና የመለያ ቁጥርዎን ይያዙ።',
-        footer_about: 'በኢትዮጵያ የሚገኙ አመልካቾችን በግልጽነት እና በእንክብካቤ የሚያገለግል ለትርፍ ያልተቋቋመ ተነሳሽነት።',
-        footer_links: 'ፈጣን አገናኞች', footer_legal: 'ህግ እና ግላዊነት', privacy_link: 'የግላዊነት ፖሊሲ', terms_link: 'የአገልግሎት ውል', footer_note: 'ኢትዮጵያ (ስሪት 1.0)',
-        privacy_notice: 'የግል መረጃዎ ማመልከቻዎን ለመገምገም እና አስፈላጊ ሆኖ ሲገኝ እርስዎን ለማግኘት ብቻ ይውላል።',
-        terms_notice: 'ማመልከቻ ማስገባት ሽልማት ወይም ድጋፍ ማግኘትን አያረጋግጥም።',
-        btn_back: 'ተመለስ', btn_continue: 'ቀጥል', btn_submit: 'ማመልከቻ አስገባ', btn_submitting: 'በማስገባት ላይ...',
-        btn_edit: 'አስተካክል', btn_home: 'ወደ መነሻ ገጽ ተመለስ', btn_close: 'ዝጋ',
-        step_label: 'እርምጃ {current} ከ {total}', q_label: 'ጥያቄ {num} ከ {total}',
-        err_required: 'እባክዎ ከመቀጠልዎ በፊት ይህን መስክ ይሙሉ።',
-        err_personal: 'እባክዎ ሁሉንም አስፈላጊ የግል መረጃ መስኮች በትክክል ይሙሉ።',
-        err_consent: 'ከማስገባትዎ በፊት በግላዊነት ማስታወቂያው መስማማት አለብዎት።',
-        err_network: 'ከሰርቨሩ ጋር መገናኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
-        personal_title: 'የግል መረጃ', personal_desc: 'ለማመልከቻዎ ትክክለኛ መረጃ ያቅርቡ (ኢትዮጵያ ብቻ)።',
-        lbl_name: 'ሙሉ ስም *', lbl_telegram: 'የቴሌግራም ስልክ ቁጥር *', lbl_yob: 'የትውልድ ዓመት *',
-        lbl_country: 'ሀገር', lbl_region: 'ክልል *', lbl_region_ph: 'ክልልዎን ይምረጡ',
-        lbl_income: 'ወርሃዊ ገቢ (ETB) *', lbl_occupation: 'ስራ / ሙያ *', lbl_occ_ph: 'ስራዎን ይምረጡ',
-        lbl_occ_other: 'እባክዎ ስራዎን ይግለጹ *',
-        review_title: 'ማመልከቻዎን ይገምግሙ', review_desc: 'ከማስገባትዎ በፊት መረጃዎን በጥንቃቄ ያረጋግጡ።',
-        review_q_section: 'የጥያቄዎች መልሶች', review_p_section: 'የግል መረጃ',
-        consent_text: 'ያቀረብኩት መረጃ ትክክል መሆኑን አረጋግጣለሁ፣ እና CARE INTERNATIONAL FUNDS መረጃዬን በሚስጥር ለግምገማ እንዲጠቀምበት እስማማለሁ።',
-        confirm_title: 'ስለ ማመልከቻዎ እናመሰግናለን!',
-        confirm_desc: 'ማመልከቻዎ በተሳካ ሁኔታ ገብቷል። የሚመለከተው ቡድን መረጃውን ገምግሞ ተጨማሪ ማብራሪያ ካስፈለገ ያገኝዎታል።',
-        confirm_ref_label: 'የማመልከቻ መለያ ቁጥር',
-        confirm_note: 'እባክዎ ይህንን መለያ ቁጥር ይያዙ። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
-        opt_yes: 'አዎ', opt_no: 'አይ',
-        optional_hint: 'አማራጭ — ባዶ መተው ወይም ተጨማሪ መረጃ መጻፍ ይችላሉ።'
-      },
-      om: {
-        nav_home: 'Fuula Duraa', nav_about: 'Waa’ee Keenya', nav_mission: 'Ergama Keenya', nav_programs: 'Sagantaalee Deeggarsaa',
-        nav_how: 'Akkamitti Hojjeta', nav_contact: 'Nu Quunnamaa',
-        hero_pill: 'ITOOPHIYAA • INISHATIIVII DEEGGARSAA FI BADHAASAA',
-        hero_title: 'BORU CAALUU IJAARUU, CARRAA TOKKOAN YEROO TOKKOTTI.',
-        hero_subtitle: 'Carraan hundi tarkaanfii tokkoon jalqaba. Sagantaalee deeggarsaa keenya ilaalaa, akkamitti akka iyyachuu dandeessan baraa.',
-        btn_apply_now: 'AMMA IYYADHAA',
-        about_title: 'Hawaasa Ifaafi Abdii Waliin Dandeessisuu',
-        about_desc: 'CARE INTERNATIONAL FUNDS inishatiivii bu’aa hin barbaanne kan Itoophiyaatti namoota ulaagaa guutan carraa deeggarsaa fi adeemsa iyyannoo ifaa ta’een qajeelchuudha.',
-        val1_title: 'Carraa Walqixa', val1_desc: 'Namoonni Itoophiyaa keessa jiran kaayyoo isaanii haala ifaa fi haqa qabeessaan akka dhiyeessaniif adeemsa qindaa’aa ni kennina.',
-        val2_title: 'Dandeettii Diinagdee', val2_desc: 'Inishatiiviin keenya iyyattoonni tasgabbii dhuunfaa, barnootaa fi guddina hawaasaatiif tarkaanfii qabatamaa akka karoorsan gargaara.',
-        val3_title: 'Amanamummaa', val3_desc: 'Jecha darbii, PIN baankii, koodii OTP yookiin kaffaltii jalqabaa gonkumaa hin gaafannu.',
-        mission_title: 'Misooma Hawaasaa Irratti Kan Hundaa’e',
-        mission_desc: 'Deeggarsi hiika qabu fedhii namootaa dhaggeeffachuu fi iyyannoo hunda itti gaafatamummaan madaaluudhaan jalqaba jennee amanna.',
-        prog1_title: 'Jireenyaafi Daldala', prog1_desc: 'Namoota hojii galii xixiqqaa jalqabuu yookiin babal’isuu barbaadaniif qajeelfama.',
-        prog2_title: 'Barnootaafi Ogummaa', prog2_desc: 'Karaalee deeggarsaa barnoota, leenjii ogummaa fi dandeettii boruuf qophaa’aa ijaaruu irratti xiyyeeffatan.',
-        prog3_title: 'Cimina Hawaasaa', prog3_desc: 'Carraa deeggarsaa maatiin rakkoo yeroo ammaa akka dandamatuu fi gara fuulduraa akka karoorsu gargaaran.',
-        how_title: 'Adeemsa Iyyannoo Tarkaanfii Shanii', how_desc: 'Iyyannoo keessan afaan filattaniin sadarkaa sadarkaan guutaa.',
-        step1_title: 'Afaan filadhaa', step1_desc: 'Ingiliffa, Amaariffa yookiin Afaan Oromoo filadhaa.',
-        step2_title: 'Gaaffilee guutaa', step2_desc: 'Gaaffilee gaggabaaboo shan tokko tokkoon deebisaa.',
-        step3_title: 'Odeeffannoo dhuunfaa', step3_desc: 'Teessoo quunnamtii, naannoo fi odeeffannoo keessan galchaa.',
-        step4_title: 'Ilaalaa galchaa', step4_desc: 'Deebii keessan mirkaneessaa hayyama kennaa.',
-        step5_title: 'Madaallii eegaa', step5_desc: 'Lakkoofsa wabii iyyannoo keessanii ol kaa’aa.',
-        commit_tag: 'Kutannoo Keenya', commit_title: 'Ifa, Madaallii Itti Gaafatamummaa Qabuu fi Iccitii',
-        commit_desc: 'Iyyannoon hundi nageenyaan qabamee madaalama. Iyyannoo galchuun badhaasa yookiin deeggarsa hin mirkaneessu.',
-        faq_tag: 'Gaaffilee Yeroo Baay’ee', faq_title: 'Gaaffilee Yeroo Baay’ee Gaafataman',
-        faq1_q: 'Iyyannoo galchuuf kaffaltiin ni jiraa?', faq1_a: 'Lakki. Iyyannoo galchuun guutummaatti bilisa.',
-        faq2_q: 'Biyyi yeroo ammaa deeggaramu kami?', faq2_a: 'Gosti jalqabaa kun iyyattoota Itoophiyaa keessa jiraatan qofaaf banaadha.',
-        faq3_q: 'Iyyachuun deeggarsa argachuu mirkaneessaa?', faq3_a: 'Lakki. Iyyannoon keessan madaalliif akka ga’e qofa mirkaneessa.',
-        contact_title: 'Tarkaanfii Itti Aanu Fudhachuuf Qophii Dhaa?', contact_desc: 'Iyyannoo keessan toora interneetiitiin jalqabaa.',
-        footer_about: 'Inishatiivii bu’aa hin barbaanne kan iyyattoota Itoophiyaa ifaafi kunuunsaan tajaajilu.',
-        footer_links: 'Geessituuwwan', footer_legal: 'Seeraafi Iccitii', privacy_link: 'Imaammata Iccitii', terms_link: 'Haala Tajaajilaa', footer_note: 'Itoophiyaa (Gosa 1.0)',
-        privacy_notice: 'Odeeffannoon keessan madaallii iyyannoo qofaaf iccitiin eegamee hojjetama.',
-        terms_notice: 'Iyyannoo galchuun filatamuu yookiin deeggarsa argachuu hin mirkaneessu.',
-        btn_back: 'Duubatti', btn_continue: 'Itti Fufi', btn_submit: 'Iyyannoo Galchi', btn_submitting: 'Galchaa jira...',
-        btn_edit: 'Gulaali', btn_home: 'Fuula Duraatti Deebi’i', btn_close: 'Cufi',
-        step_label: 'Tarkaanfii {current} / {total}', q_label: 'Gaaffii {num} / {total}',
-        err_required: 'Mee osoo itti hin fufin bakka kana guutaa.',
-        err_personal: 'Mee odeeffannoo dhuunfaa barbaachisaa hunda sirriitti guutaa.',
-        err_consent: 'Osoo hin galchin imaammata iccitii irratti walii galuu qabdu.',
-        err_network: 'Sarvaraan walquunnamuu hin dandeenye. Irra deebi’aa yaalaa.',
-        personal_title: 'Odeeffannoo Dhuunfaa', personal_desc: 'Odeeffannoo sirrii galchaa (Itoophiyaa qofa).',
-        lbl_name: 'Maqaa Guutuu *', lbl_telegram: 'Lakkoofsa Telegram *', lbl_yob: 'Bara Dhalootaa *',
-        lbl_country: 'Biyya', lbl_region: 'Naannoo *', lbl_region_ph: 'Naannoo keessan filadhaa',
-        lbl_income: 'Galii Ji’aa (ETB) *', lbl_occupation: 'Hojii / Ogummaa *', lbl_occ_ph: 'Hojii keessan filadhaa',
-        lbl_occ_other: 'Mee hojii keessan ibsaa *',
-        review_title: 'Iyyannoo Keessan Mirkaneessaa', review_desc: 'Osoo hin galchin odeeffannoo keessan of eeggannoon ilaalaa.',
-        review_q_section: 'Deebii Gaaffilee', review_p_section: 'Odeeffannoo Dhuunfaa',
-        consent_text: 'Odeeffannoon ani kenne sirrii ta’uu nan mirkaneessa; CARE INTERNATIONAL FUNDS madaalliif iccitiin akka fayyadamu nan hayyama.',
-        confirm_title: 'IYYANNOO KEESSANIIF GALATOOMAA!',
-        confirm_desc: 'Iyyannoon keessan milkaa’inaan galmeeffameera. Gareen dhimmi ilaallatu ilaalee odeeffannoo dabalataa yoo barbaachise isin quunnama.',
-        confirm_ref_label: 'Lakkoofsa Wabii Iyyannoo',
-        confirm_note: 'Mee lakkoofsa wabii kana ol kaa’aa. Iyyannoo galchuun badhaasa yookiin deeggarsa hin mirkaneessu.',
-        opt_yes: 'Eeyyee', opt_no: 'Lakki',
-        optional_hint: 'Filannoo — duwwaa dhiisuu yookiin yaada dabalataa barreessuu dandeessu.'
-      }
-    };
-
-    const QUESTIONNAIRE = [
-      {
-        id: 'q1',
-        type: 'textarea',
-        required: true,
-        text: {
-          en: 'What would you intend to do with the financial support if your application is successful?',
-          am: 'ማመልከቻዎ ተቀባይነት ካገኘ የፋይናንስ ድጋፉን ለምን ለማዋል አስበዋል?',
-          om: 'Iyyannoon keessan yoo milkaa’e deeggarsa maallaqaa maaliif oolchuuf karoorsitu?'
-        }
-      },
-      {
-        id: 'q2',
-        type: 'radio',
-        required: true,
-        text: {
-          en: 'Have you ever received financial assistance or an award from CARE INTERNATIONAL FUNDS before?',
-          am: 'ከዚህ በፊት ከ CARE INTERNATIONAL FUNDS የፋይናንስ ድጋፍ ወይም ሽልማት አግኝተው ያውቃሉ?',
-          om: 'Kanaan dura CARE INTERNATIONAL FUNDS irraa deeggarsa maallaqaa yookiin badhaasa argattanii beektuu?'
-        },
-        options: [
-          { value: 'Yes', key: 'opt_yes' },
-          { value: 'No', key: 'opt_no' }
+      const ACTIVE_COUNTRY = {
+        code: 'ET',
+        name: { en: 'ETHIOPIA', am: 'ኢትዮጵያ', om: 'ITOOPHIYAA' },
+        currency: 'ETB',
+        regions: [
+          { id: 'Addis Ababa', en: 'Addis Ababa', am: 'አዲስ አበባ', om: 'Finfinnee / Addis Ababa' },
+          { id: 'Afar', en: 'Afar', am: 'አፋር', om: 'Afaar' },
+          { id: 'Amhara', en: 'Amhara', am: 'አማራ', om: 'Amaaraa' },
+          { id: 'Benishangul-Gumuz', en: 'Benishangul-Gumuz', am: 'ቤኒሻንጉል ጉሙዝ', om: 'Beenishaangul Gumuz' },
+          { id: 'Central Ethiopia', en: 'Central Ethiopia', am: 'ማዕከላዊ ኢትዮጵያ', om: 'Giddugaleessa Itoophiyaa' },
+          { id: 'Gambela', en: 'Gambela', am: 'ጋምቤላ', om: 'Gaambeellaa' },
+          { id: 'Harari', en: 'Harari', am: 'ሐረሪ', om: 'Hararii' },
+          { id: 'Oromia', en: 'Oromia', am: 'ኦሮሚያ', om: 'Oromiyaa' },
+          { id: 'Sidama', en: 'Sidama', am: 'ሲዳማ', om: 'Sidaamaa' },
+          { id: 'Somali', en: 'Somali', am: 'ሶማሌ', om: 'Somaalee' },
+          { id: 'South Ethiopia', en: 'South Ethiopia', am: 'ደቡብ ኢትዮጵያ', om: 'Kibba Itoophiyaa' },
+          { id: "South West Ethiopia Peoples' Region", en: "South West Ethiopia Peoples' Region", am: 'ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል', om: 'Naannoo Ummattoota Kibba Lixa Itoophiyaa' },
+          { id: 'Tigray', en: 'Tigray', am: 'ትግራይ', om: 'Tigraay' },
+          { id: 'Dire Dawa', en: 'Dire Dawa', am: 'ድሬዳዋ', om: 'Dirree Dhawaa' }
         ]
-      },
-      {
-        id: 'q3',
-        type: 'textarea',
-        required: true,
-        text: {
-          en: 'How would receiving this support improve your current situation or contribute to your future goals?',
-          am: 'ይህንን ድጋፍ ማግኘት አሁን ያሉበትን ሁኔታ እንዴት ያሻሽላል ወይም ለወደፊት ግቦችዎ እንዴት አስተዋጽኦ ያደርጋል?',
-          om: 'Deeggarsa kana argachuun haala keessan ammaa akkamitti fooyyessa yookiin kaayyoo boruutiif akkamitti gumaacha?'
-        }
-      },
-      {
-        id: 'q4',
-        type: 'radio',
-        required: true,
-        text: {
-          en: 'How would you describe your current financial situation?',
-          am: 'አሁን ያለዎትን የፋይናንስ ሁኔታ እንዴት ይገልጹታል?',
-          om: 'Haala diinagdee keessan ammaa akkamitti ibsitu?'
-        },
-        options: [
-          { value: 'Struggling to meet basic needs', label: { en: 'Struggling to meet basic needs', am: 'መሰረታዊ ፍላጎቶችን ለማሟላት እየተቸገርኩ ነው', om: 'Fedhii bu’uuraa guuttachuuf rakkachaan jira' } },
-          { value: 'Managing basic needs only', label: { en: 'Managing basic needs only', am: 'መሰረታዊ ፍላጎቶችን ብቻ እያሟላሁ ነው', om: 'Fedhii bu’uuraa qofa guuttachaan jira' } },
-          { value: 'Stable but need support to grow', label: { en: 'Stable but need support to grow', am: 'የተረጋጋ ነገር ግን ለማደግ ድጋፍ ያስፈልገኛል', om: 'Tasgabbaa’aa garuu guddachuuf deeggarsa barbaada' } },
-          { value: 'Temporarily affected by hardship', label: { en: 'Temporarily affected by hardship', am: 'በጊዜያዊ ችግር ተጎድቻለሁ', om: 'Yeroof rakkoon na mudateera' } }
-        ]
-      },
-      {
-        id: 'q5',
-        type: 'textarea',
-        required: false,
-        text: {
-          en: 'Is there anything else you would like the organization to know when reviewing your application?',
-          am: 'ማመልከቻዎ በሚገመገምበት ጊዜ ድርጅቱ እንዲያውቀው የሚፈልጉት ተጨማሪ ነገር አለ?',
-          om: 'Yeroo iyyannoon keessan ilaalamu dhaabbatichi akka beeku kan barbaaddan wanti biraan jiraa?'
-        }
-      }
-    ];
-
-    const state = {
-      lang: 'en',
-      step: 0,
-      answers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
-      personal: {
-        fullName: '',
-        telegramNumber: '',
-        yearOfBirth: '',
-        country: 'ETHIOPIA',
-        region: '',
-        monthlyIncome: '',
-        occupation: '',
-        occupationOther: ''
-      },
-      consent: false,
-      honeypot: '',
-      referenceNumber: ''
-    };
-
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function applyTranslations() {
-      document.documentElement.lang = state.lang;
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        el.textContent = t(el.getAttribute('data-i18n'));
-      });
-      const switcher = document.getElementById('lang-switcher');
-      if (switcher) switcher.value = state.lang;
-      const closeBtn = document.getElementById('legal-modal-close');
-      if (closeBtn) closeBtn.textContent = t('btn_close');
-      if (!document.getElementById('application-view').classList.contains('hidden')) {
-        renderAppStep();
-      }
-    }
-
-    function selectLanguage(lang) {
-      state.lang = I18N[lang] ? lang : 'en';
-      try {
-        sessionStorage.setItem('cif_lang', state.lang);
-      } catch (_e) {
-        // Ignore storage restrictions in private browsing
-      }
-      document.getElementById('language-gate').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      applyTranslations();
-      window.scrollTo(0, 0);
-    }
-
-    function showHomepage() {
-      document.getElementById('application-view').classList.add('hidden');
-      document.getElementById('homepage-view').classList.remove('hidden');
-      document.getElementById('nav-links').classList.remove('open');
-    }
-
-    function startApplication() {
-      document.getElementById('homepage-view').classList.add('hidden');
-      document.getElementById('application-view').classList.remove('hidden');
-      document.getElementById('nav-links').classList.remove('open');
-      if (state.step === 7) {
-        state.step = 0;
-        state.answers = { q1: '', q2: '', q3: '', q4: '', q5: '' };
-        state.consent = false;
-      }
-      renderAppStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openLegalModal(type) {
-      const modal = document.getElementById('legal-modal');
-      document.getElementById('legal-modal-title').textContent =
-        type === 'terms' ? t('terms_link') : t('privacy_link');
-      document.getElementById('legal-modal-body').textContent =
-        type === 'terms' ? t('terms_notice') : t('privacy_notice');
-      modal.classList.remove('hidden');
-    }
-
-    function closeLegalModal() {
-      document.getElementById('legal-modal').classList.add('hidden');
-    }
-
-    function showError(msg) {
-      const box = document.getElementById('app-error');
-      if (!msg) {
-        box.classList.add('hidden');
-        box.textContent = '';
-      } else {
-        box.textContent = msg;
-        box.classList.remove('hidden');
-      }
-    }
-
-    function renderAppStep() {
-      showError('');
-      const totalSteps = QUESTIONNAIRE.length + 2;
-      const displayStep = Math.min(state.step + 1, totalSteps);
-      const pct = state.step === 7 ? 100 : Math.round((displayStep / totalSteps) * 100);
-
-      document.getElementById('progress-label').textContent =
-        state.step === 7
-          ? t('confirm_title')
-          : t('step_label').replace('{current}', displayStep).replace('{total}', totalSteps);
-      document.getElementById('progress-percent').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-
-      const container = document.getElementById('app-step-content');
-
-      if (state.step < QUESTIONNAIRE.length) {
-        const q = QUESTIONNAIRE[state.step];
-        const qHeading = q.text[state.lang] || q.text.en;
-        const currentVal = state.answers[q.id] || '';
-        let fieldHtml = '';
-
-        if (q.type === 'textarea') {
-          fieldHtml = `
-            <div class="form-group">
-              <textarea id="q-input" class="form-control" maxlength="1500" placeholder="${q.required ? '' : escapeHtml(t('optional_hint'))}">${escapeHtml(currentVal)}</textarea>
-            </div>`;
-        } else if (q.type === 'radio') {
-          fieldHtml = `<div class="radio-group">` + q.options.map((opt) => {
-            const label = opt.key ? t(opt.key) : (opt.label[state.lang] || opt.label.en);
-            const checked = currentVal === opt.value ? 'checked' : '';
-            const selectedCls = currentVal === opt.value ? 'selected' : '';
-            return `
-              <label class="radio-option ${selectedCls}">
-                <input type="radio" name="q-radio" value="${escapeHtml(opt.value)}" ${checked} />
-                <span>${escapeHtml(label)}</span>
-              </label>`;
-          }).join('') + `</div>`;
-        }
-
-        container.innerHTML = `
-          <div style="color:var(--green-emerald);font-weight:700;font-size:0.88rem;margin-bottom:6px;">
-            ${t('q_label').replace('{num}', state.step + 1).replace('{total}', QUESTIONNAIRE.length)}
-          </div>
-          <h2 class="app-heading">${escapeHtml(qHeading)}</h2>
-          <p class="app-desc">${q.required ? '' : escapeHtml(t('optional_hint'))}</p>
-          ${fieldHtml}
-          <div class="form-actions">
-            <button type="button" class="btn btn-outline" id="btn-back">${t('btn_back')}</button>
-            <button type="button" class="btn btn-primary" id="btn-next-q">${t('btn_continue')}</button>
-          </div>`;
-
-        container.querySelectorAll('input[name="q-radio"]').forEach((input) => {
-          input.addEventListener('change', () => {
-            container.querySelectorAll('.radio-option').forEach((el) => el.classList.remove('selected'));
-            input.closest('.radio-option').classList.add('selected');
-          });
-        });
-
-        document.getElementById('btn-back').addEventListener('click', goBack);
-        document.getElementById('btn-next-q').addEventListener('click', nextFromQuestion);
-        return;
-      }
-
-      if (state.step === QUESTIONNAIRE.length) {
-        const regionOptions = ACTIVE_COUNTRY.regions.map((r) => {
-          const sel = state.personal.region === r.id ? 'selected' : '';
-          return `<option value="${escapeHtml(r.id)}" ${sel}>${escapeHtml(r[state.lang] || r.en)}</option>`;
-        }).join('');
-
-        const occOptions = OCCUPATIONS.map((o) => {
-          const sel = state.personal.occupation === o.id ? 'selected' : '';
-          return `<option value="${escapeHtml(o.id)}" ${sel}>${escapeHtml(o[state.lang] || o.en)}</option>`;
-        }).join('');
-
-        const showOther = state.personal.occupation === 'Other' ? '' : 'hidden';
-
-        container.innerHTML = `
-          <h2 class="app-heading">${t('personal_title')}</h2>
-          <p class="app-desc">${t('personal_desc')}</p>
-          <div class="form-group">
-            <label class="form-label" for="p-name">${t('lbl_name')}</label>
-            <input id="p-name" class="form-control" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(state.personal.fullName)}" />
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label" for="p-telegram">${t('lbl_telegram')}</label>
-              <input id="p-telegram" class="form-control" type="tel" maxlength="25" autocomplete="tel" placeholder="+2519..." value="${escapeHtml(state.personal.telegramNumber)}" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="p-yob">${t('lbl_yob')}</label>
-              <input id="p-yob" class="form-control" type="number" min="${MIN_YEAR_OF_BIRTH}" max="${MAX_YEAR_OF_BIRTH}" placeholder="1995" value="${escapeHtml(state.personal.yearOfBirth)}" />
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label" for="p-country">${t('lbl_country')}</label>
-              <input id="p-country" class="form-control" type="text" readonly value="${escapeHtml(ACTIVE_COUNTRY.name[state.lang] || 'ETHIOPIA')}" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="p-region">${t('lbl_region')}</label>
-              <select id="p-region" class="form-control">
-                <option value="">${t('lbl_region_ph')}</option>
-                ${regionOptions}
-              </select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label" for="p-income">${t('lbl_income')}</label>
-              <input id="p-income" class="form-control" type="number" min="0" step="1" value="${escapeHtml(state.personal.monthlyIncome)}" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="p-occ">${t('lbl_occupation')}</label>
-              <select id="p-occ" class="form-control">
-                <option value="">${t('lbl_occ_ph')}</option>
-                ${occOptions}
-              </select>
-            </div>
-          </div>
-          <div id="occ-other-wrap" class="form-group ${showOther}">
-            <label class="form-label" for="p-occ-other">${t('lbl_occ_other')}</label>
-            <input id="p-occ-other" class="form-control" type="text" maxlength="100" value="${escapeHtml(state.personal.occupationOther)}" />
-          </div>
-          <input type="text" id="hp-website" class="hp-field" tabindex="-1" autocomplete="off" value="${escapeHtml(state.honeypot)}" />
-          <div class="form-actions">
-            <button type="button" class="btn btn-outline" id="btn-back">${t('btn_back')}</button>
-            <button type="button" class="btn btn-primary" id="btn-next-p">${t('btn_continue')}</button>
-          </div>`;
-
-        document.getElementById('p-occ').addEventListener('change', (e) => {
-          const wrap = document.getElementById('occ-other-wrap');
-          if (e.target.value === 'Other') wrap.classList.remove('hidden');
-          else wrap.classList.add('hidden');
-        });
-        document.getElementById('btn-back').addEventListener('click', goBack);
-        document.getElementById('btn-next-p').addEventListener('click', nextFromPersonal);
-        return;
-      }
-
-      if (state.step === QUESTIONNAIRE.length + 1) {
-        const qItems = QUESTIONNAIRE.map((q) => {
-          const val = state.answers[q.id] || '—';
-          return `
-            <div class="review-item">
-              <div class="review-label">${escapeHtml(q.text[state.lang] || q.text.en)}</div>
-              <div class="review-val">${escapeHtml(val)}</div>
-            </div>`;
-        }).join('');
-
-        const finalOcc = state.personal.occupation === 'Other'
-          ? state.personal.occupationOther
-          : state.personal.occupation;
-
-        container.innerHTML = `
-          <h2 class="app-heading">${t('review_title')}</h2>
-          <p class="app-desc">${t('review_desc')}</p>
-          <div class="review-section">
-            <div class="review-section-header">
-              <h3>${t('review_q_section')}</h3>
-              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-q-btn">${t('btn_edit')}</button>
-            </div>
-            ${qItems}
-          </div>
-          <div class="review-section">
-            <div class="review-section-header">
-              <h3>${t('review_p_section')}</h3>
-              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-p-btn">${t('btn_edit')}</button>
-            </div>
-            <div class="review-item"><div class="review-label">${t('lbl_name')}</div><div class="review-val">${escapeHtml(state.personal.fullName)}</div></div>
-            <div class="review-item"><div class="review-label">${t('lbl_telegram')}</div><div class="review-val">${escapeHtml(state.personal.telegramNumber)}</div></div>
-            <div class="review-item"><div class="review-label">${t('lbl_yob')}</div><div class="review-val">${escapeHtml(state.personal.yearOfBirth)}</div></div>
-            <div class="review-item"><div class="review-label">${t('lbl_country')}</div><div class="review-val">ETHIOPIA</div></div>
-            <div class="review-item"><div class="review-label">${t('lbl_region')}</div><div class="review-val">${escapeHtml(state.personal.region)}</div></div>
-            <div class="review-item"><div class="review-label">${t('lbl_income')}</div><div class="review-val">${escapeHtml(state.personal.monthlyIncome)} ETB</div></div>
-            <div class="review-item"><div class="review-label">${t('lbl_occupation')}</div><div class="review-val">${escapeHtml(finalOcc)}</div></div>
-          </div>
-          <label class="consent-box">
-            <input type="checkbox" id="consent-check" ${state.consent ? 'checked' : ''} />
-            <span style="font-size:0.92rem;color:var(--text-dark);">${t('consent_text')}</span>
-          </label>
-          <div class="form-actions">
-            <button type="button" class="btn btn-outline" id="btn-back">${t('btn_back')}</button>
-            <button type="button" id="submit-btn" class="btn btn-gold">${t('btn_submit')}</button>
-          </div>`;
-
-        document.getElementById('edit-q-btn').addEventListener('click', () => {
-          state.step = 0;
-          renderAppStep();
-        });
-        document.getElementById('edit-p-btn').addEventListener('click', () => {
-          state.step = QUESTIONNAIRE.length;
-          renderAppStep();
-        });
-        document.getElementById('consent-check').addEventListener('change', (e) => {
-          state.consent = e.target.checked;
-        });
-        document.getElementById('btn-back').addEventListener('click', goBack);
-        document.getElementById('submit-btn').addEventListener('click', submitApplication);
-        return;
-      }
-
-      if (state.step === 7) {
-        container.innerHTML = `
-          <div class="confirm-box">
-            <div class="confirm-icon">✓</div>
-            <h2 class="app-heading">${t('confirm_title')}</h2>
-            <p class="app-desc">${t('confirm_desc')}</p>
-            <div style="font-size:0.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">${t('confirm_ref_label')}</div>
-            <div class="ref-pill">${escapeHtml(state.referenceNumber)}</div>
-            <p class="app-desc" style="max-width:540px;margin:10px auto 28px;">${t('confirm_note')}</p>
-            <button type="button" class="btn btn-primary btn-lg" id="btn-home-confirm">${t('btn_home')}</button>
-          </div>`;
-        document.getElementById('btn-home-confirm').addEventListener('click', () => {
-          showHomepage();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-    }
-
-    function goBack() {
-      if (state.step === 0) {
-        showHomepage();
-      } else {
-        state.step -= 1;
-        renderAppStep();
-      }
-    }
-
-    function nextFromQuestion() {
-      const q = QUESTIONNAIRE[state.step];
-      let val = '';
-      if (q.type === 'textarea') {
-        const input = document.getElementById('q-input');
-        val = input ? input.value.trim() : '';
-      } else if (q.type === 'radio') {
-        const checked = document.querySelector('input[name="q-radio"]:checked');
-        val = checked ? checked.value : '';
-      }
-
-      if (q.required && !val) {
-        showError(t('err_required'));
-        return;
-      }
-
-      state.answers[q.id] = val;
-      state.step += 1;
-      renderAppStep();
-    }
-
-    function nextFromPersonal() {
-      const fullName = document.getElementById('p-name').value.trim();
-      const telegramNumber = document.getElementById('p-telegram').value.trim();
-      const yearOfBirth = document.getElementById('p-yob').value.trim();
-      const region = document.getElementById('p-region').value.trim();
-      const monthlyIncome = document.getElementById('p-income').value.trim();
-      const occupation = document.getElementById('p-occ').value.trim();
-      const otherEl = document.getElementById('p-occ-other');
-      const occupationOther = otherEl ? otherEl.value.trim() : '';
-      const hpEl = document.getElementById('hp-website');
-      state.honeypot = hpEl ? hpEl.value : '';
-
-      const yobNum = Number(yearOfBirth);
-      const incNum = Number(monthlyIncome);
-
-      if (
-        !fullName ||
-        telegramNumber.length < 7 ||
-        !yearOfBirth || !Number.isInteger(yobNum) || yobNum < MIN_YEAR_OF_BIRTH || yobNum > MAX_YEAR_OF_BIRTH ||
-        !region ||
-        monthlyIncome === '' || !Number.isFinite(incNum) || incNum < 0 ||
-        !occupation ||
-        (occupation === 'Other' && !occupationOther)
-      ) {
-        showError(t('err_personal'));
-        return;
-      }
-
-      state.personal = {
-        fullName,
-        telegramNumber,
-        yearOfBirth: yobNum,
-        country: 'ETHIOPIA',
-        region,
-        monthlyIncome: incNum,
-        occupation,
-        occupationOther
       };
 
-      state.step += 1;
-      renderAppStep();
-    }
+      const OCCUPATIONS = [
+        { id: 'Self-employed', en: 'Self-employed', am: 'በግል የሚሰራ/የምትሰራ', om: 'Hojii dhuunfaa' },
+        { id: 'Government employee', en: 'Government employee', am: 'የመንግስት ሰራተኛ', om: 'Hojjetaa mootummaa' },
+        { id: 'Private-sector employee', en: 'Private-sector employee', am: 'የግል ድርጅት ሰራተኛ', om: 'Hojjetaa dhaabbata dhuunfaa' },
+        { id: 'Business owner', en: 'Business owner', am: 'የንግድ ባለቤት', om: 'Abbaa daldalaa' },
+        { id: 'Student', en: 'Student', am: 'ተማሪ', om: 'Barataa' },
+        { id: 'Farmer', en: 'Farmer', am: 'ገበሬ', om: 'Qonnaan bulaa' },
+        { id: 'Unemployed', en: 'Unemployed', am: 'ስራ አጥ', om: 'Hojii hin qabne' },
+        { id: 'Other', en: 'Other', am: 'ሌላ', om: 'Kan biroo' }
+      ];
 
-    async function submitApplication() {
-      if (!state.consent) {
-        showError(t('err_consent'));
-        return;
+      const I18N = {
+        en: {
+          nav_home: 'Home', nav_about: 'About Us', nav_mission: 'Our Mission', nav_programs: 'Support Programs',
+          nav_how: 'How It Works', nav_contact: 'Contact Us',
+          hero_pill: 'ETHIOPIA • SUPPORT & AWARDS INITIATIVE',
+          hero_title: 'BUILDING A BETTER FUTURE, ONE OPPORTUNITY AT A TIME.',
+          hero_subtitle: 'Every opportunity begins with a step. Explore our support initiatives and learn how eligible individuals can apply for available assistance and award opportunities.',
+          btn_apply_now: 'APPLY NOW',
+          about_title: 'Empowering Communities With Transparency and Hope',
+          about_desc: 'CARE INTERNATIONAL FUNDS is a nonprofit support and awards initiative designed to guide eligible individuals in Ethiopia through available assistance opportunities and clear, fair application procedures.',
+          val1_title: 'Equal Opportunities', val1_desc: 'We provide a structured, accessible application process so individuals across Ethiopia can present their goals clearly and fairly.',
+          val2_title: 'Financial Empowerment', val2_desc: 'Our initiatives focus on helping applicants plan practical steps toward personal stability, education, and community growth.',
+          val3_title: 'Integrity & Trust', val3_desc: 'We never request passwords, banking PINs, OTP codes, or activation deposits as part of submitting an application.',
+          mission_title: 'A Promising Future Built on Community Development',
+          mission_desc: "We believe meaningful support begins with listening to people's needs, reviewing each application responsibly, and fostering long-term resilience across regions.",
+          prog1_title: 'Livelihood & Entrepreneurship', prog1_desc: 'Guidance for individuals aiming to start, stabilize, or expand small community-focused income activities.',
+          prog2_title: 'Education & Skill Growth', prog2_desc: 'Support pathways focused on learning, vocational training, and building future-ready capabilities.',
+          prog3_title: 'Community Resilience', prog3_desc: 'Assistance opportunities designed to help households overcome immediate challenges and plan ahead.',
+          how_title: 'Simple Five-Step Application Process', how_desc: 'Complete your application step by step in your preferred language.',
+          step1_title: 'Choose your language', step1_desc: 'Select English, Amharic, or Afaan Oromo.',
+          step2_title: 'Complete the questions', step2_desc: 'Answer five short questions one at a time.',
+          step3_title: 'Personal information', step3_desc: 'Provide your contact details, region, and background.',
+          step4_title: 'Review and submit', step4_desc: 'Verify your answers and provide consent.',
+          step5_title: 'Await assessment', step5_desc: 'Keep your reference number for future follow-up.',
+          commit_tag: 'Our Commitment', commit_title: 'Transparency, Responsible Assessment & Privacy',
+          commit_desc: 'All submitted applications are handled securely and evaluated solely on the information provided. Submitting an application does not guarantee qualification or an award.',
+          faq_tag: 'FAQ', faq_title: 'Frequently Asked Questions',
+          faq1_q: 'Is there a fee to submit an application?', faq1_a: 'No. Submitting an application is completely free. Never send passwords, OTPs, banking PINs, or activation deposits.',
+          faq2_q: 'Which country is currently supported?', faq2_a: 'This initial version is exclusively open to applicants residing in Ethiopia.',
+          faq3_q: 'Does submitting mean I have been awarded financial assistance?', faq3_a: 'No. Submission confirms that your application has been received for assessment. The relevant team will contact you if further clarification is needed.',
+          contact_title: 'Ready to Take the Next Step?', contact_desc: 'Begin your application online and keep your reference number safe after submission.',
+          footer_about: 'A nonprofit support and awards initiative initially serving applicants across Ethiopia with transparency and care.',
+          footer_links: 'Quick Links', footer_legal: 'Legal & Privacy', privacy_link: 'Privacy Policy', terms_link: 'Terms of Service', footer_note: 'Ethiopia (Version 1.0)',
+          privacy_notice: 'Your personal information is collected solely for reviewing your application and contacting you if additional clarification is required. It is stored securely and never exposed publicly.',
+          terms_notice: 'Submitting an application does not guarantee selection or financial assistance. All applicants must provide truthful information.',
+          btn_back: 'Back', btn_continue: 'Continue', btn_submit: 'Submit Application', btn_submitting: 'Submitting...',
+          btn_edit: 'Edit', btn_home: 'Return to Homepage', btn_close: 'Close',
+          step_label: 'Step {current} of {total}', q_label: 'Question {num} of {total}',
+          err_required: 'Please complete this field before continuing.',
+          err_personal: 'Please fill in all required personal information fields accurately.',
+          err_consent: 'You must agree to the privacy notice and consent before submitting.',
+          err_network: 'Could not reach the server. Please check your connection and try again.',
+          personal_title: 'Personal Information', personal_desc: 'Provide accurate details for your application record (Ethiopia only).',
+          lbl_name: 'Full Name *', lbl_telegram: 'Telegram Contact Number *', lbl_yob: 'Year of Birth *',
+          lbl_country: 'Country', lbl_region: 'Region *', lbl_region_ph: 'Select your region',
+          lbl_income: 'Monthly Income (ETB) *', lbl_occupation: 'Occupation / Job *', lbl_occ_ph: 'Select your occupation',
+          lbl_occ_other: 'Please specify your occupation *',
+          review_title: 'Review Your Application', review_desc: 'Please check all your information carefully before submitting.',
+          review_q_section: 'Questionnaire Answers', review_p_section: 'Personal Information',
+          consent_text: 'I confirm that the information I have provided is accurate to the best of my knowledge, and I consent to CARE INTERNATIONAL FUNDS processing my application data confidentially for assessment purposes.',
+          confirm_title: 'THANK YOU FOR YOUR APPLICATION!',
+          confirm_desc: 'Your application has been successfully submitted. The relevant team will review the information provided and contact you if additional information or clarification is required.',
+          confirm_ref_label: 'Application Reference Number',
+          confirm_note: 'Please save this reference number. Note that submitting an application does not guarantee qualification or an award.',
+          opt_yes: 'Yes', opt_no: 'No',
+          optional_hint: 'Optional — you may leave this blank or share additional context.'
+        },
+        am: {
+          nav_home: 'መነሻ', nav_about: 'ስለ እኛ', nav_mission: 'ተልዕኳችን', nav_programs: 'የድጋፍ መርሃ ግብሮች',
+          nav_how: 'እንዴት ይሰራል', nav_contact: 'ያግኙን',
+          hero_pill: 'ኢትዮጵያ • የድጋፍ እና ሽልማት ተነሳሽነት',
+          hero_title: 'የተሻለ ነገን መገንባት፣ በአንድ ጊዜ አንድ እድል።',
+          hero_subtitle: 'እያንዳንዱ እድል በአንድ እርምጃ ይጀምራል። የድጋፍ ተነሳሽነቶቻችንን ያስሱ እና ብቁ ግለሰቦች እንዴት ማመልከት እንደሚችሉ ይወቁ።',
+          btn_apply_now: 'አሁን ያመልክቱ',
+          about_title: 'ማህበረሰቦችን በግልጽነት እና በተስፋ ማብቃት',
+          about_desc: 'CARE INTERNATIONAL FUNDS በኢትዮጵያ የሚገኙ ብቁ ግለሰቦችን በድጋፍ እድሎች እና ግልጽ በሆነ የማመልከቻ ሂደት ለመምራት የተዘጋጀ ለትርፍ ያልተቋቋመ ተነሳሽነት ነው።',
+          val1_title: 'እኩል እድሎች', val1_desc: 'በኢትዮጵያ የሚገኙ ግለሰቦች ግባቸውን በግልጽ እና በፍትሃዊነት እንዲያቀርቡ የተደራጀ የማመልከቻ ሂደት እናቀርባለን።',
+          val2_title: 'የፋይናንስ ማብቃት', val2_desc: 'ተነሳሽነቶቻችን አመልካቾች ለግል መረጋጋት፣ ትምህርት እና የማህበረሰብ እድገት ተግባራዊ እርምጃዎችን እንዲያቅዱ ያግዛሉ።',
+          val3_title: 'ታማኝነት እና እምነት', val3_desc: 'የይለፍ ቃል፣ የባንክ ፒን፣ OTP ኮድ ወይም የማስነሻ ክፍያ በፍጹም አንጠይቅም።',
+          mission_title: 'በማህበረሰብ ልማት ላይ የተመሰረተ ተስፋ ሰጪ ወደፊት',
+          mission_desc: 'ትርጉም ያለው ድጋፍ የሚጀምረው የሰዎችን ፍላጎት በማዳመጥ እና እያንዳንዱን ማመልከቻ በሃላፊነት በመገምገም እንደሆነ እናምናለን።',
+          prog1_title: 'ኑሮ እና ስራ ፈጠራ', prog1_desc: 'አነስተኛ የገቢ ማስገኛ ስራዎችን ለመጀመር ወይም ለማስፋት ለሚፈልጉ ግለሰቦች መመሪያ።',
+          prog2_title: 'ትምህርት እና ክህሎት እድገት', prog2_desc: 'በትምህርት፣ በሙያ ስልጠና እና ለወደፊት ብቁ አቅም በመገንባት ላይ ያተኮሩ የድጋፍ መንገዶች።',
+          prog3_title: 'የማህበረሰብ ጥንካሬ', prog3_desc: 'ቤተሰቦች ፈታኝ ሁኔታዎችን እንዲቋቋሙ እና ለወደፊቱ እንዲያቅዱ የተዘጋጁ የድጋፍ እድሎች።',
+          how_title: 'ቀላል ባለ አምስት እርምጃ የማመልከቻ ሂደት', how_desc: 'በሚመርጡት ቋንቋ ማመልከቻዎን ደረጃ በደረጃ ይሙሉ።',
+          step1_title: 'ቋንቋዎን ይምረጡ', step1_desc: 'እንግሊዝኛ፣ አማርኛ ወይም አፋን ኦሮሞ ይምረጡ።',
+          step2_title: 'ጥያቄዎችን ይሙሉ', step2_desc: 'አምስት አጫጭር ጥያቄዎችን አንድ በአንድ ይመልሱ።',
+          step3_title: 'የግል መረጃ', step3_desc: 'የመገናኛ አድራሻዎን፣ ክልልዎን እና መረጃዎን ያቅርቡ።',
+          step4_title: 'ይገምግሙ እና ያስገቡ', step4_desc: 'መልሶችዎን ያረጋግጡ እና ፈቃድዎን ይስጡ።',
+          step5_title: 'ግምገማ ይጠብቁ', step5_desc: 'የማመልከቻ መለያ ቁጥርዎን ይያዙ።',
+          commit_tag: 'ቁርጠኝነታችን', commit_title: 'ግልጽነት፣ ሃላፊነት የተሞላበት ግምገማ እና ግላዊነት',
+          commit_desc: 'ሁሉም የቀረቡ ማመልከቻዎች በደህንነት ይያዛሉ። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
+          faq_tag: 'ተደጋጋሚ ጥያቄዎች', faq_title: 'በተደጋጋሚ የሚጠየቁ ጥያቄዎች',
+          faq1_q: 'ማመልከቻ ለማስገባት ክፍያ አለ?', faq1_a: 'አይ። ማመልከቻ ማስገባት ሙሉ በሙሉ ነፃ ነው።',
+          faq2_q: 'በአሁኑ ጊዜ የትኛው ሀገር ይደገፋል?', faq2_a: 'ይህ የመጀመሪያ ስሪት በኢትዮጵያ ለሚኖሩ አመልካቾች ብቻ ክፍት ነው።',
+          faq3_q: 'ማመልከት ድጋፍ እንዳገኘሁ ያረጋግጣል?', faq3_a: 'አይ። ማመልከቻዎ ለግምገማ መድረሱን ብቻ ያረጋግጣል።',
+          contact_title: 'ቀጣዩን እርምጃ ለመውሰድ ዝግጁ ነዎት?', contact_desc: 'ማመልከቻዎን በመስመር ላይ ይጀምሩ እና የመለያ ቁጥርዎን ይያዙ።',
+          footer_about: 'በኢትዮጵያ የሚገኙ አመልካቾችን በግልጽነት እና በእንክብካቤ የሚያገለግል ለትርፍ ያልተቋቋመ ተነሳሽነት።',
+          footer_links: 'ፈጣን አገናኞች', footer_legal: 'ህግ እና ግላዊነት', privacy_link: 'የግላዊነት ፖሊሲ', terms_link: 'የአገልግሎት ውል', footer_note: 'ኢትዮጵያ (ስሪት 1.0)',
+          privacy_notice: 'የግል መረጃዎ ማመልከቻዎን ለመገምገም እና አስፈላጊ ሆኖ ሲገኝ እርስዎን ለማግኘት ብቻ ይውላል።',
+          terms_notice: 'ማመልከቻ ማስገባት ሽልማት ወይም ድጋፍ ማግኘትን አያረጋግጥም።',
+          btn_back: 'ተመለስ', btn_continue: 'ቀጥል', btn_submit: 'ማመልከቻ አስገባ', btn_submitting: 'በማስገባት ላይ...',
+          btn_edit: 'አስተካክል', btn_home: 'ወደ መነሻ ገጽ ተመለስ', btn_close: 'ዝጋ',
+          step_label: 'እርምጃ {current} ከ {total}', q_label: 'ጥያቄ {num} ከ {total}',
+          err_required: 'እባክዎ ከመቀጠልዎ በፊት ይህን መስክ ይሙሉ።',
+          err_personal: 'እባክዎ ሁሉንም አስፈላጊ የግል መረጃ መስኮች በትክክል ይሙሉ።',
+          err_consent: 'ከማስገባትዎ በፊት በግላዊነት ማስታወቂያው መስማማት አለብዎት።',
+          err_network: 'ከሰርቨሩ ጋር መገናኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
+          personal_title: 'የግል መረጃ', personal_desc: 'ለማመልከቻዎ ትክክለኛ መረጃ ያቅርቡ (ኢትዮጵያ ብቻ)።',
+          lbl_name: 'ሙሉ ስም *', lbl_telegram: 'የቴሌግራም ስልክ ቁጥር *', lbl_yob: 'የትውልድ ዓመት *',
+          lbl_country: 'ሀገር', lbl_region: 'ክልል *', lbl_region_ph: 'ክልልዎን ይምረጡ',
+          lbl_income: 'ወርሃዊ ገቢ (ETB) *', lbl_occupation: 'ስራ / ሙያ *', lbl_occ_ph: 'ስራዎን ይምረጡ',
+          lbl_occ_other: 'እባክዎ ስራዎን ይግለጹ *',
+          review_title: 'ማመልከቻዎን ይገምግሙ', review_desc: 'ከማስገባትዎ በፊት መረጃዎን በጥንቃቄ ያረጋግጡ።',
+          review_q_section: 'የጥያቄዎች መልሶች', review_p_section: 'የግል መረጃ',
+          consent_text: 'ያቀረብኩት መረጃ ትክክል መሆኑን አረጋግጣለሁ፣ እና CARE INTERNATIONAL FUNDS መረጃዬን በሚስጥር ለግምገማ እንዲጠቀምበት እስማማለሁ።',
+          confirm_title: 'ስለ ማመልከቻዎ እናመሰግናለን!',
+          confirm_desc: 'ማመልከቻዎ በተሳካ ሁኔታ ገብቷል። የሚመለከተው ቡድን መረጃውን ገምግሞ ተጨማሪ ማብራሪያ ካስፈለገ ያገኝዎታል።',
+          confirm_ref_label: 'የማመልከቻ መለያ ቁጥር',
+          confirm_note: 'እባክዎ ይህንን መለያ ቁጥር ይያዙ። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
+          opt_yes: 'አዎ', opt_no: 'አይ',
+          optional_hint: 'አማራጭ — ባዶ መተው ወይም ተጨማሪ መረጃ መጻፍ ይችላሉ።'
+        },
+        om: {
+          nav_home: 'Fuula Duraa', nav_about: 'Waa’ee Keenya', nav_mission: 'Ergama Keenya', nav_programs: 'Sagantaalee Deeggarsaa',
+          nav_how: 'Akkamitti Hojjeta', nav_contact: 'Nu Quunnamaa',
+          hero_pill: 'ITOOPHIYAA • INISHATIIVII DEEGGARSAA FI BADHAASAA',
+          hero_title: 'BORU CAALUU IJAARUU, CARRAA TOKKOAN YEROO TOKKOTTI.',
+          hero_subtitle: 'Carraan hundi tarkaanfii tokkoon jalqaba. Sagantaalee deeggarsaa keenya ilaalaa, akkamitti akka iyyachuu dandeessan baraa.',
+          btn_apply_now: 'AMMA IYYADHAA',
+          about_title: 'Hawaasa Ifaafi Abdii Waliin Dandeessisuu',
+          about_desc: 'CARE INTERNATIONAL FUNDS inishatiivii bu’aa hin barbaanne kan Itoophiyaatti namoota ulaagaa guutan carraa deeggarsaa fi adeemsa iyyannoo ifaa ta’een qajeelchuudha.',
+          val1_title: 'Carraa Walqixa', val1_desc: 'Namoonni Itoophiyaa keessa jiran kaayyoo isaanii haala ifaa fi haqa qabeessaan akka dhiyeessaniif adeemsa qindaa’aa ni kennina.',
+          val2_title: 'Dandeettii Diinagdee', val2_desc: 'Inishatiiviin keenya iyyattoonni tasgabbii dhuunfaa, barnootaa fi guddina hawaasaatiif tarkaanfii qabatamaa akka karoorsan gargaara.',
+          val3_title: 'Amanamummaa', val3_desc: 'Jecha darbii, PIN baankii, koodii OTP yookiin kaffaltii jalqabaa gonkumaa hin gaafannu.',
+          mission_title: 'Misooma Hawaasaa Irratti Kan Hundaa’e',
+          mission_desc: 'Deeggarsi hiika qabu fedhii namootaa dhaggeeffachuu fi iyyannoo hunda itti gaafatamummaan madaaluudhaan jalqaba jennee amanna.',
+          prog1_title: 'Jireenyaafi Daldala', prog1_desc: 'Namoota hojii galii xixiqqaa jalqabuu yookiin babal’isuu barbaadaniif qajeelfama.',
+          prog2_title: 'Barnootaafi Ogummaa', prog2_desc: 'Karaalee deeggarsaa barnoota, leenjii ogummaa fi dandeettii boruuf qophaa’aa ijaaruu irratti xiyyeeffatan.',
+          prog3_title: 'Cimina Hawaasaa', prog3_desc: 'Carraa deeggarsaa maatiin rakkoo yeroo ammaa akka dandamatuu fi gara fuulduraa akka karoorsu gargaaran.',
+          how_title: 'Adeemsa Iyyannoo Tarkaanfii Shanii', how_desc: 'Iyyannoo keessan afaan filattaniin sadarkaa sadarkaan guutaa.',
+          step1_title: 'Afaan filadhaa', step1_desc: 'Ingiliffa, Amaariffa yookiin Afaan Oromoo filadhaa.',
+          step2_title: 'Gaaffilee guutaa', step2_desc: 'Gaaffilee gaggabaaboo shan tokko tokkoon deebisaa.',
+          step3_title: 'Odeeffannoo dhuunfaa', step3_desc: 'Teessoo quunnamtii, naannoo fi odeeffannoo keessan galchaa.',
+          step4_title: 'Ilaalaa galchaa', step4_desc: 'Deebii keessan mirkaneessaa hayyama kennaa.',
+          step5_title: 'Madaallii eegaa', step5_desc: 'Lakkoofsa wabii iyyannoo keessanii ol kaa’aa.',
+          commit_tag: 'Kutannoo Keenya', commit_title: 'Ifa, Madaallii Itti Gaafatamummaa Qabuu fi Iccitii',
+          commit_desc: 'Iyyannoon hundi nageenyaan qabamee madaalama. Iyyannoo galchuun badhaasa yookiin deeggarsa hin mirkaneessu.',
+          faq_tag: 'Gaaffilee Yeroo Baay’ee', faq_title: 'Gaaffilee Yeroo Baay’ee Gaafataman',
+          faq1_q: 'Iyyannoo galchuuf kaffaltiin ni jiraa?', faq1_a: 'Lakki. Iyyannoo galchuun guutummaatti bilisa.',
+          faq2_q: 'Biyyi yeroo ammaa deeggaramu kami?', faq2_a: 'Gosti jalqabaa kun iyyattoota Itoophiyaa keessa jiraatan qofaaf banaadha.',
+          faq3_q: 'Iyyachuun deeggarsa argachuu mirkaneessaa?', faq3_a: 'Lakki. Iyyannoon keessan madaalliif akka ga’e qofa mirkaneessa.',
+          contact_title: 'Tarkaanfii Itti Aanu Fudhachuuf Qophii Dhaa?', contact_desc: 'Iyyannoo keessan toora interneetiitiin jalqabaa.',
+          footer_about: 'Inishatiivii bu’aa hin barbaanne kan iyyattoota Itoophiyaa ifaafi kunuunsaan tajaajilu.',
+          footer_links: 'Geessituuwwan', footer_legal: 'Seeraafi Iccitii', privacy_link: 'Imaammata Iccitii', terms_link: 'Haala Tajaajilaa', footer_note: 'Itoophiyaa (Gosa 1.0)',
+          privacy_notice: 'Odeeffannoon keessan madaallii iyyannoo qofaaf iccitiin eegamee hojjetama.',
+          terms_notice: 'Iyyannoo galchuun filatamuu yookiin deeggarsa argachuu hin mirkaneessu.',
+          btn_back: 'Duubatti', btn_continue: 'Itti Fufi', btn_submit: 'Iyyannoo Galchi', btn_submitting: 'Galchaa jira...',
+          btn_edit: 'Gulaali', btn_home: 'Fuula Duraatti Deebi’i', btn_close: 'Cufi',
+          step_label: 'Tarkaanfii {current} / {total}', q_label: 'Gaaffii {num} / {total}',
+          err_required: 'Mee osoo itti hin fufin bakka kana guutaa.',
+          err_personal: 'Mee odeeffannoo dhuunfaa barbaachisaa hunda sirriitti guutaa.',
+          err_consent: 'Osoo hin galchin imaammata iccitii irratti walii galuu qabdu.',
+          err_network: 'Sarvaraan walquunnamuu hin dandeenye. Irra deebi’aa yaalaa.',
+          personal_title: 'Odeeffannoo Dhuunfaa', personal_desc: 'Odeeffannoo sirrii galchaa (Itoophiyaa qofa).',
+          lbl_name: 'Maqaa Guutuu *', lbl_telegram: 'Lakkoofsa Telegram *', lbl_yob: 'Bara Dhalootaa *',
+          lbl_country: 'Biyya', lbl_region: 'Naannoo *', lbl_region_ph: 'Naannoo keessan filadhaa',
+          lbl_income: 'Galii Ji’aa (ETB) *', lbl_occupation: 'Hojii / Ogummaa *', lbl_occ_ph: 'Hojii keessan filadhaa',
+          lbl_occ_other: 'Mee hojii keessan ibsaa *',
+          review_title: 'Iyyannoo Keessan Mirkaneessaa', review_desc: 'Osoo hin galchin odeeffannoo keessan of eeggannoon ilaalaa.',
+          review_q_section: 'Deebii Gaaffilee', review_p_section: 'Odeeffannoo Dhuunfaa',
+          consent_text: 'Odeeffannoon ani kenne sirrii ta’uu nan mirkaneessa; CARE INTERNATIONAL FUNDS madaalliif iccitiin akka fayyadamu nan hayyama.',
+          confirm_title: 'IYYANNOO KEESSANIIF GALATOOMAA!',
+          confirm_desc: 'Iyyannoon keessan milkaa’inaan galmeeffameera. Gareen dhimmi ilaallatu ilaalee odeeffannoo dabalataa yoo barbaachise isin quunnama.',
+          confirm_ref_label: 'Lakkoofsa Wabii Iyyannoo',
+          confirm_note: 'Mee lakkoofsa wabii kana ol kaa’aa. Iyyannoo galchuun badhaasa yookiin deeggarsa hin mirkaneessu.',
+          opt_yes: 'Eeyyee', opt_no: 'Lakki',
+          optional_hint: 'Filannoo — duwwaa dhiisuu yookiin yaada dabalataa barreessuu dandeessu.'
+        }
+      };
+
+      const QUESTIONNAIRE = [
+        {
+          id: 'q1',
+          type: 'textarea',
+          required: true,
+          text: {
+            en: 'What would you intend to do with the financial support if your application is successful?',
+            am: 'ማመልከቻዎ ተቀባይነት ካገኘ የፋይናንስ ድጋፉን ለምን ለማዋል አስበዋል?',
+            om: 'Iyyannoon keessan yoo milkaa’e deeggarsa maallaqaa maaliif oolchuuf karoorsitu?'
+          }
+        },
+        {
+          id: 'q2',
+          type: 'radio',
+          required: true,
+          text: {
+            en: 'Have you ever received financial assistance or an award from CARE INTERNATIONAL FUNDS before?',
+            am: 'ከዚህ በፊት ከ CARE INTERNATIONAL FUNDS የፋይናንስ ድጋፍ ወይም ሽልማት አግኝተው ያውቃሉ?',
+            om: 'Kanaan dura CARE INTERNATIONAL FUNDS irraa deeggarsa maallaqaa yookiin badhaasa argattanii beektuu?'
+          },
+          options: [
+            { value: 'Yes', key: 'opt_yes' },
+            { value: 'No', key: 'opt_no' }
+          ]
+        },
+        {
+          id: 'q3',
+          type: 'textarea',
+          required: true,
+          text: {
+            en: 'How would receiving this support improve your current situation or contribute to your future goals?',
+            am: 'ይህንን ድጋፍ ማግኘት አሁን ያሉበትን ሁኔታ እንዴት ያሻሽላል ወይም ለወደፊት ግቦችዎ እንዴት አስተዋጽኦ ያደርጋል?',
+            om: 'Deeggarsa kana argachuun haala keessan ammaa akkamitti fooyyessa yookiin kaayyoo boruutiif akkamitti gumaacha?'
+          }
+        },
+        {
+          id: 'q4',
+          type: 'radio',
+          required: true,
+          text: {
+            en: 'How would you describe your current financial situation?',
+            am: 'አሁን ያለዎትን የፋይናንስ ሁኔታ እንዴት ይገልጹታል?',
+            om: 'Haala diinagdee keessan ammaa akkamitti ibsitu?'
+          },
+          options: [
+            { value: 'Struggling to meet basic needs', label: { en: 'Struggling to meet basic needs', am: 'መሰረታዊ ፍላጎቶችን ለማሟላት እየተቸገርኩ ነው', om: 'Fedhii bu’uuraa guuttachuuf rakkachaan jira' } },
+            { value: 'Managing basic needs only', label: { en: 'Managing basic needs only', am: 'መሰረታዊ ፍላጎቶችን ብቻ እያሟላሁ ነው', om: 'Fedhii bu’uuraa qofa guuttachaan jira' } },
+            { value: 'Stable but need support to grow', label: { en: 'Stable but need support to grow', am: 'የተረጋጋ ነገር ግን ለማደግ ድጋፍ ያስፈልገኛል', om: 'Tasgabbaa’aa garuu guddachuuf deeggarsa barbaada' } },
+            { value: 'Temporarily affected by hardship', label: { en: 'Temporarily affected by hardship', am: 'በጊዜያዊ ችግር ተጎድቻለሁ', om: 'Yeroof rakkoon na mudateera' } }
+          ]
+        },
+        {
+          id: 'q5',
+          type: 'textarea',
+          required: false,
+          text: {
+            en: 'Is there anything else you would like the organization to know when reviewing your application?',
+            am: 'ማመልከቻዎ በሚገመገምበት ጊዜ ድርጅቱ እንዲያውቀው የሚፈልጉት ተጨማሪ ነገር አለ?',
+            om: 'Yeroo iyyannoon keessan ilaalamu dhaabbatichi akka beeku kan barbaaddan wanti biraan jiraa?'
+          }
+        }
+      ];
+
+      const state = {
+        lang: 'en',
+        step: 0,
+        submitting: false,
+        answers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
+        personal: {
+          fullName: '',
+          telegramNumber: '',
+          yearOfBirth: '',
+          country: 'ETHIOPIA',
+          region: '',
+          monthlyIncome: '',
+          occupation: '',
+          occupationOther: ''
+        },
+        consent: false,
+        honeypot: '',
+        referenceNumber: ''
+      };
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
       }
 
-      const btn = document.getElementById('submit-btn');
-      btn.disabled = true;
-      btn.textContent = t('btn_submitting');
-      showError('');
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-      try {
-        const res = await fetch('/api/applications', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            language: state.lang,
-            answers: state.answers,
-            personal: state.personal,
-            consent: state.consent,
-            website: state.honeypot
-          })
+      function applyTranslations() {
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          el.textContent = t(el.getAttribute('data-i18n'));
         });
+        const switcher = document.getElementById('lang-switcher');
+        if (switcher) switcher.value = state.lang;
+        const closeBtn = document.getElementById('legal-modal-close');
+        if (closeBtn) closeBtn.textContent = t('btn_close');
+        if (!document.getElementById('application-view').classList.contains('hidden')) {
+          renderAppStep();
+        }
+      }
 
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-          throw new Error(data.error || t('err_network'));
+      function selectLanguage(lang) {
+        state.lang = I18N[lang] ? lang : 'en';
+        try {
+          sessionStorage.setItem('cif_lang', state.lang);
+        } catch (_e) {
+          // Ignore storage restrictions
+        }
+        document.getElementById('language-gate').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        applyTranslations();
+        window.scrollTo(0, 0);
+      }
+
+      function showHomepage(targetId) {
+        document.getElementById('application-view').classList.add('hidden');
+        document.getElementById('homepage-view').classList.remove('hidden');
+        document.getElementById('nav-links').classList.remove('open');
+        if (targetId && targetId !== '#home') {
+          const el = document.querySelector(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function startApplication() {
+        document.getElementById('homepage-view').classList.add('hidden');
+        document.getElementById('application-view').classList.remove('hidden');
+        document.getElementById('nav-links').classList.remove('open');
+        if (state.step === 7) {
+          state.step = 0;
+          state.answers = { q1: '', q2: '', q3: '', q4: '', q5: '' };
+          state.consent = false;
+        }
+        renderAppStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openLegalModal(type) {
+        const modal = document.getElementById('legal-modal');
+        document.getElementById('legal-modal-title').textContent =
+          type === 'terms' ? t('terms_link') : t('privacy_link');
+        document.getElementById('legal-modal-body').textContent =
+          type === 'terms' ? t('terms_notice') : t('privacy_notice');
+        modal.classList.remove('hidden');
+      }
+
+      function closeLegalModal() {
+        document.getElementById('legal-modal').classList.add('hidden');
+      }
+
+      function showError(msg) {
+        const box = document.getElementById('app-error');
+        if (!msg) {
+          box.classList.add('hidden');
+          box.textContent = '';
+        } else {
+          box.textContent = msg;
+          box.classList.remove('hidden');
+        }
+      }
+
+      function renderAppStep() {
+        showError('');
+        const totalSteps = QUESTIONNAIRE.length + 2;
+        const displayStep = Math.min(state.step + 1, totalSteps);
+        const pct = state.step === 7 ? 100 : Math.round((displayStep / totalSteps) * 100);
+
+        document.getElementById('progress-label').textContent =
+          state.step === 7
+            ? t('confirm_title')
+            : t('step_label').replace('{current}', displayStep).replace('{total}', totalSteps);
+        document.getElementById('progress-percent').textContent = pct + '%';
+        document.getElementById('progress-fill').style.width = pct + '%';
+
+        const container = document.getElementById('app-step-content');
+
+        if (state.step < QUESTIONNAIRE.length) {
+          const q = QUESTIONNAIRE[state.step];
+          const qHeading = q.text[state.lang] || q.text.en;
+          const currentVal = state.answers[q.id] || '';
+          let fieldHtml = '';
+
+          if (q.type === 'textarea') {
+            fieldHtml =
+              '<div class="form-group">' +
+              '<textarea id="q-input" class="form-control" maxlength="1500" placeholder="' +
+              (q.required ? '' : escapeHtml(t('optional_hint'))) +
+              '">' + escapeHtml(currentVal) + '</textarea>' +
+              '</div>';
+          } else if (q.type === 'radio') {
+            fieldHtml = '<div class="radio-group">' + q.options.map((opt) => {
+              const label = opt.key ? t(opt.key) : (opt.label[state.lang] || opt.label.en);
+              const checked = currentVal === opt.value ? 'checked' : '';
+              const selectedCls = currentVal === opt.value ? 'selected' : '';
+              return (
+                '<label class="radio-option ' + selectedCls + '">' +
+                '<input type="radio" name="q-radio" value="' + escapeHtml(opt.value) + '" ' + checked + ' />' +
+                '<span>' + escapeHtml(label) + '</span>' +
+                '</label>'
+              );
+            }).join('') + '</div>';
+          }
+
+          container.innerHTML =
+            '<div style="color:var(--green-emerald);font-weight:700;font-size:0.88rem;margin-bottom:6px;">' +
+            escapeHtml(t('q_label').replace('{num}', state.step + 1).replace('{total}', QUESTIONNAIRE.length)) +
+            '</div>' +
+            '<h2 class="app-heading">' + escapeHtml(qHeading) + '</h2>' +
+            '<p class="app-desc">' + (q.required ? '' : escapeHtml(t('optional_hint'))) + '</p>' +
+            fieldHtml +
+            '<div class="form-actions">' +
+            '<button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-next-q">' + escapeHtml(t('btn_continue')) + '</button>' +
+            '</div>';
+
+          container.querySelectorAll('input[name="q-radio"]').forEach((input) => {
+            input.addEventListener('change', () => {
+              container.querySelectorAll('.radio-option').forEach((el) => el.classList.remove('selected'));
+              const parent = input.closest('.radio-option');
+              if (parent) parent.classList.add('selected');
+            });
+          });
+
+          document.getElementById('btn-back').addEventListener('click', goBack);
+          document.getElementById('btn-next-q').addEventListener('click', nextFromQuestion);
+          return;
         }
 
-        state.referenceNumber = data.referenceNumber;
-        state.step = 7;
-        renderAppStep();
-      } catch (err) {
-        showError(err && err.message ? err.message : t('err_network'));
-        btn.disabled = false;
-        btn.textContent = t('btn_submit');
-      }
-    }
+        if (state.step === QUESTIONNAIRE.length) {
+          const regionOptions = ACTIVE_COUNTRY.regions.map((r) => {
+            const sel = state.personal.region === r.id ? 'selected' : '';
+            return '<option value="' + escapeHtml(r.id) + '" ' + sel + '>' + escapeHtml(r[state.lang] || r.en) + '</option>';
+          }).join('');
 
-    (function init() {
+          const occOptions = OCCUPATIONS.map((o) => {
+            const sel = state.personal.occupation === o.id ? 'selected' : '';
+            return '<option value="' + escapeHtml(o.id) + '" ' + sel + '>' + escapeHtml(o[state.lang] || o.en) + '</option>';
+          }).join('');
+
+          const showOther = state.personal.occupation === 'Other' ? '' : 'hidden';
+
+          container.innerHTML =
+            '<h2 class="app-heading">' + escapeHtml(t('personal_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('personal_desc')) + '</p>' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-name">' + escapeHtml(t('lbl_name')) + '</label>' +
+            '<input id="p-name" class="form-control" type="text" maxlength="120" autocomplete="name" value="' + escapeHtml(state.personal.fullName) + '" />' +
+            '</div>' +
+            '<div class="grid-2">' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-telegram">' + escapeHtml(t('lbl_telegram')) + '</label>' +
+            '<input id="p-telegram" class="form-control" type="tel" maxlength="25" autocomplete="tel" placeholder="+2519..." value="' + escapeHtml(state.personal.telegramNumber) + '" />' +
+            '</div>' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-yob">' + escapeHtml(t('lbl_yob')) + '</label>' +
+            '<input id="p-yob" class="form-control" type="number" min="' + MIN_YEAR_OF_BIRTH + '" max="' + MAX_YEAR_OF_BIRTH + '" placeholder="1995" value="' + escapeHtml(state.personal.yearOfBirth) + '" />' +
+            '</div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-country">' + escapeHtml(t('lbl_country')) + '</label>' +
+            '<input id="p-country" class="form-control" type="text" readonly value="' + escapeHtml(ACTIVE_COUNTRY.name[state.lang] || 'ETHIOPIA') + '" />' +
+            '</div>' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-region">' + escapeHtml(t('lbl_region')) + '</label>' +
+            '<select id="p-region" class="form-control">' +
+            '<option value="">' + escapeHtml(t('lbl_region_ph')) + '</option>' +
+            regionOptions +
+            '</select>' +
+            '</div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-income">' + escapeHtml(t('lbl_income')) + '</label>' +
+            '<input id="p-income" class="form-control" type="number" min="0" step="1" value="' + escapeHtml(state.personal.monthlyIncome) + '" />' +
+            '</div>' +
+            '<div class="form-group">' +
+            '<label class="form-label" for="p-occ">' + escapeHtml(t('lbl_occupation')) + '</label>' +
+            '<select id="p-occ" class="form-control">' +
+            '<option value="">' + escapeHtml(t('lbl_occ_ph')) + '</option>' +
+            occOptions +
+            '</select>' +
+            '</div>' +
+            '</div>' +
+            '<div id="occ-other-wrap" class="form-group ' + showOther + '">' +
+            '<label class="form-label" for="p-occ-other">' + escapeHtml(t('lbl_occ_other')) + '</label>' +
+            '<input id="p-occ-other" class="form-control" type="text" maxlength="100" value="' + escapeHtml(state.personal.occupationOther) + '" />' +
+            '</div>' +
+            '<input type="text" id="hp-website" class="hp-field" tabindex="-1" autocomplete="off" value="' + escapeHtml(state.honeypot) + '" />' +
+            '<div class="form-actions">' +
+            '<button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-next-p">' + escapeHtml(t('btn_continue')) + '</button>' +
+            '</div>';
+
+          document.getElementById('p-occ').addEventListener('change', (e) => {
+            const wrap = document.getElementById('occ-other-wrap');
+            if (e.target.value === 'Other') wrap.classList.remove('hidden');
+            else wrap.classList.add('hidden');
+          });
+          document.getElementById('btn-back').addEventListener('click', goBack);
+          document.getElementById('btn-next-p').addEventListener('click', nextFromPersonal);
+          return;
+        }
+
+        if (state.step === QUESTIONNAIRE.length + 1) {
+          const qItems = QUESTIONNAIRE.map((q) => {
+            const val = state.answers[q.id] || '—';
+            return (
+              '<div class="review-item">' +
+              '<div class="review-label">' + escapeHtml(q.text[state.lang] || q.text.en) + '</div>' +
+              '<div class="review-val">' + escapeHtml(val) + '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          const finalOcc = state.personal.occupation === 'Other'
+            ? state.personal.occupationOther
+            : state.personal.occupation;
+
+          container.innerHTML =
+            '<h2 class="app-heading">' + escapeHtml(t('review_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('review_desc')) + '</p>' +
+            '<div class="review-section">' +
+            '<div class="review-section-header">' +
+            '<h3>' + escapeHtml(t('review_q_section')) + '</h3>' +
+            '<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-q-btn">' + escapeHtml(t('btn_edit')) + '</button>' +
+            '</div>' +
+            qItems +
+            '</div>' +
+            '<div class="review-section">' +
+            '<div class="review-section-header">' +
+            '<h3>' + escapeHtml(t('review_p_section')) + '</h3>' +
+            '<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-p-btn">' + escapeHtml(t('btn_edit')) + '</button>' +
+            '</div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_name')) + '</div><div class="review-val">' + escapeHtml(state.personal.fullName) + '</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_telegram')) + '</div><div class="review-val">' + escapeHtml(state.personal.telegramNumber) + '</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_yob')) + '</div><div class="review-val">' + escapeHtml(state.personal.yearOfBirth) + '</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_country')) + '</div><div class="review-val">ETHIOPIA</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_region')) + '</div><div class="review-val">' + escapeHtml(state.personal.region) + '</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_income')) + '</div><div class="review-val">' + escapeHtml(state.personal.monthlyIncome) + ' ETB</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_occupation')) + '</div><div class="review-val">' + escapeHtml(finalOcc) + '</div></div>' +
+            '</div>' +
+            '<label class="consent-box">' +
+            '<input type="checkbox" id="consent-check" ' + (state.consent ? 'checked' : '') + ' />' +
+            '<span style="font-size:0.92rem;color:var(--text-dark);">' + escapeHtml(t('consent_text')) + '</span>' +
+            '</label>' +
+            '<div class="form-actions">' +
+            '<button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button>' +
+            '<button type="button" id="submit-btn" class="btn btn-gold" ' + (state.submitting ? 'disabled' : '') + '>' +
+            escapeHtml(state.submitting ? t('btn_submitting') : t('btn_submit')) +
+            '</button>' +
+            '</div>';
+
+          document.getElementById('edit-q-btn').addEventListener('click', () => {
+            state.step = 0;
+            renderAppStep();
+          });
+          document.getElementById('edit-p-btn').addEventListener('click', () => {
+            state.step = QUESTIONNAIRE.length;
+            renderAppStep();
+          });
+          document.getElementById('consent-check').addEventListener('change', (e) => {
+            state.consent = e.target.checked;
+          });
+          document.getElementById('btn-back').addEventListener('click', goBack);
+          document.getElementById('submit-btn').addEventListener('click', submitApplication);
+          return;
+        }
+
+        if (state.step === 7) {
+          container.innerHTML =
+            '<div class="confirm-box">' +
+            '<div class="confirm-icon">✓</div>' +
+            '<h2 class="app-heading">' + escapeHtml(t('confirm_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('confirm_desc')) + '</p>' +
+            '<div style="font-size:0.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">' + escapeHtml(t('confirm_ref_label')) + '</div>' +
+            '<div class="ref-pill">' + escapeHtml(state.referenceNumber) + '</div>' +
+            '<p class="app-desc" style="max-width:540px;margin:10px auto 28px;">' + escapeHtml(t('confirm_note')) + '</p>' +
+            '<button type="button" class="btn btn-primary btn-lg" id="btn-home-confirm">' + escapeHtml(t('btn_home')) + '</button>' +
+            '</div>';
+          document.getElementById('btn-home-confirm').addEventListener('click', () => {
+            showHomepage('#home');
+          });
+        }
+      }
+
+      function goBack() {
+        if (state.step === 0) {
+          showHomepage('#home');
+        } else {
+          state.step -= 1;
+          renderAppStep();
+        }
+      }
+
+      function nextFromQuestion() {
+        const q = QUESTIONNAIRE[state.step];
+        let val = '';
+        if (q.type === 'textarea') {
+          const input = document.getElementById('q-input');
+          val = input ? input.value.trim() : '';
+        } else if (q.type === 'radio') {
+          const checked = document.querySelector('input[name="q-radio"]:checked');
+          val = checked ? checked.value : '';
+        }
+
+        if (q.required && !val) {
+          showError(t('err_required'));
+          return;
+        }
+
+        state.answers[q.id] = val;
+        state.step += 1;
+        renderAppStep();
+      }
+
+      function nextFromPersonal() {
+        const fullName = document.getElementById('p-name').value.trim();
+        const telegramNumber = document.getElementById('p-telegram').value.trim();
+        const yearOfBirth = document.getElementById('p-yob').value.trim();
+        const region = document.getElementById('p-region').value.trim();
+        const monthlyIncome = document.getElementById('p-income').value.trim();
+        const occupation = document.getElementById('p-occ').value.trim();
+        const otherEl = document.getElementById('p-occ-other');
+        const occupationOther = otherEl ? otherEl.value.trim() : '';
+        const hpEl = document.getElementById('hp-website');
+        state.honeypot = hpEl ? hpEl.value : '';
+
+        const yobNum = Number(yearOfBirth);
+        const incNum = Number(monthlyIncome);
+
+        if (
+          !fullName ||
+          telegramNumber.length < 7 ||
+          !yearOfBirth || !Number.isInteger(yobNum) || yobNum < MIN_YEAR_OF_BIRTH || yobNum > MAX_YEAR_OF_BIRTH ||
+          !region ||
+          monthlyIncome === '' || !Number.isFinite(incNum) || incNum < 0 ||
+          !occupation ||
+          (occupation === 'Other' && !occupationOther)
+        ) {
+          showError(t('err_personal'));
+          return;
+        }
+
+        state.personal = {
+          fullName,
+          telegramNumber,
+          yearOfBirth: yobNum,
+          country: 'ETHIOPIA',
+          region,
+          monthlyIncome: incNum,
+          occupation,
+          occupationOther
+        };
+
+        state.step += 1;
+        renderAppStep();
+      }
+
+      async function submitApplication() {
+        if (state.submitting) return;
+        if (!state.consent) {
+          showError(t('err_consent'));
+          return;
+        }
+
+        state.submitting = true;
+        const btn = document.getElementById('submit-btn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = t('btn_submitting');
+        }
+        showError('');
+
+        try {
+          const res = await fetch('/api/applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              language: state.lang,
+              answers: state.answers,
+              personal: state.personal,
+              consent: state.consent,
+              website: state.honeypot
+            })
+          });
+
+          const rawText = await res.text();
+          let data = {};
+          try {
+            data = rawText ? JSON.parse(rawText) : {};
+          } catch (_parseErr) {
+            data = {};
+          }
+
+          if (!res.ok || !data.success || !data.referenceNumber) {
+            throw new Error(data.error || t('err_network'));
+          }
+
+          state.referenceNumber = data.referenceNumber;
+          state.step = 7;
+          state.submitting = false;
+          renderAppStep();
+        } catch (err) {
+          state.submitting = false;
+          showError(err && err.message ? err.message : t('err_network'));
+          const retryBtn = document.getElementById('submit-btn');
+          if (retryBtn) {
+            retryBtn.disabled = false;
+            retryBtn.textContent = t('btn_submit');
+          }
+        }
+      }
+
       document.querySelectorAll('[data-select-lang]').forEach((btn) => {
         btn.addEventListener('click', () => selectLanguage(btn.getAttribute('data-select-lang')));
       });
@@ -1882,8 +1910,12 @@
       });
 
       document.querySelectorAll('[data-nav-home]').forEach((link) => {
-        link.addEventListener('click', () => {
-          showHomepage();
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            showHomepage(href);
+          }
         });
       });
 
@@ -1910,6 +1942,9 @@
       document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
       document.getElementById('legal-modal').addEventListener('click', (e) => {
         if (e.target.id === 'legal-modal') closeLegalModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLegalModal();
       });
 
       try {
