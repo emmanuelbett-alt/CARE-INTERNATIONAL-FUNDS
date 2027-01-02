@@ -18,8 +18,6 @@
       --text-muted: #4b5d56;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
       --shadow-sm: 0 2px 8px rgba(11, 61, 46, 0.06);
       --shadow-md: 0 10px 30px rgba(11, 61, 46, 0.12);
       --radius: 14px;
@@ -63,7 +61,7 @@
     .lang-name { font-size: 1.3rem; font-weight: 700; color: var(--green-deep); }
     .lang-sub { font-size: 0.9rem; color: var(--text-muted); }
 
-    /* Minimal Full-Screen Preliminary Contact Verification Waiting Screen */
+    /* Minimal Full-Screen Verification Waiting Screen */
     #contact-verify-screen {
       position: fixed;
       inset: 0;
@@ -112,7 +110,7 @@
     .verify-subtitle {
       font-size: clamp(0.98rem, 2vw, 1.1rem);
       color: var(--text-muted);
-      max-width: 440px;
+      max-width: 460px;
       line-height: 1.55;
     }
 
@@ -211,7 +209,6 @@
     .radio-option:hover, .radio-option.selected { border-color: var(--green-emerald); background: var(--green-light); }
     .radio-option input { accent-color: var(--green-emerald); width: 18px; height: 18px; }
     .error-banner { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; font-size: 0.92rem; font-weight: 600; margin-bottom: 18px; }
-    .info-banner { background: var(--green-light); color: var(--green-deep); border: 1px solid #a7d7c3; border-radius: 10px; padding: 14px 16px; font-size: 0.94rem; margin-bottom: 18px; }
     .form-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
 
     /* Review & Status */
@@ -227,18 +224,89 @@
     .status-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em; background: var(--green-deep); color: #fbe089; }
     .ref-pill { display: inline-block; background: var(--green-deep); color: #fbe089; padding: 10px 20px; border-radius: 10px; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.06em; margin: 12px 0; }
 
-    /* Guidance Images & Upload */
-    .guidance-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .guidance-gallery img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--grey-border); display: block; }
-    .upload-box { border: 2px dashed var(--green-emerald); background: var(--green-light); border-radius: 14px; padding: 22px; margin: 20px 0; }
+    /* Page 1: Guidance Steps & Vertical Image Stack */
+    .guidance-steps-list {
+      background: var(--green-light);
+      border-left: 4px solid var(--green-emerald);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+    .guidance-vertical-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+    .guidance-frame {
+      background: var(--grey-bg);
+      border: 1px solid var(--grey-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .guidance-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+    }
+    .guidance-placeholder {
+      min-height: 200px;
+      border: 2px dashed var(--grey-border);
+      border-radius: 8px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Page 2: Upload Box & Preview */
+    .upload-box {
+      border: 2px dashed var(--green-emerald);
+      background: var(--green-light);
+      border-radius: 14px;
+      padding: 26px 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .preview-wrap {
+      margin-top: 18px;
+      background: var(--white);
+      border: 1px solid var(--grey-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
     .confirm-box { text-align: center; padding: 20px 10px; }
     .confirm-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--green-light); color: var(--green-emerald); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 20px; }
 
-    /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(7, 41, 31, 0.65); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    /* Modal & Lightbox */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(7, 41, 31, 0.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
     .modal-card { background: var(--white); border-radius: var(--radius); max-width: 540px; width: 100%; padding: 28px; box-shadow: var(--shadow-md); }
     .modal-card h3 { color: var(--green-deep); margin-bottom: 12px; font-size: 1.25rem; }
     .modal-card p { color: var(--text-muted); margin-bottom: 22px; }
+    .lightbox-card { max-width: 920px; width: 100%; background: var(--white); border-radius: var(--radius); padding: 16px; text-align: center; }
+    .lightbox-card img { max-width: 100%; max-height: 80vh; height: auto; border-radius: 8px; display: block; margin: 0 auto 14px; }
 
     /* Footer */
     .site-footer { background: var(--green-deep); color: #d7ebe3; padding: 52px 20px 28px; }
@@ -290,7 +358,7 @@
     </div>
   </div>
 
-  <!-- MINIMAL FULL-SCREEN PRELIMINARY CONTACT VERIFICATION WAITING SCREEN -->
+  <!-- MINIMAL FULL-SCREEN VERIFICATION WAITING SCREEN -->
   <div id="contact-verify-screen" class="hidden" role="status" aria-live="polite">
     <div class="verify-spinner-ring" aria-hidden="true">
       <div class="verify-spinner-accent"></div>
@@ -454,7 +522,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2027 CARE INTERNATIONAL FUNDS – Ethiopia</span>
-        <span data-i18n="footer_note">Ethiopia (Version 1.2)</span>
+        <span data-i18n="footer_note">Ethiopia (Version 1.3)</span>
       </div>
     </footer>
   </div>
@@ -468,10 +536,25 @@
     </div>
   </div>
 
+  <!-- Image Lightbox -->
+  <div id="image-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Enlarged instructional image">
+    <div class="lightbox-card">
+      <img id="lightbox-img" src="" alt="Enlarged instructional screenshot" />
+      <button type="button" class="btn btn-primary" id="lightbox-close">Close</button>
+    </div>
+  </div>
+
   <script>
     (function () {
-      const EMAIL_GUIDANCE_IMAGES = [];
-      const POLL_INTERVAL_MS = 5000;
+      const CONTACT_POLL_MS = 5000;
+      const SCREENSHOT_POLL_MS = 2000;
+      const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+      const GUIDANCE_IMAGES = {
+        en: ['/images/email-guidance-en-1.jpg', '/images/email-guidance-en-2.jpg'],
+        om: ['/images/email-guidance-om-1.jpg', '/images/email-guidance-om-2.jpg'],
+        am: ['/images/email-guidance-am-1.jpg', '/images/email-guidance-am-2.jpg']
+      };
 
       const MIN_AGE = 15;
       const MIN_YEAR_OF_BIRTH = 1920;
@@ -542,13 +625,18 @@
           faq3_q: 'Does submitting mean I have been awarded financial assistance?', faq3_a: 'No. Submission confirms that your application has been received for assessment. The relevant team will contact you if further clarification is needed.',
           contact_title: 'Ready to Take the Next Step?', contact_desc: 'Begin your application online and keep your reference number safe after submission.',
           footer_about: 'A nonprofit support and awards initiative initially serving applicants across Ethiopia with transparency and care.',
-          footer_links: 'Quick Links', footer_legal: 'Legal & Privacy', privacy_link: 'Privacy Policy', terms_link: 'Terms of Service', footer_note: 'Ethiopia (Version 1.2)',
+          footer_links: 'Quick Links', footer_legal: 'Legal & Privacy', privacy_link: 'Privacy Policy', terms_link: 'Terms of Service', footer_note: 'Ethiopia (Version 1.3)',
           privacy_notice: 'Your personal information is collected solely for reviewing your application and contacting you if additional clarification is required. It is stored securely and never exposed publicly.',
           terms_notice: 'Submitting an application does not guarantee selection or financial assistance. All applicants must provide truthful information.',
           btn_back: 'Back', btn_continue: 'Continue', btn_submit: 'Submit Application', btn_submitting: 'Submitting...',
           btn_edit: 'Edit', btn_home: 'Return to Homepage', btn_close: 'Close',
-          btn_resubmit: 'Save & Resubmit for Review', btn_upload_ss: 'Upload Screenshot',
+          btn_resubmit: 'Save & Resubmit for Review',
           btn_correct_details: 'CORRECT MY DETAILS',
+          btn_continue_to_upload: 'CONTINUE TO UPLOAD',
+          btn_choose_image: 'CHOOSE IMAGE',
+          btn_replace_image: 'Replace Image',
+          btn_submit_verification: 'SUBMIT FOR VERIFICATION',
+          btn_upload_new_screenshot: 'UPLOAD A NEW SCREENSHOT',
           step_label: 'Step {current} of {total}', q_label: 'Question {num} of {total}',
           err_required: 'Please complete this field before continuing.',
           err_email: 'Please enter a valid email address.',
@@ -556,7 +644,7 @@
           err_personal: 'Please fill in all required personal information fields accurately.',
           err_consent: 'You must agree to the privacy notice and consent before submitting.',
           err_network: 'Could not reach the server. Please check your connection and try again.',
-          err_screenshot: 'Please select a PNG, JPG, or WEBP screenshot image (max 5 MB).',
+          err_screenshot: 'Please select a JPG, JPEG, or PNG screenshot image (max 5 MB).',
           personal_title: 'Personal Information', personal_desc: 'Provide accurate details for your application record (Ethiopia only).',
           lbl_name: 'Full Name *', lbl_email: 'Email Address *', lbl_telegram: 'Telegram-Registered Phone Number *',
           telegram_important: 'IMPORTANT: Please provide the phone number registered with your Telegram account. Our support team may need to contact you through Telegram to communicate important information.',
@@ -568,14 +656,24 @@
           consent_text: 'I confirm that the information I have provided is accurate to the best of my knowledge, and I consent to CARE INTERNATIONAL FUNDS processing my application data confidentially for assessment purposes.',
           verify_waiting_title: 'Verifying your details...',
           verify_waiting_subtitle: 'Please wait while our team reviews your submitted information.',
+          screenshot_waiting_title: 'Verifying your email screenshot... Please wait.',
+          screenshot_waiting_subtitle: 'Your email screenshot is being reviewed. Please wait while our team verifies the submitted image.',
           verify_rejected_title: 'Correction Required',
           verify_rejected_msg: 'Your contact information requires correction. Please review the information you submitted and provide the correct details before continuing.',
-          email_verify_title: 'VERIFY YOUR EMAIL ADDRESS',
-          email_verify_desc: 'We need to confirm that you have access to the email address provided in your application. Please check your inbox for an official verification message from CARE INTERNATIONAL FUNDS.',
-          email_screenshot_bold: 'Take a screenshot of the Gmail page displaying the congratulations message and upload the screenshot here.',
-          email_guidance_pending: 'Official verification guidance images will be displayed here once provided for this deployment.',
+          guidance_title: 'HOW TO VERIFY YOUR EMAIL',
+          guidance_subtitle: 'Please follow the instructions below carefully before proceeding to the next step.',
+          guidance_step_1: '1. Open your Gmail application.',
+          guidance_step_2: '2. Locate the relevant email from the organization.',
+          guidance_step_3: '3. Take a screenshot of the GMAIL PAGE CONTAINING THE message.',
+          guidance_img_placeholder: 'Instructional screenshot ({path}) will appear here once uploaded.',
+          guidance_tap_hint: 'Tap image to enlarge',
+          upload_title: 'UPLOAD YOUR EMAIL SCREENSHOT',
+          upload_subtitle: 'Please upload a screenshot of your email page containing the message from CARE INTERNATIONAL FUNDS so our authorized team can review it.',
+          upload_hint: 'Supported formats: JPG, JPEG, PNG (up to 5 MB). Select from your phone gallery.',
+          screenshot_rejected_title: 'Screenshot Could Not Be Verified',
+          screenshot_rejected_msg: 'Your email screenshot could not be verified. Please upload a clear screenshot of the Gmail page containing the message from CARE INTERNATIONAL FUNDS.',
           complete_title: 'Verification Complete',
-          complete_desc: 'Your screenshot has been received and your verification record has been updated. Note that submitting an application and completing verification does not guarantee qualification or an award.',
+          complete_desc: 'Your email screenshot has been verified and your application record has been updated. Submitting an application and completing verification does not guarantee qualification or an award.',
           opt_yes: 'Yes', opt_no: 'No',
           optional_hint: 'Optional — you may leave this blank or share additional context.'
         },
@@ -610,13 +708,18 @@
           faq3_q: 'ማመልከት ድጋፍ እንዳገኘሁ ያረጋግጣል?', faq3_a: 'አይ። ማመልከቻዎ ለግምገማ መድረሱን ብቻ ያረጋግጣል።',
           contact_title: 'ቀጣዩን እርምጃ ለመውሰድ ዝግጁ ነዎት?', contact_desc: 'ማመልከቻዎን በመስመር ላይ ይጀምሩ እና የመለያ ቁጥርዎን ይያዙ።',
           footer_about: 'በኢትዮጵያ የሚገኙ አመልካቾችን በግልጽነት እና በእንክብካቤ የሚያገለግል ለትርፍ ያልተቋቋመ ተነሳሽነት።',
-          footer_links: 'ፈጣን አገናኞች', footer_legal: 'ህግ እና ግላዊነት', privacy_link: 'የግላዊነት ፖሊሲ', terms_link: 'የአገልግሎት ውል', footer_note: 'ኢትዮጵያ (ስሪት 1.2)',
+          footer_links: 'ፈጣን አገናኞች', footer_legal: 'ህግ እና ግላዊነት', privacy_link: 'የግላዊነት ፖሊሲ', terms_link: 'የአገልግሎት ውል', footer_note: 'ኢትዮጵያ (ስሪት 1.3)',
           privacy_notice: 'የግል መረጃዎ ማመልከቻዎን ለመገምገም እና አስፈላጊ ሆኖ ሲገኝ እርስዎን ለማግኘት ብቻ ይውላል።',
           terms_notice: 'ማመልከቻ ማስገባት ሽልማት ወይም ድጋፍ ማግኘትን አያረጋግጥም።',
           btn_back: 'ተመለስ', btn_continue: 'ቀጥል', btn_submit: 'ማመልከቻ አስገባ', btn_submitting: 'በማስገባት ላይ...',
           btn_edit: 'አስተካክል', btn_home: 'ወደ መነሻ ገጽ ተመለስ', btn_close: 'ዝጋ',
-          btn_resubmit: 'አስተካክል እና እንደገና አስገባ', btn_upload_ss: 'ቅጽበታዊ ገጽ እይታ ስቀል',
+          btn_resubmit: 'አስተካክል እና እንደገና አስገባ',
           btn_correct_details: 'መረጃዬን አስተካክል',
+          btn_continue_to_upload: 'ወደ መስቀያ ቀጥል',
+          btn_choose_image: 'ምስል ይምረጡ',
+          btn_replace_image: 'ምስል ቀይር',
+          btn_submit_verification: 'ለማረጋገጫ አስገባ',
+          btn_upload_new_screenshot: 'አዲስ ቅጽበታዊ ገጽ እይታ ስቀል',
           step_label: 'እርምጃ {current} ከ {total}', q_label: 'ጥያቄ {num} ከ {total}',
           err_required: 'እባክዎ ከመቀጠልዎ በፊት ይህን መስክ ይሙሉ።',
           err_email: 'እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።',
@@ -624,7 +727,7 @@
           err_personal: 'እባክዎ ሁሉንም አስፈላጊ የግል መረጃ መስኮች በትክክል ይሙሉ።',
           err_consent: 'ከማስገባትዎ በፊት በግላዊነት ማስታወቂያው መስማማት አለብዎት።',
           err_network: 'ከሰርቨሩ ጋር መገናኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
-          err_screenshot: 'እባክዎ PNG፣ JPG ወይም WEBP ምስል ይምረጡ (ከፍተኛ 5 MB)።',
+          err_screenshot: 'እባክዎ JPG፣ JPEG ወይም PNG ምስል ይምረጡ (ከፍተኛ 5 MB)።',
           personal_title: 'የግል መረጃ', personal_desc: 'ለማመልከቻዎ ትክክለኛ መረጃ ያቅርቡ (ኢትዮጵያ ብቻ)።',
           lbl_name: 'ሙሉ ስም *', lbl_email: 'የኢሜይል አድራሻ *', lbl_telegram: 'ከቴሌግራም ጋር የተመዘገበ ስልክ ቁጥር *',
           telegram_important: 'አስፈላጊ: እባክዎ ከቴሌግራም መለያዎ ጋር የተመዘገበውን ስልክ ቁጥር ያስገቡ። የድጋፍ ቡድናችን አስፈላጊ መረጃ ለማድረስ በቴሌግራም ሊያገኝዎት ይችላል።',
@@ -636,14 +739,24 @@
           consent_text: 'ያቀረብኩት መረጃ ትክክል መሆኑን አረጋግጣለሁ፣ እና CARE INTERNATIONAL FUNDS መረጃዬን በሚስጥር ለግምገማ እንዲጠቀምበት እስማማለሁ።',
           verify_waiting_title: 'ዝርዝሮችዎን በማረጋገጥ ላይ...',
           verify_waiting_subtitle: 'ቡድናችን ያስገቡትን መረጃ እየገመገመ ስለሆነ እባክዎ ይጠብቁ።',
+          screenshot_waiting_title: 'የኢሜይል ቅጽበታዊ ገጽ እይታዎን በማረጋገጥ ላይ... እባክዎ ይጠብቁ።',
+          screenshot_waiting_subtitle: 'የኢሜይል ቅጽበታዊ ገጽ እይታዎ እየተገመገመ ነው። ቡድናችን ምስሉን እስኪያረጋግጥ እባክዎ ይጠብቁ።',
           verify_rejected_title: 'ማስተካከያ ያስፈልጋል',
           verify_rejected_msg: 'የመገናኛ መረጃዎ ማስተካከያ ያስፈልገዋል። እባክዎ ያስገቡትን መረጃ ይከልሱ እና ከመቀጠልዎ በፊት ትክክለኛውን መረጃ ያቅርቡ።',
-          email_verify_title: 'የኢሜይል አድራሻዎን ያረጋግጡ',
-          email_verify_desc: 'በማመልከቻዎ ላይ ያስገቡትን የኢሜይል አድራሻ መጠቀም እንደሚችሉ ማረጋገጥ አለብን። እባክዎ ከ CARE INTERNATIONAL FUNDS የተላከውን መልዕክት ይመልከቱ።',
-          email_screenshot_bold: 'የእንኳን ደስ አለዎት መልዕክት የሚያሳየውን የ Gmail ገጽ ቅጽበታዊ ገጽ እይታ ያንሱ እና እዚህ ይስቀሉ።',
-          email_guidance_pending: 'ይፋዊ የማረጋገጫ መመሪያ ምስሎች ሲቀርቡ እዚህ ይታያሉ።',
+          guidance_title: 'ኢሜይልዎን እንዴት ማረጋገጥ እንደሚችሉ',
+          guidance_subtitle: 'ወደ ቀጣዩ ደረጃ ከመሄድዎ በፊት ከታች ያሉትን መመሪያዎች በጥንቃቄ ይከተሉ።',
+          guidance_step_1: '1. የ Gmail መተግበሪያዎን ይክፈቱ።',
+          guidance_step_2: '2. ከድርጅቱ የተላከውን ኢሜይል ያግኙ።',
+          guidance_step_3: '3. መልዕክቱን የያዘውን የ GMAIL ገጽ ቅጽበታዊ ገጽ እይታ ያንሱ።',
+          guidance_img_placeholder: 'የመመሪያ ምስል ({path}) ሲጫን እዚህ ይታያል።',
+          guidance_tap_hint: 'ለማጉላት ምስሉን ይንኩ',
+          upload_title: 'የኢሜይል ቅጽበታዊ ገጽ እይታዎን ይስቀሉ',
+          upload_subtitle: 'የተፈቀደለት ቡድናችን እንዲገመግመው ከ CARE INTERNATIONAL FUNDS የተላከውን መልዕክት የያዘ የኢሜይል ገጽ ቅጽበታዊ ገጽ እይታ ይስቀሉ።',
+          upload_hint: 'የሚደገፉ ቅርጸቶች፡ JPG፣ JPEG፣ PNG (እስከ 5 MB)። ከስልክ ማዕከለ-ስዕላት ይምረጡ።',
+          screenshot_rejected_title: 'ቅጽበታዊ ገጽ እይታው አልተረጋገጠም',
+          screenshot_rejected_msg: 'የኢሜይል ቅጽበታዊ ገጽ እይታዎ ውድቅ ተደርጓል። እባክዎ መልዕክቱን የያዘ ግልጽ የ Gmail ገጽ ቅጽበታዊ ገጽ እይታ እንደገና ይስቀሉ።',
           complete_title: 'ማረጋገጫ ተጠናቋል',
-          complete_desc: 'ቅጽበታዊ ገጽ እይታዎ ደርሷል እና የማረጋገጫ መዝገብዎ ተዘምኗል። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
+          complete_desc: 'የኢሜይል ቅጽበታዊ ገጽ እይታዎ ተረጋግጧል እና የማመልከቻ መዝገብዎ ተዘምኗል።',
           opt_yes: 'አዎ', opt_no: 'አይ',
           optional_hint: 'አማራጭ — ባዶ መተው ወይም ተጨማሪ መረጃ መጻፍ ይችላሉ.'
         },
@@ -678,13 +791,18 @@
           faq3_q: 'Iyyachuun deeggarsa argachuu mirkaneessaa?', faq3_a: 'Lakki. Iyyannoon keessan madaalliif akka ga’e qofa mirkaneessa.',
           contact_title: 'Tarkaanfii Itti Aanu Fudhachuuf Qophii Dhaa?', contact_desc: 'Iyyannoo keessan toora interneetiitiin jalqabaa.',
           footer_about: 'Inishatiivii bu’aa hin barbaanne kan iyyattoota Itoophiyaa ifaafi kunuunsaan tajaajilu.',
-          footer_links: 'Geessituuwwan', footer_legal: 'Seeraafi Iccitii', privacy_link: 'Imaammata Iccitii', terms_link: 'Haala Tajaajilaa', footer_note: 'Itoophiyaa (Gosa 1.2)',
+          footer_links: 'Geessituuwwan', footer_legal: 'Seeraafi Iccitii', privacy_link: 'Imaammata Iccitii', terms_link: 'Haala Tajaajilaa', footer_note: 'Itoophiyaa (Gosa 1.3)',
           privacy_notice: 'Odeeffannoon keessan madaallii iyyannoo qofaaf iccitiin eegamee hojjetama.',
           terms_notice: 'Iyyannoo galchuun filatamuu yookiin deeggarsa argachuu hin mirkaneessu.',
           btn_back: 'Duubatti', btn_continue: 'Itti Fufi', btn_submit: 'Iyyannoo Galchi', btn_submitting: 'Galchaa jira...',
           btn_edit: 'Gulaali', btn_home: 'Fuula Duraatti Deebi’i', btn_close: 'Cufi',
-          btn_resubmit: 'Sirreessiitii Irra Deebi’ii Galchi', btn_upload_ss: 'Suuraa Galchi',
+          btn_resubmit: 'Sirreessiitii Irra Deebi’ii Galchi',
           btn_correct_details: 'ODEEFFANNOO KOO SIRREESSI',
+          btn_continue_to_upload: 'GARA OL KA’UUTTI ITTI FUFI',
+          btn_choose_image: 'SUURAA FILADHU',
+          btn_replace_image: 'Suuraa Bakka Buusi',
+          btn_submit_verification: 'MIRKANEESSAAF GALCHI',
+          btn_upload_new_screenshot: 'SUURAA HAARAA OL KAASI',
           step_label: 'Tarkaanfii {current} / {total}', q_label: 'Gaaffii {num} / {total}',
           err_required: 'Mee osoo itti hin fufin bakka kana guutaa.',
           err_email: 'Mee teessoo imeelii sirrii galchaa.',
@@ -692,7 +810,7 @@
           err_personal: 'Mee odeeffannoo dhuunfaa barbaachisaa hunda sirriitti guutaa.',
           err_consent: 'Osoo hin galchin imaammata iccitii irratti walii galuu qabdu.',
           err_network: 'Sarvaraan walquunnamuu hin dandeenye. Irra deebi’aa yaalaa.',
-          err_screenshot: 'Mee suuraa PNG, JPG yookiin WEBP filadhaa (hanga 5 MB).',
+          err_screenshot: 'Mee suuraa JPG, JPEG yookiin PNG filadhaa (hanga 5 MB).',
           personal_title: 'Odeeffannoo Dhuunfaa', personal_desc: 'Odeeffannoo sirrii galchaa (Itoophiyaa qofa).',
           lbl_name: 'Maqaa Guutuu *', lbl_email: 'Teessoo Imeelii *', lbl_telegram: 'Lakkoofsa Bilbila Telegram Irratti Galmaa’e *',
           telegram_important: 'BARBAACHISAA: Mee lakkoofsa bilbila herrega Telegram keessanii waliin walqabate galchaa. Gareen deeggarsaa keenya odeeffannoo barbaachisaa dabarsuuf Telegramiin isin quunnamuu danda’a.',
@@ -704,14 +822,24 @@
           consent_text: 'Odeeffannoon ani kenne sirrii ta’uu nan mirkaneessa; CARE INTERNATIONAL FUNDS madaalliif iccitiin akka fayyadamu nan hayyama.',
           verify_waiting_title: 'Odeeffannoo keessan mirkaneessaa jira...',
           verify_waiting_subtitle: 'Yeroo gareen keenya odeeffannoo keessan ilaalu maaloo eegaa.',
+          screenshot_waiting_title: 'Suuraa imeelii keessanii mirkaneessaa jira... Maaloo eegaa.',
+          screenshot_waiting_subtitle: 'Suuraan imeelii keessanii gamaaggamaa jira. Gareen keenya hanga mirkaneessutti maaloo eegaa.',
           verify_rejected_title: 'Sirreeffamni Barbaachisaadha',
           verify_rejected_msg: 'Odeeffannoon quunnamtii keessanii sirreeffama barbaada. Odeeffannoo galchitan irra deebi’aa ilaalaa, itti fufuu keessaniin dura odeeffannoo sirrii kennaa.',
-          email_verify_title: 'TEESSOO IMEELII KEESSAN MIRKANEESSAA',
-          email_verify_desc: 'Imeelii iyyannoo keessan irratti kennitan argachuu keessan mirkaneessuu qabna. Ergaa mirkaneessaa CARE INTERNATIONAL FUNDS irraa ergame ilaalaa.',
-          email_screenshot_bold: 'Fuula Gmail ergaa baga gammaddanii agarsiisu suuraa kaasuun asitti ol kaa’aa.',
-          email_guidance_pending: 'Suuroonni qajeelfamaa yeroo kennaman asitti mul’atu.',
+          guidance_title: 'AKKAMITTI IMEELII KEESSAN MIRKANEESSU',
+          guidance_subtitle: 'Gara tarkaanfii itti aanutti ce’uu keessaniin dura qajeelfama armaan gadii of eeggannoon hordofaa.',
+          guidance_step_1: '1. Appilikeeshinii Gmail keessanii banaa.',
+          guidance_step_2: '2. Imeelii dhaabbaticharraa ergame barbaadaa.',
+          guidance_step_3: '3. Fuula GMAIL ergaa qabate suuraa ka’aa.',
+          guidance_img_placeholder: 'Suuraan qajeelfamaa ({path}) yeroo ol ka’u asitti mul’ata.',
+          guidance_tap_hint: 'Guddiftanii arguuf suuraa tuqaa',
+          upload_title: 'SUURAA IMEELII KEESSANII OL KAASAA',
+          upload_subtitle: 'Gareen keenya hayyamame akka gamaaggamuuf fuula imeelii keessanii ergaa CARE INTERNATIONAL FUNDS qabate suuraa ol kaasaa.',
+          upload_hint: 'Gosa eyyamame: JPG, JPEG, PNG (hanga 5 MB). Gaalerii bilbila keessanii keessaa filadhaa.',
+          screenshot_rejected_title: 'Suuraan Imeelii Hin Mirkanaa’in Hafee Jira',
+          screenshot_rejected_msg: 'Suuraan imeelii keessanii kufaa ta’eera. Ergaa CARE INTERNATIONAL FUNDS qabate suuraa Gmail ifa ta’e irra deebi’anii ol kaasaa.',
           complete_title: 'Mirkaneessi Xumurameera',
-          complete_desc: 'Suuraan keessan ga’eera, galmeen mirkaneessaa keessanis haaromfameera. Iyyannoo galchuun badhaasa hin mirkaneessu.',
+          complete_desc: 'Suuraan imeelii keessanii mirkanaa’eera, galmeen iyyannoo keessaniis haaromfameera.',
           opt_yes: 'Eeyyee', opt_no: 'Lakki',
           optional_hint: 'Filannoo — duwwaa dhiisuu yookiin yaada dabalataa barreessuu dandeessu.'
         }
@@ -733,6 +861,7 @@
       const state = {
         lang: 'en',
         step: 0,
+        emailStage: 'guidance',
         submitting: false,
         answers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
         personal: {
@@ -745,7 +874,10 @@
         accessToken: '',
         applicationRecord: null,
         editModeAfterRejection: false,
+        selectedFile: null,
+        previewUrl: '',
         pollTimer: null,
+        pollIntervalMs: CONTACT_POLL_MS,
         pollingInFlight: false
       };
 
@@ -789,34 +921,60 @@
         state.pollingInFlight = false;
       }
 
-      function setWaitingScreenVisible(visible) {
+      function setWaitingScreenVisible(visible, mode) {
         const screen = document.getElementById('contact-verify-screen');
-        document.getElementById('verify-waiting-title').textContent = t('verify_waiting_title');
-        document.getElementById('verify-waiting-subtitle').textContent = t('verify_waiting_subtitle');
-        if (visible) {
-          screen.classList.remove('hidden');
+        if (mode === 'screenshot') {
+          document.getElementById('verify-waiting-title').textContent = t('screenshot_waiting_title');
+          document.getElementById('verify-waiting-subtitle').textContent = t('screenshot_waiting_subtitle');
         } else {
-          screen.classList.add('hidden');
+          document.getElementById('verify-waiting-title').textContent = t('verify_waiting_title');
+          document.getElementById('verify-waiting-subtitle').textContent = t('verify_waiting_subtitle');
         }
+        if (visible) screen.classList.remove('hidden');
+        else screen.classList.add('hidden');
       }
 
       function isPendingContactStatus(status) {
         return !status || status === 'APPLICATION_RECEIVED' || status === 'CONTACT_VERIFICATION_PENDING';
       }
 
-      function startStatusPolling() {
+      function isContactApprovedStatus(status) {
+        return [
+          'CONTACT_VERIFICATION_APPROVED',
+          'EMAIL_VERIFICATION_PENDING',
+          'EMAIL_VERIFICATION_SENT',
+          'SCREENSHOT_REJECTED'
+        ].includes(status);
+      }
+
+      function startStatusPolling(intervalMs, mode) {
+        if (state.pollTimer && state.pollIntervalMs === intervalMs) return;
         stopStatusPolling();
         if (!state.referenceNumber || !state.accessToken) return;
+        state.pollIntervalMs = intervalMs;
 
         state.pollTimer = setInterval(async () => {
           if (state.pollingInFlight || state.editModeAfterRejection) return;
           state.pollingInFlight = true;
           try {
+            const prevStatus = state.applicationRecord && state.applicationRecord.status;
             await fetchApplicationStatus();
-            const status = state.applicationRecord && state.applicationRecord.status;
-            if (!isPendingContactStatus(status)) {
+            const nextStatus = state.applicationRecord && state.applicationRecord.status;
+
+            if (mode === 'contact' && !isPendingContactStatus(nextStatus)) {
               stopStatusPolling();
               setWaitingScreenVisible(false);
+              state.emailStage = 'guidance';
+              state.step = 7;
+              renderAppStep();
+            } else if (mode === 'screenshot' && nextStatus && nextStatus !== 'SCREENSHOT_PENDING_REVIEW' && nextStatus !== prevStatus) {
+              stopStatusPolling();
+              setWaitingScreenVisible(false);
+              if (nextStatus === 'SCREENSHOT_REJECTED') {
+                state.emailStage = 'upload';
+              } else if (nextStatus === 'SCREENSHOT_APPROVED' || nextStatus === 'EMAIL_VERIFIED') {
+                state.emailStage = 'done';
+              }
               state.step = 7;
               renderAppStep();
             }
@@ -825,7 +983,7 @@
           } finally {
             state.pollingInFlight = false;
           }
-        }, POLL_INTERVAL_MS);
+        }, intervalMs);
       }
 
       function applyTranslations() {
@@ -833,12 +991,10 @@
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           el.textContent = t(el.getAttribute('data-i18n'));
         });
-        document.getElementById('verify-waiting-title').textContent = t('verify_waiting_title');
-        document.getElementById('verify-waiting-subtitle').textContent = t('verify_waiting_subtitle');
-        const switcher = document.getElementById('lang-switcher');
-        if (switcher) switcher.value = state.lang;
         const closeBtn = document.getElementById('legal-modal-close');
         if (closeBtn) closeBtn.textContent = t('btn_close');
+        const lbClose = document.getElementById('lightbox-close');
+        if (lbClose) lbClose.textContent = t('btn_close');
         if (!document.getElementById('application-view').classList.contains('hidden')) {
           renderAppStep();
         }
@@ -892,6 +1048,16 @@
         document.getElementById('legal-modal').classList.add('hidden');
       }
 
+      function openLightbox(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('image-lightbox').classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        document.getElementById('image-lightbox').classList.add('hidden');
+        document.getElementById('lightbox-img').src = '';
+      }
+
       function showError(msg) {
         const box = document.getElementById('app-error');
         if (!msg) { box.classList.add('hidden'); box.textContent = ''; }
@@ -911,14 +1077,26 @@
         }
       }
 
+      function clearPreviewUrl() {
+        if (state.previewUrl) {
+          URL.revokeObjectURL(state.previewUrl);
+          state.previewUrl = '';
+        }
+      }
+
       function renderAppStep() {
         showError('');
         const rec = state.applicationRecord || { status: 'APPLICATION_RECEIVED', rejectionReason: '' };
 
-        // Full-screen minimal waiting interface when on step 7 and pending admin decision
         if (state.step === 7 && !state.editModeAfterRejection && isPendingContactStatus(rec.status)) {
-          setWaitingScreenVisible(true);
-          startStatusPolling();
+          setWaitingScreenVisible(true, 'contact');
+          startStatusPolling(CONTACT_POLL_MS, 'contact');
+          return;
+        }
+
+        if (state.step === 7 && !state.editModeAfterRejection && rec.status === 'SCREENSHOT_PENDING_REVIEW') {
+          setWaitingScreenVisible(true, 'screenshot');
+          startStatusPolling(SCREENSHOT_POLL_MS, 'screenshot');
           return;
         }
 
@@ -1039,16 +1217,16 @@
           return;
         }
 
-        // Step 7: Post-Decision Verification Stages
+        // Step 7: Post-Contact Approval Stages
         const status = rec.status;
 
-        if (status === 'EMAIL_VERIFIED') {
+        if (status === 'EMAIL_VERIFIED' || status === 'SCREENSHOT_APPROVED') {
           container.innerHTML =
             '<div class="confirm-box"><div class="confirm-icon">✓</div>' +
             '<h2 class="app-heading">' + escapeHtml(t('complete_title')) + '</h2>' +
             '<p class="app-desc">' + escapeHtml(t('complete_desc')) + '</p>' +
             '<div class="ref-pill">' + escapeHtml(state.referenceNumber) + '</div>' +
-            '<div style="margin-bottom:20px;"><span class="status-badge">EMAIL_VERIFIED</span></div>' +
+            '<div style="margin-bottom:20px;"><span class="status-badge">' + escapeHtml(status) + '</span></div>' +
             '<button type="button" class="btn btn-primary btn-lg" id="btn-home-done">' + escapeHtml(t('btn_home')) + '</button></div>';
           document.getElementById('btn-home-done').addEventListener('click', () => showHomepage('#home'));
           return;
@@ -1069,27 +1247,108 @@
           return;
         }
 
-        // CONTACT_VERIFICATION_APPROVED / EMAIL_VERIFICATION_PENDING / EMAIL_VERIFICATION_SENT
-        const imagesHtml = EMAIL_GUIDANCE_IMAGES.length
-          ? '<div class="guidance-gallery">' + EMAIL_GUIDANCE_IMAGES.map((fname, idx) => '<img src="/' + encodeURIComponent(fname) + '" alt="Verification guidance ' + (idx + 1) + '" />').join('') + '</div>'
-          : '<div class="info-banner">' + escapeHtml(t('email_guidance_pending')) + '</div>';
+        if (status === 'SCREENSHOT_REJECTED' && state.emailStage !== 'upload') {
+          container.innerHTML =
+            '<h2 class="app-heading">' + escapeHtml(t('screenshot_rejected_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('screenshot_rejected_msg')) + '</p>' +
+            (rec.rejectionReason ? '<div class="error-banner">' + escapeHtml(rec.rejectionReason) + '</div>' : '') +
+            '<div class="form-actions"><button type="button" class="btn btn-gold btn-lg" id="btn-upload-new">' + escapeHtml(t('btn_upload_new_screenshot')) + '</button></div>';
+          document.getElementById('btn-upload-new').addEventListener('click', () => {
+            state.emailStage = 'upload';
+            renderAppStep();
+          });
+          return;
+        }
 
+        // PAGE 1: EMAIL VERIFICATION GUIDANCE (No upload input on this page)
+        if (state.emailStage !== 'upload' && isContactApprovedStatus(status)) {
+          const images = GUIDANCE_IMAGES[state.lang] || GUIDANCE_IMAGES.en;
+          const stackHtml = images.map((imgPath, idx) =>
+            '<div class="guidance-frame" data-guide-frame="' + idx + '">' +
+            '<img src="' + escapeHtml(imgPath) + '" alt="Email verification step ' + (idx + 1) + '" data-zoom-src="' + escapeHtml(imgPath) + '" />' +
+            '<div class="guidance-placeholder hidden" data-guide-fallback="' + idx + '">' +
+            escapeHtml(t('guidance_img_placeholder').replace('{path}', imgPath)) +
+            '</div>' +
+            '<div style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);text-align:right;">' + escapeHtml(t('guidance_tap_hint')) + '</div>' +
+            '</div>'
+          ).join('');
+
+          container.innerHTML =
+            '<h2 class="app-heading">' + escapeHtml(t('guidance_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('guidance_subtitle')) + '</p>' +
+            '<div class="guidance-steps-list">' +
+            '<div>' + escapeHtml(t('guidance_step_1')) + '</div>' +
+            '<div>' + escapeHtml(t('guidance_step_2')) + '</div>' +
+            '<div>' + escapeHtml(t('guidance_step_3')) + '</div>' +
+            '</div>' +
+            '<div class="guidance-vertical-stack">' + stackHtml + '</div>' +
+            '<div class="form-actions" style="justify-content:center;">' +
+            '<button type="button" class="btn btn-primary btn-lg" id="btn-to-upload">' + escapeHtml(t('btn_continue_to_upload')) + '</button>' +
+            '</div>';
+
+          container.querySelectorAll('.guidance-frame img').forEach((img) => {
+            img.addEventListener('error', () => {
+              const frame = img.closest('.guidance-frame');
+              img.classList.add('hidden');
+              if (frame) {
+                const fb = frame.querySelector('.guidance-placeholder');
+                if (fb) fb.classList.remove('hidden');
+              }
+            });
+            img.addEventListener('click', () => {
+              const src = img.getAttribute('data-zoom-src');
+              if (src) openLightbox(src);
+            });
+          });
+
+          document.getElementById('btn-to-upload').addEventListener('click', () => {
+            state.emailStage = 'upload';
+            renderAppStep();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          return;
+        }
+
+        // PAGE 2: EMAIL SCREENSHOT UPLOAD (Separate page)
+        const hasPreview = Boolean(state.previewUrl);
         container.innerHTML =
-          '<h2 class="app-heading">' + escapeHtml(t('email_verify_title')) + '</h2>' +
-          '<p class="app-desc">' + escapeHtml(t('email_verify_desc')) + '</p>' +
-          imagesHtml +
-          '<div class="form-actions" style="margin-top:12px;margin-bottom:24px;">' +
-          '<button type="button" class="btn btn-primary" id="btn-continue-email">' + escapeHtml(t('btn_continue')) + '</button></div>' +
-          '<div class="upload-box" id="screenshot-section">' +
-          '<p style="font-size:1rem;color:var(--green-deep);margin-bottom:14px;"><strong>' + escapeHtml(t('email_screenshot_bold')) + '</strong></p>' +
-          '<input type="file" id="screenshot-file" class="form-control" accept="image/png,image/jpeg,image/webp" />' +
-          '<div style="margin-top:14px;"><button type="button" class="btn btn-gold" id="btn-upload-ss">' + escapeHtml(t('btn_upload_ss')) + '</button></div></div>';
+          '<h2 class="app-heading">' + escapeHtml(t('upload_title')) + '</h2>' +
+          '<p class="app-desc">' + escapeHtml(t('upload_subtitle')) + '</p>' +
+          (status === 'SCREENSHOT_REJECTED' && rec.rejectionReason ? '<div class="error-banner">' + escapeHtml(rec.rejectionReason) + '</div>' : '') +
+          '<div class="upload-box">' +
+          '<p style="font-size:0.95rem;color:var(--green-deep);margin-bottom:14px;font-weight:600;">' + escapeHtml(t('upload_hint')) + '</p>' +
+          '<input type="file" id="screenshot-file" class="hidden" accept="image/jpeg,image/png" />' +
+          '<button type="button" class="btn btn-outline btn-lg" id="btn-choose-image">' + escapeHtml(hasPreview ? t('btn_replace_image') : t('btn_choose_image')) + '</button>' +
+          (hasPreview
+            ? '<div class="preview-wrap"><img src="' + escapeHtml(state.previewUrl) + '" alt="Selected screenshot preview" /><div style="font-size:0.88rem;color:var(--text-muted);">' + escapeHtml(state.selectedFile ? state.selectedFile.name : '') + '</div></div>'
+            : '') +
+          '</div>' +
+          '<div class="form-actions">' +
+          '<button type="button" class="btn btn-outline" id="btn-back-guidance">' + escapeHtml(t('btn_back')) + '</button>' +
+          '<button type="button" class="btn btn-gold btn-lg" id="btn-submit-ss" ' + (state.submitting ? 'disabled' : '') + '>' + escapeHtml(state.submitting ? t('btn_submitting') : t('btn_submit_verification')) + '</button>' +
+          '</div>';
 
-        document.getElementById('btn-continue-email').addEventListener('click', () => {
-          const sec = document.getElementById('screenshot-section');
-          if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        const fileInput = document.getElementById('screenshot-file');
+        document.getElementById('btn-choose-image').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!['image/jpeg', 'image/png'].includes(file.type) || file.size > MAX_UPLOAD_BYTES) {
+            showError(t('err_screenshot'));
+            return;
+          }
+          showError('');
+          clearPreviewUrl();
+          state.selectedFile = file;
+          state.previewUrl = URL.createObjectURL(file);
+          renderAppStep();
         });
-        document.getElementById('btn-upload-ss').addEventListener('click', uploadScreenshot);
+
+        document.getElementById('btn-back-guidance').addEventListener('click', () => {
+          state.emailStage = 'guidance';
+          renderAppStep();
+        });
+        document.getElementById('btn-submit-ss').addEventListener('click', uploadScreenshot);
       }
 
       function goBack() {
@@ -1165,6 +1424,7 @@
           state.accessToken = data.accessToken;
           state.applicationRecord = data.application || { status: 'CONTACT_VERIFICATION_PENDING' };
           state.editModeAfterRejection = false;
+          state.emailStage = 'guidance';
           saveSession();
           state.step = 7;
           state.submitting = false;
@@ -1195,6 +1455,7 @@
           if (!res.ok || !data.success) throw new Error(data.error || t('err_network'));
           state.applicationRecord = data.application || { status: 'CONTACT_VERIFICATION_PENDING' };
           state.editModeAfterRejection = false;
+          state.emailStage = 'guidance';
           state.step = 7;
           state.submitting = false;
           renderAppStep();
@@ -1207,15 +1468,16 @@
       }
 
       async function uploadScreenshot() {
-        const input = document.getElementById('screenshot-file');
-        const file = input && input.files && input.files[0];
-        if (!file) { showError(t('err_screenshot')); return; }
-        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-          showError(t('err_screenshot')); return;
+        if (state.submitting) return;
+        const file = state.selectedFile;
+        if (!file || !['image/jpeg', 'image/png'].includes(file.type) || file.size > MAX_UPLOAD_BYTES) {
+          showError(t('err_screenshot'));
+          return;
         }
 
-        const btn = document.getElementById('btn-upload-ss');
-        btn.disabled = true;
+        state.submitting = true;
+        const btn = document.getElementById('btn-submit-ss');
+        if (btn) { btn.disabled = true; btn.textContent = t('btn_submitting'); }
         showError('');
 
         try {
@@ -1229,12 +1491,18 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.success) throw new Error(data.error || t('err_network'));
-          state.applicationRecord = data.application || { status: 'EMAIL_VERIFIED' };
+
+          clearPreviewUrl();
+          state.selectedFile = null;
+          state.applicationRecord = data.application || { status: 'SCREENSHOT_PENDING_REVIEW' };
+          state.emailStage = 'pending_review';
+          state.submitting = false;
           renderAppStep();
         } catch (err) {
+          state.submitting = false;
           showError(err && err.message ? err.message : t('err_network'));
-          const retry = document.getElementById('btn-upload-ss');
-          if (retry) retry.disabled = false;
+          const retry = document.getElementById('btn-submit-ss');
+          if (retry) { retry.disabled = false; retry.textContent = t('btn_submit_verification'); }
         }
       }
 
@@ -1255,7 +1523,9 @@
       document.querySelectorAll('[data-legal]').forEach((link) => link.addEventListener('click', (e) => { e.preventDefault(); openLegalModal(link.getAttribute('data-legal')); }));
       document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
       document.getElementById('legal-modal').addEventListener('click', (e) => { if (e.target.id === 'legal-modal') closeLegalModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLegalModal(); });
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('image-lightbox').addEventListener('click', (e) => { if (e.target.id === 'image-lightbox') closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLegalModal(); closeLightbox(); } });
 
       (async function initSession() {
         try {
