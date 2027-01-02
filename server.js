@@ -12,7 +12,8 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const CHAT_ID = process.env.CHAT_ID;
-const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET || '';
+const WEBHOOK_PATH = '/api/telegram/webhook';
+const DEFAULT_RENDER_URL = 'https://care-international-funds.onrender.com';
 
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
@@ -38,7 +39,6 @@ const STATUSES = {
   EMAIL_VERIFIED: 'EMAIL_VERIFIED'
 };
 
-// Authorized admin Telegram IDs (from CHAT_ID + optional comma-separated ADMIN_TELEGRAM_IDS)
 const AUTHORIZED_ADMIN_IDS = new Set(
   [
     CHAT_ID,
@@ -48,8 +48,15 @@ const AUTHORIZED_ADMIN_IDS = new Set(
     .filter((v) => /^-?\d+$/.test(v))
 );
 
+const webhookState = {
+  configured: false,
+  targetUrl: null,
+  lastCheckedAt: null,
+  lastError: null
+};
+
 if (!BOT_TOKEN || !CHAT_ID) {
-  console.warn('WARNING: BOT_TOKEN and/or CHAT_ID are not set.');
+  console.warn('WARNING: BOT_TOKEN and/or CHAT_ID are not set. Telegram notifications and webhook sync are disabled.');
 }
 
 app.set('trust proxy', 1);
@@ -87,8 +94,8 @@ const upload = multer({
 let storeCache = {
   applications: {},
   processedCallbacks: {},
-  pendingRejections: {}, // adminId -> { referenceNumber, requestedAt, messageId }
-  messageToRef: {} // telegramMessageId -> referenceNumber
+  pendingRejections: {},
+  messageToRef: {}
 };
 let writeQueue = Promise.resolve();
 
@@ -148,6 +155,25 @@ function generateAccessToken() {
   return crypto.randomBytes(24).toString('hex');
 }
 
+function deriveWebhookSecret() {
+  if (process.env.TELEGRAM_WEBHOOK_SECRET) {
+    return String(process.env.TELEGRAM_WEBHOOK_SECRET);
+  }
+  if (!BOT_TOKEN) return '';
+  return crypto.createHmac('sha256', BOT_TOKEN).update('cif-telegram-webhook').digest('hex');
+}
+
+function resolvePublicWebhookUrl() {
+  const envUrl = String(process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || '').trim();
+  if (envUrl) {
+    return `${envUrl.replace(/\/+$/, '')}${WEBHOOK_PATH}`;
+  }
+  if (process.env.RENDER === 'true' || process.env.NODE_ENV === 'production') {
+    return `${DEFAULT_RENDER_URL}${WEBHOOK_PATH}`;
+  }
+  return null;
+}
+
 function addAudit(appRecord, action, actor, note) {
   appRecord.auditTrail = appRecord.auditTrail || [];
   appRecord.auditTrail.push({
@@ -168,11 +194,77 @@ function isAuthorizedAdmin(fromObj, chatObj) {
 }
 
 function verifyWebhookSecret(req) {
-  if (!WEBHOOK_SECRET) return true;
+  const expected = deriveWebhookSecret();
+  if (!expected) return true;
   const header = String(req.get('X-Telegram-Bot-Api-Secret-Token') || '');
   const a = Buffer.from(header);
-  const b = Buffer.from(WEBHOOK_SECRET);
+  const b = Buffer.from(expected);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+async function telegramRequest(method, payload) {
+  if (!BOT_TOKEN) throw new Error('BOT_TOKEN is not configured.');
+  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload || {})
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    throw new Error(`Telegram ${method} failed: ${data.description || res.status}`);
+  }
+  return data.result;
+}
+
+async function ensureTelegramWebhook() {
+  webhookState.lastCheckedAt = new Date().toISOString();
+  if (!BOT_TOKEN) {
+    webhookState.configured = false;
+    webhookState.lastError = 'BOT_TOKEN missing';
+    return;
+  }
+
+  const targetUrl = resolvePublicWebhookUrl();
+  webhookState.targetUrl = targetUrl;
+  if (!targetUrl) {
+    console.log('Skipping automatic Telegram webhook registration in local non-production mode.');
+    return;
+  }
+
+  const secretToken = deriveWebhookSecret();
+  const requiredUpdates = ['message', 'callback_query'];
+
+  try {
+    const info = await telegramRequest('getWebhookInfo', {});
+    const currentUrl = info && info.url ? String(info.url) : '';
+    const currentAllowed = Array.isArray(info && info.allowed_updates) ? info.allowed_updates : [];
+    const hasSecret = Boolean(info && info.has_custom_certificate === false && info.url === targetUrl && secretToken);
+    const updatesMatch =
+      requiredUpdates.every((u) => currentAllowed.includes(u)) &&
+      currentAllowed.length === requiredUpdates.length;
+
+    if (currentUrl === targetUrl && updatesMatch && (!secretToken || hasSecret)) {
+      webhookState.configured = true;
+      webhookState.lastError = null;
+      console.log(`Telegram webhook already active at ${targetUrl}`);
+      return;
+    }
+
+    await telegramRequest('setWebhook', {
+      url: targetUrl,
+      allowed_updates: requiredUpdates,
+      secret_token: secretToken || undefined,
+      drop_pending_updates: false
+    });
+
+    webhookState.configured = true;
+    webhookState.lastError = null;
+    console.log(`Telegram webhook registered automatically at ${targetUrl}`);
+  } catch (err) {
+    webhookState.configured = false;
+    webhookState.lastError = err.message;
+    console.error('Automatic Telegram webhook registration failed:', err.message);
+  }
 }
 
 function buildAdminMessage(appRecord) {
@@ -215,7 +307,11 @@ function buildAdminKeyboard(referenceNumber, status) {
     return { inline_keyboard: [] };
   }
   const rows = [];
-  if (status !== STATUSES.CONTACT_VERIFICATION_APPROVED && status !== STATUSES.EMAIL_VERIFICATION_SENT && status !== STATUSES.EMAIL_VERIFICATION_PENDING) {
+  if (
+    status !== STATUSES.CONTACT_VERIFICATION_APPROVED &&
+    status !== STATUSES.EMAIL_VERIFICATION_SENT &&
+    status !== STATUSES.EMAIL_VERIFICATION_PENDING
+  ) {
     rows.push([
       { text: 'Approve Contact', callback_data: `approve:${referenceNumber}` },
       { text: 'Reject / Request Correction', callback_data: `reject:${referenceNumber}` }
@@ -225,20 +321,6 @@ function buildAdminKeyboard(referenceNumber, status) {
     { text: 'Mark Email Verification Sent', callback_data: `emailsent:${referenceNumber}` }
   ]);
   return { inline_keyboard: rows };
-}
-
-async function telegramRequest(method, payload) {
-  if (!BOT_TOKEN) throw new Error('BOT_TOKEN is not configured.');
-  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) {
-    throw new Error(`Telegram ${method} failed: ${data.description || res.status}`);
-  }
-  return data.result;
 }
 
 async function sendTelegramPhoto(caption, buffer, filename, mimeType) {
@@ -325,7 +407,16 @@ function validateSubmissionBody(body) {
 
 app.get('/api/health', (_req, res) => {
   const configured = Boolean(BOT_TOKEN && CHAT_ID);
-  res.status(configured ? 200 : 503).json({ status: configured ? 'ok' : 'degraded', telegram: configured ? 'configured' : 'unconfigured' });
+  res.status(configured ? 200 : 503).json({
+    status: configured ? 'ok' : 'degraded',
+    telegram: configured ? 'configured' : 'unconfigured',
+    webhook: {
+      configured: webhookState.configured,
+      path: WEBHOOK_PATH,
+      lastCheckedAt: webhookState.lastCheckedAt,
+      lastError: webhookState.lastError ? 'check_server_logs' : null
+    }
+  });
 });
 
 app.post('/api/applications', submitLimiter, async (req, res) => {
@@ -516,7 +607,6 @@ async function handleCallbackQuery(cb) {
     return;
   }
 
-  // Idempotency guard for duplicate Telegram retries
   if (cbId && storeCache.processedCallbacks[cbId]) {
     await telegramRequest('answerCallbackQuery', {
       callback_query_id: cbId,
@@ -630,7 +720,6 @@ async function handleAdminMessage(msg) {
   const pending = storeCache.pendingRejections[actorId];
   let ref = pending ? pending.referenceNumber : null;
 
-  // Allow replying directly to an application notification with /reject <reason>
   if (!ref && msg.reply_to_message && msg.reply_to_message.message_id) {
     ref = storeCache.messageToRef[String(msg.reply_to_message.message_id)] || null;
   }
@@ -667,7 +756,7 @@ async function handleAdminMessage(msg) {
   });
 }
 
-app.post('/api/telegram/webhook', async (req, res) => {
+app.post(WEBHOOK_PATH, async (req, res) => {
   if (!verifyWebhookSecret(req)) {
     return res.status(401).json({ ok: false });
   }
@@ -690,6 +779,9 @@ app.get('*', (_req, res) => {
 
 const server = app.listen(PORT, () => {
   console.log(`CARE INTERNATIONAL FUNDS server running on port ${PORT}`);
+  ensureTelegramWebhook().catch((err) => {
+    console.error('Startup webhook sync error:', err.message);
+  });
 });
 
 function gracefulShutdown(signal) {
