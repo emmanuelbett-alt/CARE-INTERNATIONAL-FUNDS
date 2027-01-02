@@ -1,6 +1,6 @@
 {
   "name": "care-international-funds-ethiopia",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Multilingual nonprofit support, application, and multi-stage Telegram verification platform for CARE INTERNATIONAL FUNDS (Ethiopia).",
   "main": "server.js",
   "scripts": {
