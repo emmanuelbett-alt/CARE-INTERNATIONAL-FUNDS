@@ -12,8 +12,9 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const CHAT_ID = process.env.CHAT_ID;
+const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET || '';
 
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const STORE_FILE = path.join(DATA_DIR, 'applications.json');
 
@@ -37,8 +38,18 @@ const STATUSES = {
   EMAIL_VERIFIED: 'EMAIL_VERIFIED'
 };
 
+// Authorized admin Telegram IDs (from CHAT_ID + optional comma-separated ADMIN_TELEGRAM_IDS)
+const AUTHORIZED_ADMIN_IDS = new Set(
+  [
+    CHAT_ID,
+    ...(process.env.ADMIN_TELEGRAM_IDS || '').split(',')
+  ]
+    .map((v) => String(v || '').trim())
+    .filter((v) => /^-?\d+$/.test(v))
+);
+
 if (!BOT_TOKEN || !CHAT_ID) {
-  console.warn('WARNING: BOT_TOKEN and/or CHAT_ID are not set. Telegram notifications and callbacks will fail until configured.');
+  console.warn('WARNING: BOT_TOKEN and/or CHAT_ID are not set.');
 }
 
 app.set('trust proxy', 1);
@@ -57,14 +68,13 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false });
-const submitLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 15, standardHeaders: true, legacyHeaders: false });
+const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 180, standardHeaders: true, legacyHeaders: false });
+const submitLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 20, standardHeaders: true, legacyHeaders: false });
 app.use('/api/', apiLimiter);
 
-// Multer for screenshot uploads (memory-checked & saved safely)
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -74,8 +84,12 @@ const upload = multer({
   }
 });
 
-// Persistent JSON Store with serialized write queue
-let storeCache = { applications: {} };
+let storeCache = {
+  applications: {},
+  processedCallbacks: {},
+  pendingRejections: {}, // adminId -> { referenceNumber, requestedAt, messageId }
+  messageToRef: {} // telegramMessageId -> referenceNumber
+};
 let writeQueue = Promise.resolve();
 
 function ensureStorageSync() {
@@ -83,8 +97,13 @@ function ensureStorageSync() {
   if (fs.existsSync(STORE_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
-      if (parsed && typeof parsed.applications === 'object') {
-        storeCache = parsed;
+      if (parsed && typeof parsed === 'object') {
+        storeCache = {
+          applications: parsed.applications || {},
+          processedCallbacks: parsed.processedCallbacks || {},
+          pendingRejections: parsed.pendingRejections || {},
+          messageToRef: parsed.messageToRef || {}
+        };
       }
     } catch (err) {
       console.error('Failed to read applications store:', err.message);
@@ -134,14 +153,26 @@ function addAudit(appRecord, action, actor, note) {
   appRecord.auditTrail.push({
     action,
     actor: String(actor || 'system'),
-    note: note ? String(note).slice(0, 500) : '',
+    note: note ? String(note).slice(0, 800) : '',
     timestamp: new Date().toISOString()
   });
 }
 
-function isAuthorizedAdminChat(chatIdOrUserId) {
-  if (!CHAT_ID) return false;
-  return String(chatIdOrUserId) === String(CHAT_ID);
+function isAuthorizedAdmin(fromObj, chatObj) {
+  const fromId = fromObj && fromObj.id != null ? String(fromObj.id) : '';
+  const chatId = chatObj && chatObj.id != null ? String(chatObj.id) : '';
+  if (!AUTHORIZED_ADMIN_IDS.size) return false;
+  if (fromId && AUTHORIZED_ADMIN_IDS.has(fromId)) return true;
+  if (CHAT_ID && chatId && chatId === String(CHAT_ID) && fromId && AUTHORIZED_ADMIN_IDS.has(fromId)) return true;
+  return false;
+}
+
+function verifyWebhookSecret(req) {
+  if (!WEBHOOK_SECRET) return true;
+  const header = String(req.get('X-Telegram-Bot-Api-Secret-Token') || '');
+  const a = Buffer.from(header);
+  const b = Buffer.from(WEBHOOK_SECRET);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
 function buildAdminMessage(appRecord) {
@@ -153,9 +184,8 @@ function buildAdminMessage(appRecord) {
     '====================================',
     `Reference: ${appRecord.referenceNumber}`,
     `Status: ${appRecord.status}`,
-    `Language: ${appRecord.language.toUpperCase()}`,
-    `Submitted: ${appRecord.submittedAt}`,
     `Revision: ${appRecord.revision || 1}`,
+    `Submitted: ${appRecord.submittedAt}`,
     '',
     '--- APPLICANT DETAILS ---',
     `Full Name: ${p.fullName}`,
@@ -174,21 +204,27 @@ function buildAdminMessage(appRecord) {
     `Q4: ${a.q4}`,
     `Q5: ${a.q5 || 'N/A'}`
   ];
+  if (appRecord.rejectionReason) {
+    lines.push('', `Last Rejection Reason: ${appRecord.rejectionReason}`);
+  }
   return lines.join('\n').slice(0, 3900);
 }
 
-function buildAdminKeyboard(referenceNumber) {
-  return {
-    inline_keyboard: [
-      [
-        { text: 'Approve Contact Verification', callback_data: `approve:${referenceNumber}` },
-        { text: 'Reject / Request Correction', callback_data: `reject:${referenceNumber}` }
-      ],
-      [
-        { text: 'Mark Email Verification Sent', callback_data: `emailsent:${referenceNumber}` }
-      ]
-    ]
-  };
+function buildAdminKeyboard(referenceNumber, status) {
+  if (status === STATUSES.EMAIL_VERIFIED) {
+    return { inline_keyboard: [] };
+  }
+  const rows = [];
+  if (status !== STATUSES.CONTACT_VERIFICATION_APPROVED && status !== STATUSES.EMAIL_VERIFICATION_SENT && status !== STATUSES.EMAIL_VERIFICATION_PENDING) {
+    rows.push([
+      { text: 'Approve Contact', callback_data: `approve:${referenceNumber}` },
+      { text: 'Reject / Request Correction', callback_data: `reject:${referenceNumber}` }
+    ]);
+  }
+  rows.push([
+    { text: 'Mark Email Verification Sent', callback_data: `emailsent:${referenceNumber}` }
+  ]);
+  return { inline_keyboard: rows };
 }
 
 async function telegramRequest(method, payload) {
@@ -229,6 +265,7 @@ function sanitizeApplicantView(appRecord) {
     language: appRecord.language,
     status: appRecord.status,
     rejectionReason: appRecord.rejectionReason || '',
+    revision: appRecord.revision || 1,
     submittedAt: appRecord.submittedAt,
     updatedAt: appRecord.updatedAt,
     screenshotUploaded: Boolean(appRecord.screenshot),
@@ -286,13 +323,11 @@ function validateSubmissionBody(body) {
   };
 }
 
-// Health check (never exposes credentials)
 app.get('/api/health', (_req, res) => {
   const configured = Boolean(BOT_TOKEN && CHAT_ID);
   res.status(configured ? 200 : 503).json({ status: configured ? 'ok' : 'degraded', telegram: configured ? 'configured' : 'unconfigured' });
 });
 
-// Create application
 app.post('/api/applications', submitLimiter, async (req, res) => {
   try {
     const body = req.body || {};
@@ -331,11 +366,10 @@ app.post('/api/applications', submitLimiter, async (req, res) => {
     };
     addAudit(record, STATUSES.APPLICATION_RECEIVED, 'applicant', 'Initial application submitted.');
 
-    // Notify Telegram administrator before claiming success
-    await telegramRequest('sendMessage', {
+    const sentMsg = await telegramRequest('sendMessage', {
       chat_id: CHAT_ID,
       text: buildAdminMessage(record),
-      reply_markup: buildAdminKeyboard(referenceNumber)
+      reply_markup: buildAdminKeyboard(referenceNumber, STATUSES.CONTACT_VERIFICATION_PENDING)
     });
 
     record.status = STATUSES.CONTACT_VERIFICATION_PENDING;
@@ -343,6 +377,9 @@ app.post('/api/applications', submitLimiter, async (req, res) => {
     addAudit(record, STATUSES.CONTACT_VERIFICATION_PENDING, 'telegram_bot', 'Sent to administrator for preliminary contact review.');
 
     storeCache.applications[referenceNumber] = record;
+    if (sentMsg && sentMsg.message_id) {
+      storeCache.messageToRef[String(sentMsg.message_id)] = referenceNumber;
+    }
     await persistStore();
 
     return res.status(201).json({
@@ -357,7 +394,6 @@ app.post('/api/applications', submitLimiter, async (req, res) => {
   }
 });
 
-// Applicant-scoped status lookup (requires matching per-application accessToken)
 app.get('/api/applications/:reference', (req, res) => {
   const ref = String(req.params.reference || '').trim();
   const token = String(req.query.token || '').trim();
@@ -369,7 +405,6 @@ app.get('/api/applications/:reference', (req, res) => {
   return res.json({ success: true, application: sanitizeApplicantView(record) });
 });
 
-// Resubmit after CONTACT_VERIFICATION_REJECTED
 app.post('/api/applications/:reference/resubmit', submitLimiter, async (req, res) => {
   try {
     const ref = String(req.params.reference || '').trim();
@@ -398,11 +433,14 @@ app.post('/api/applications/:reference/resubmit', submitLimiter, async (req, res
     record.updatedAt = new Date().toISOString();
     addAudit(record, 'RESUBMITTED', 'applicant', `Revision ${record.revision} submitted after correction.`);
 
-    await telegramRequest('sendMessage', {
+    const sentMsg = await telegramRequest('sendMessage', {
       chat_id: CHAT_ID,
       text: `RESUBMISSION (REV ${record.revision})\n` + buildAdminMessage(record),
-      reply_markup: buildAdminKeyboard(ref)
+      reply_markup: buildAdminKeyboard(ref, record.status)
     });
+    if (sentMsg && sentMsg.message_id) {
+      storeCache.messageToRef[String(sentMsg.message_id)] = ref;
+    }
 
     await persistStore();
     return res.json({ success: true, application: sanitizeApplicantView(record) });
@@ -412,7 +450,6 @@ app.post('/api/applications/:reference/resubmit', submitLimiter, async (req, res
   }
 });
 
-// Screenshot upload (only allowed after contact verification is approved)
 app.post('/api/applications/:reference/screenshot', submitLimiter, upload.single('screenshot'), async (req, res) => {
   try {
     const ref = String(req.params.reference || '').trim();
@@ -459,67 +496,194 @@ app.post('/api/applications/:reference/screenshot', submitLimiter, upload.single
   }
 });
 
-// Telegram webhook for authenticated administrator actions
-app.post('/api/telegram/webhook', async (req, res) => {
-  const cb = req.body && req.body.callback_query;
-  if (!cb) return res.json({ ok: true });
-
-  const cbId = cb.id;
+async function handleCallbackQuery(cb) {
+  const cbId = String(cb.id || '');
   const data = String(cb.data || '');
-  const actorChatId = cb.message && cb.message.chat && cb.message.chat.id;
-  const actorUser = cb.from ? `${cb.from.username || cb.from.id}` : 'unknown';
+  const fromObj = cb.from || {};
+  const msgObj = cb.message || {};
+  const chatObj = msgObj.chat || {};
+  const actorId = String(fromObj.id || '');
+  const actorLabel = fromObj.username ? `@${fromObj.username}` : actorId || 'unknown';
 
-  try {
-    if (!isAuthorizedAdminChat(actorChatId)) {
-      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Unauthorized administrator.', show_alert: true });
-      return res.json({ ok: true });
+  if (!isAuthorizedAdmin(fromObj, chatObj)) {
+    if (cbId) {
+      await telegramRequest('answerCallbackQuery', {
+        callback_query_id: cbId,
+        text: 'Unauthorized administrator.',
+        show_alert: true
+      }).catch(() => {});
     }
-
-    const [action, ref] = data.split(':');
-    const record = storeCache.applications[ref];
-    if (!record) {
-      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Application reference not found.', show_alert: true });
-      return res.json({ ok: true });
-    }
-
-    if (action === 'approve') {
-      if (record.status === STATUSES.CONTACT_VERIFICATION_APPROVED || record.status === STATUSES.EMAIL_VERIFIED) {
-        await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already approved.', show_alert: false });
-        return res.json({ ok: true });
-      }
-      record.status = STATUSES.CONTACT_VERIFICATION_APPROVED;
-      record.rejectionReason = '';
-      record.updatedAt = new Date().toISOString();
-      addAudit(record, STATUSES.CONTACT_VERIFICATION_APPROVED, `tg:${actorUser}`, 'Contact verification approved.');
-      await persistStore();
-
-      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Approved ${ref}` });
-      await telegramRequest('sendMessage', { chat_id: CHAT_ID, text: `APPROVED: ${ref} (${record.personal.fullName}) unlocked Email Verification.` });
-    } else if (action === 'reject') {
-      record.status = STATUSES.CONTACT_VERIFICATION_REJECTED;
-      record.rejectionReason = 'Please verify and correct your Telegram-registered phone number and contact details, then resubmit.';
-      record.updatedAt = new Date().toISOString();
-      addAudit(record, STATUSES.CONTACT_VERIFICATION_REJECTED, `tg:${actorUser}`, record.rejectionReason);
-      await persistStore();
-
-      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Correction requested for ${ref}` });
-      await telegramRequest('sendMessage', { chat_id: CHAT_ID, text: `CORRECTION REQUESTED: ${ref} (${record.personal.fullName}) — Telegram phone review.` });
-    } else if (action === 'emailsent') {
-      record.status = STATUSES.EMAIL_VERIFICATION_SENT;
-      record.updatedAt = new Date().toISOString();
-      addAudit(record, STATUSES.EMAIL_VERIFICATION_SENT, `tg:${actorUser}`, 'Email verification message marked as sent.');
-      await persistStore();
-
-      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Email marked sent for ${ref}` });
-    }
-  } catch (err) {
-    console.error('Telegram callback error:', err.message);
+    return;
   }
 
+  // Idempotency guard for duplicate Telegram retries
+  if (cbId && storeCache.processedCallbacks[cbId]) {
+    await telegramRequest('answerCallbackQuery', {
+      callback_query_id: cbId,
+      text: 'Action already processed.',
+      show_alert: false
+    }).catch(() => {});
+    return;
+  }
+
+  const match = data.match(/^(approve|reject|emailsent):([A-Z0-9-]+)$/);
+  if (!match) {
+    if (cbId) {
+      await telegramRequest('answerCallbackQuery', {
+        callback_query_id: cbId,
+        text: 'Invalid callback action.',
+        show_alert: true
+      }).catch(() => {});
+    }
+    return;
+  }
+
+  const [, action, ref] = match;
+  const record = storeCache.applications[ref];
+  if (!record) {
+    if (cbId) {
+      await telegramRequest('answerCallbackQuery', {
+        callback_query_id: cbId,
+        text: 'Application reference not found.',
+        show_alert: true
+      }).catch(() => {});
+    }
+    return;
+  }
+
+  if (cbId) {
+    storeCache.processedCallbacks[cbId] = { ref, action, at: new Date().toISOString() };
+  }
+
+  if (action === 'approve') {
+    if (record.status === STATUSES.EMAIL_VERIFIED) {
+      await persistStore();
+      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already verified.' });
+      return;
+    }
+    delete storeCache.pendingRejections[actorId];
+    record.status = STATUSES.CONTACT_VERIFICATION_APPROVED;
+    record.rejectionReason = '';
+    record.updatedAt = new Date().toISOString();
+    addAudit(record, STATUSES.CONTACT_VERIFICATION_APPROVED, `tg:${actorLabel}`, 'Contact verification approved.');
+
+    if (msgObj.message_id) {
+      await telegramRequest('editMessageReplyMarkup', {
+        chat_id: chatObj.id,
+        message_id: msgObj.message_id,
+        reply_markup: buildAdminKeyboard(ref, record.status)
+      }).catch(() => {});
+    }
+
+    await persistStore();
+    await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Approved ${ref}` });
+    await telegramRequest('sendMessage', {
+      chat_id: chatObj.id || CHAT_ID,
+      text: `APPROVED (${new Date().toISOString()})\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nBy: ${actorLabel}\nNext Stage: Email Verification unlocked.`
+    });
+  } else if (action === 'reject') {
+    if (record.status === STATUSES.EMAIL_VERIFIED) {
+      await persistStore();
+      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already verified.' });
+      return;
+    }
+    storeCache.pendingRejections[actorId] = {
+      referenceNumber: ref,
+      chatId: chatObj.id || CHAT_ID,
+      sourceMessageId: msgObj.message_id || null,
+      requestedAt: new Date().toISOString()
+    };
+    await persistStore();
+
+    await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Enter correction reason for ${ref}` });
+    await telegramRequest('sendMessage', {
+      chat_id: chatObj.id || CHAT_ID,
+      reply_to_message_id: msgObj.message_id || undefined,
+      text: `CORRECTION REASON REQUIRED\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nTelegram Phone: ${record.personal.telegramNumber}\n\nReply to this message with the specific reason/correction needed (or send /cancel).`
+    });
+  } else if (action === 'emailsent') {
+    if (record.status === STATUSES.EMAIL_VERIFIED) {
+      await persistStore();
+      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already verified.' });
+      return;
+    }
+    record.status = STATUSES.EMAIL_VERIFICATION_SENT;
+    record.updatedAt = new Date().toISOString();
+    addAudit(record, STATUSES.EMAIL_VERIFICATION_SENT, `tg:${actorLabel}`, 'Email verification message marked as sent.');
+    await persistStore();
+
+    await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Email marked sent for ${ref}` });
+    await telegramRequest('sendMessage', {
+      chat_id: chatObj.id || CHAT_ID,
+      text: `EMAIL_VERIFICATION_SENT\nReference: ${ref}\nEmail: ${record.personal.email}\nBy: ${actorLabel}`
+    });
+  }
+}
+
+async function handleAdminMessage(msg) {
+  const fromObj = msg.from || {};
+  const chatObj = msg.chat || {};
+  const actorId = String(fromObj.id || '');
+  const text = sanitizeText(msg.text || '', 800);
+  if (!text || !isAuthorizedAdmin(fromObj, chatObj)) return;
+
+  const pending = storeCache.pendingRejections[actorId];
+  let ref = pending ? pending.referenceNumber : null;
+
+  // Allow replying directly to an application notification with /reject <reason>
+  if (!ref && msg.reply_to_message && msg.reply_to_message.message_id) {
+    ref = storeCache.messageToRef[String(msg.reply_to_message.message_id)] || null;
+  }
+
+  if (!ref) return;
+  const record = storeCache.applications[ref];
+  if (!record) {
+    delete storeCache.pendingRejections[actorId];
+    await persistStore();
+    return;
+  }
+
+  if (text.toLowerCase() === '/cancel') {
+    delete storeCache.pendingRejections[actorId];
+    await persistStore();
+    await telegramRequest('sendMessage', { chat_id: chatObj.id, text: `Cancelled rejection prompt for ${ref}.` });
+    return;
+  }
+
+  const reason = text.replace(/^\/reject\s*/i, '').trim() || 'Please verify and correct your Telegram-registered phone number and contact details.';
+  const actorLabel = fromObj.username ? `@${fromObj.username}` : actorId;
+
+  record.status = STATUSES.CONTACT_VERIFICATION_REJECTED;
+  record.rejectionReason = reason;
+  record.updatedAt = new Date().toISOString();
+  addAudit(record, STATUSES.CONTACT_VERIFICATION_REJECTED, `tg:${actorLabel}`, reason);
+
+  delete storeCache.pendingRejections[actorId];
+  await persistStore();
+
+  await telegramRequest('sendMessage', {
+    chat_id: chatObj.id,
+    text: `REJECTED / CORRECTION REQUESTED (${record.updatedAt})\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nReason: ${reason}\nBy: ${actorLabel}`
+  });
+}
+
+app.post('/api/telegram/webhook', async (req, res) => {
+  if (!verifyWebhookSecret(req)) {
+    return res.status(401).json({ ok: false });
+  }
+  const update = req.body || {};
+  try {
+    if (update.callback_query) {
+      await handleCallbackQuery(update.callback_query);
+    } else if (update.message && update.message.text) {
+      await handleAdminMessage(update.message);
+    }
+  } catch (err) {
+    console.error('Telegram webhook processing error:', err.message);
+  }
   return res.json({ ok: true });
 });
 
-// SPA fallback
 app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
