@@ -18,21 +18,15 @@
       --text-muted: #4b5d56;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
       --shadow-sm: 0 2px 8px rgba(11, 61, 46, 0.06);
       --shadow-md: 0 10px 30px rgba(11, 61, 46, 0.12);
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Noto Sans Ethiopic", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-dark);
@@ -40,842 +34,172 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
-
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* Full-Screen Language Gate */
     #language-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
+      position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(135deg, #07291f 0%, #0b3d2e 45%, #107c55 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      overflow-y: auto;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; overflow-y: auto;
     }
-
-    .gate-container {
-      width: 100%;
-      max-width: 920px;
-      text-align: center;
-      color: var(--white);
-      animation: fadeUp 0.45s ease;
-    }
-
+    .gate-container { width: 100%; max-width: 920px; text-align: center; color: var(--white); animation: fadeUp 0.45s ease; }
     .gate-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(212, 160, 23, 0.55);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #f7d674;
-      margin-bottom: 24px;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 160, 23, 0.55);
+      padding: 8px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.08em; color: #f7d674; margin-bottom: 24px; text-transform: uppercase;
     }
-
-    .gate-title {
-      font-size: clamp(1.85rem, 4vw, 3rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
-    }
-
-    .gate-subtitle {
-      font-size: clamp(1rem, 2vw, 1.18rem);
-      color: #d7ebe3;
-      margin-bottom: 36px;
-      max-width: 680px;
-      margin-inline: auto;
-    }
-
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
-      max-width: 840px;
-      margin: 0 auto;
-    }
-
+    .gate-title { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .gate-subtitle { font-size: clamp(1rem, 2vw, 1.18rem); color: #d7ebe3; margin-bottom: 36px; max-width: 680px; margin-inline: auto; }
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; max-width: 840px; margin: 0 auto; }
     .lang-card {
-      background: rgba(255, 255, 255, 0.98);
-      color: var(--text-dark);
-      border-radius: var(--radius);
-      padding: 28px 22px;
-      border: 2px solid transparent;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      background: rgba(255, 255, 255, 0.98); color: var(--text-dark); border-radius: var(--radius);
+      padding: 28px 22px; border: 2px solid transparent; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease; display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
-
-    .lang-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
-    .lang-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--green-light);
-      color: var(--green-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .lang-name {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--green-deep);
-    }
-
-    .lang-sub {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .lang-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .lang-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--green-light); color: var(--green-deep); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; }
+    .lang-name { font-size: 1.3rem; font-weight: 700; color: var(--green-deep); }
+    .lang-sub { font-size: 0.9rem; color: var(--text-muted); }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.98rem; font-weight: 700;
+      cursor: pointer; border: none; transition: all 0.2s ease; text-decoration: none; font-family: inherit;
     }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--green-deep), var(--green-emerald));
-      color: var(--white);
-      box-shadow: 0 6px 16px rgba(16, 124, 85, 0.28);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #c9930e, #e5b832);
-      color: #14221b;
-      box-shadow: 0 8px 22px rgba(212, 160, 23, 0.35);
-    }
-
-    .btn-gold:hover:not(:disabled) {
-      filter: brightness(1.06);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: var(--white);
-      color: var(--green-deep);
-      border: 1.5px solid var(--grey-border);
-    }
-
-    .btn-outline:hover:not(:disabled) {
-      border-color: var(--green-emerald);
-      background: var(--green-light);
-    }
-
-    .btn-lg {
-      padding: 15px 32px;
-      font-size: 1.05rem;
-    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--green-deep), var(--green-emerald)); color: var(--white); box-shadow: 0 6px 16px rgba(16, 124, 85, 0.28); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #c9930e, #e5b832); color: #14221b; box-shadow: 0 8px 22px rgba(212, 160, 23, 0.35); }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-2px); }
+    .btn-outline { background: var(--white); color: var(--green-deep); border: 1.5px solid var(--grey-border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--green-emerald); background: var(--green-light); }
+    .btn-lg { padding: 15px 32px; font-size: 1.05rem; }
 
     /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.97);
-      border-bottom: 1px solid var(--grey-border);
-    }
-
-    .nav-wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      position: relative;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--green-deep);
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--green-deep), var(--green-emerald));
-      color: #f7d674;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--green-emerald);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-select {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--grey-border);
-      background: var(--white);
-      color: var(--green-deep);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1.5px solid var(--grey-border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 1.2rem;
-      color: var(--green-deep);
-      cursor: pointer;
-    }
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--grey-border); }
+    .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--green-deep); font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--green-deep), var(--green-emerald)); color: #f7d674; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.92rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green-emerald); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-select { padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--grey-border); background: var(--white); color: var(--green-deep); font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
+    .menu-toggle { display: none; background: transparent; border: 1.5px solid var(--grey-border); border-radius: 8px; padding: 6px 10px; font-size: 1.2rem; color: var(--green-deep); cursor: pointer; }
 
     /* Hero */
     .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(212, 160, 23, 0.22), transparent 45%),
-        linear-gradient(120deg, #06251c 0%, #0b3d2e 55%, #107c55 100%);
-      color: var(--white);
-      padding: 88px 20px 96px;
-      border-bottom: 4px solid var(--gold);
+      background: radial-gradient(circle at 85% 20%, rgba(212, 160, 23, 0.22), transparent 45%), linear-gradient(120deg, #06251c 0%, #0b3d2e 55%, #107c55 100%);
+      color: var(--white); padding: 88px 20px 96px; border-bottom: 4px solid var(--gold);
     }
-
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: rgba(212, 160, 23, 0.2);
-      border: 1px solid rgba(247, 214, 116, 0.55);
-      color: #fbe089;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.45rem);
-      font-weight: 800;
-      line-height: 1.12;
-      max-width: 820px;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: #e3f2ec;
-      max-width: 660px;
-      margin-bottom: 32px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero-pill { display: inline-block; background: rgba(212, 160, 23, 0.2); border: 1px solid rgba(247, 214, 116, 0.55); color: #fbe089; padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.45rem); font-weight: 800; line-height: 1.12; max-width: 820px; margin-bottom: 20px; }
+    .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: #e3f2ec; max-width: 660px; margin-bottom: 32px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 
     /* Sections */
-    .section {
-      padding: 72px 20px;
-    }
-
-    .section-alt {
-      background: var(--white);
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 44px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      color: var(--green-emerald);
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      color: var(--green-deep);
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--grey-border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--green-light);
-      color: var(--green-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.2rem;
-      margin-bottom: 16px;
-    }
-
-    .card h3 {
-      color: var(--green-deep);
-      font-size: 1.18rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
+    .section { padding: 72px 20px; }
+    .section-alt { background: var(--white); }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .section-tag { display: inline-block; color: var(--green-emerald); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); color: var(--green-deep); margin-bottom: 12px; line-height: 1.2; }
+    .section-header p { color: var(--text-muted); font-size: 1.02rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .card { background: var(--white); border: 1px solid var(--grey-border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+    .card-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--green-light); color: var(--green-deep); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 16px; }
+    .card h3 { color: var(--green-deep); font-size: 1.18rem; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.96rem; }
 
     /* Steps Grid */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
-    }
-
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--grey-border);
-      border-top: 4px solid var(--green-emerald);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      color: #8f6806;
-      font-weight: 800;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    .step-card { background: var(--white); border: 1px solid var(--grey-border); border-top: 4px solid var(--green-emerald); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+    .step-num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--gold-light); color: #8f6806; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 12px; }
 
     /* FAQ */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: var(--white); border: 1px solid var(--grey-border); border-radius: 12px; overflow: hidden; }
+    .faq-btn { width: 100%; text-align: left; padding: 18px 22px; background: transparent; border: none; font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--green-deep); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-answer { padding: 0 22px 18px; color: var(--text-muted); font-size: 0.95rem; display: none; }
+    .faq-item.open .faq-answer { display: block; }
 
-    .faq-item {
-      background: var(--white);
-      border: 1px solid var(--grey-border);
-      border-radius: 12px;
-      overflow: hidden;
+    /* Application & Verification View */
+    #application-view { max-width: 820px; margin: 40px auto 72px; padding: 0 20px; }
+    .app-card { background: var(--white); border: 1px solid var(--grey-border); border-radius: 18px; padding: 36px; box-shadow: var(--shadow-md); animation: fadeUp 0.3s ease; }
+    .progress-wrap { margin-bottom: 28px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: var(--green-deep); margin-bottom: 8px; gap: 12px; flex-wrap: wrap; }
+    .progress-bar { width: 100%; height: 10px; background: var(--green-light); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green-emerald), var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
+    .app-heading { font-size: 1.45rem; color: var(--green-deep); margin-bottom: 10px; line-height: 1.3; }
+    .app-desc { color: var(--text-muted); margin-bottom: 22px; font-size: 0.96rem; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; font-size: 0.94rem; }
+    .field-note-important {
+      margin-top: 8px; padding: 11px 14px; border-radius: 10px;
+      background: var(--gold-light); border-left: 4px solid var(--gold);
+      color: var(--text-dark); font-size: 0.9rem; font-weight: 600;
     }
+    .form-control { width: 100%; padding: 13px 15px; border-radius: 10px; border: 1.5px solid var(--grey-border); font-family: inherit; font-size: 0.98rem; color: var(--text-dark); background: var(--white); transition: border-color 0.2s, box-shadow 0.2s; }
+    .form-control:focus { outline: none; border-color: var(--green-emerald); box-shadow: 0 0 0 3px rgba(16, 124, 85, 0.14); }
+    .form-control[readonly] { background: var(--grey-bg); color: var(--green-deep); font-weight: 700; }
+    textarea.form-control { min-height: 130px; resize: vertical; }
+    .radio-group { display: flex; flex-direction: column; gap: 12px; }
+    .radio-option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px solid var(--grey-border); border-radius: 10px; cursor: pointer; transition: all 0.2s ease; }
+    .radio-option:hover, .radio-option.selected { border-color: var(--green-emerald); background: var(--green-light); }
+    .radio-option input { accent-color: var(--green-emerald); width: 18px; height: 18px; }
+    .error-banner { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; font-size: 0.92rem; font-weight: 600; margin-bottom: 18px; }
+    .warn-banner { background: var(--warn-bg); color: #78350f; border: 1px solid var(--warn-border); border-radius: 10px; padding: 14px 16px; font-size: 0.94rem; margin-bottom: 18px; }
+    .info-banner { background: var(--green-light); color: var(--green-deep); border: 1px solid #a7d7c3; border-radius: 10px; padding: 14px 16px; font-size: 0.94rem; margin-bottom: 18px; }
+    .form-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
 
-    .faq-btn {
-      width: 100%;
-      text-align: left;
-      padding: 18px 22px;
-      background: transparent;
-      border: none;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--green-deep);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    /* Review & Status */
+    .review-section { background: var(--grey-bg); border: 1px solid var(--grey-border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .review-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--grey-border); padding-bottom: 8px; }
+    .review-section-header h3 { color: var(--green-deep); font-size: 1.05rem; }
+    .review-item { margin-bottom: 12px; }
+    .review-item:last-child { margin-bottom: 0; }
+    .review-label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .review-val { font-size: 0.98rem; color: var(--text-dark); white-space: pre-wrap; margin-top: 2px; }
+    .consent-box { background: var(--gold-light); border: 1px solid #ebd082; border-radius: 12px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; cursor: pointer; }
+    .consent-box input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--green-deep); flex-shrink: 0; }
+    .status-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em; background: var(--green-deep); color: #fbe089; }
+    .ref-pill { display: inline-block; background: var(--green-deep); color: #fbe089; padding: 10px 20px; border-radius: 10px; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.06em; margin: 12px 0; }
 
-    .faq-answer {
-      padding: 0 22px 18px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      display: none;
-    }
-
-    .faq-item.open .faq-answer {
-      display: block;
-    }
-
-    /* Application View */
-    #application-view {
-      max-width: 780px;
-      margin: 40px auto 72px;
-      padding: 0 20px;
-    }
-
-    .app-card {
-      background: var(--white);
-      border: 1px solid var(--grey-border);
-      border-radius: 18px;
-      padding: 36px;
-      box-shadow: var(--shadow-md);
-      animation: fadeUp 0.3s ease;
-    }
-
-    .progress-wrap {
-      margin-bottom: 28px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--green-deep);
-      margin-bottom: 8px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--green-light);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--green-emerald), var(--gold));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .app-heading {
-      font-size: 1.45rem;
-      color: var(--green-deep);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .app-desc {
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      font-size: 0.96rem;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-label {
-      display: block;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 8px;
-      font-size: 0.94rem;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 10px;
-      border: 1.5px solid var(--grey-border);
-      font-family: inherit;
-      font-size: 0.98rem;
-      color: var(--text-dark);
-      background: var(--white);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--green-emerald);
-      box-shadow: 0 0 0 3px rgba(16, 124, 85, 0.14);
-    }
-
-    .form-control[readonly] {
-      background: var(--grey-bg);
-      color: var(--green-deep);
-      font-weight: 700;
-    }
-
-    textarea.form-control {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    .radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 1.5px solid var(--grey-border);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .radio-option:hover,
-    .radio-option.selected {
-      border-color: var(--green-emerald);
-      background: var(--green-light);
-    }
-
-    .radio-option input {
-      accent-color: var(--green-emerald);
-      width: 18px;
-      height: 18px;
-    }
-
-    .error-banner {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 28px;
-      flex-wrap: wrap;
-    }
-
-    /* Review */
-    .review-section {
-      background: var(--grey-bg);
-      border: 1px solid var(--grey-border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .review-section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--grey-border);
-      padding-bottom: 8px;
-    }
-
-    .review-section-header h3 {
-      color: var(--green-deep);
-      font-size: 1.05rem;
-    }
-
-    .review-item {
-      margin-bottom: 12px;
-    }
-
-    .review-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .review-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .review-val {
-      font-size: 0.98rem;
-      color: var(--text-dark);
-      white-space: pre-wrap;
-      margin-top: 2px;
-    }
-
-    .consent-box {
-      background: var(--gold-light);
-      border: 1px solid #ebd082;
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 20px;
-      cursor: pointer;
-    }
-
-    .consent-box input {
-      margin-top: 4px;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--green-deep);
-      flex-shrink: 0;
-    }
-
-    /* Confirmation */
-    .confirm-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
-
-    .confirm-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--green-light);
-      color: var(--green-emerald);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      margin: 0 auto 20px;
-    }
-
-    .ref-pill {
-      display: inline-block;
-      background: var(--green-deep);
-      color: #fbe089;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      margin: 18px 0;
-    }
+    /* Guidance Images & Upload */
+    .guidance-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .guidance-gallery img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--grey-border); display: block; }
+    .upload-box { border: 2px dashed var(--green-emerald); background: var(--green-light); border-radius: 14px; padding: 22px; margin: 20px 0; }
+    .confirm-box { text-align: center; padding: 20px 10px; }
+    .confirm-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--green-light); color: var(--green-emerald); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 20px; }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: rgba(7, 41, 31, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      max-width: 540px;
-      width: 100%;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .modal-card h3 {
-      color: var(--green-deep);
-      margin-bottom: 12px;
-      font-size: 1.25rem;
-    }
-
-    .modal-card p {
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(7, 41, 31, 0.65); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal-card { background: var(--white); border-radius: var(--radius); max-width: 540px; width: 100%; padding: 28px; box-shadow: var(--shadow-md); }
+    .modal-card h3 { color: var(--green-deep); margin-bottom: 12px; font-size: 1.25rem; }
+    .modal-card p { color: var(--text-muted); margin-bottom: 22px; }
 
     /* Footer */
-    .site-footer {
-      background: var(--green-deep);
-      color: #d7ebe3;
-      padding: 52px 20px 28px;
-    }
+    .site-footer { background: var(--green-deep); color: #d7ebe3; padding: 52px 20px 28px; }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 36px; }
+    .site-footer h4 { color: var(--white); margin-bottom: 14px; font-size: 1rem; }
+    .site-footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .site-footer a { color: #c6e0d6; text-decoration: none; font-size: 0.92rem; }
+    .site-footer a:hover { color: #f7d674; }
+    .footer-bottom { max-width: 1180px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.86rem; color: #b4d1c6; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 
-    .footer-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 32px;
-      margin-bottom: 36px;
-    }
-
-    .site-footer h4 {
-      color: var(--white);
-      margin-bottom: 14px;
-      font-size: 1rem;
-    }
-
-    .site-footer ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .site-footer a {
-      color: #c6e0d6;
-      text-decoration: none;
-      font-size: 0.92rem;
-    }
-
-    .site-footer a:hover {
-      color: #f7d674;
-    }
-
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.86rem;
-      color: #b4d1c6;
-    }
-
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (max-width: 900px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--white);
-        flex-direction: column;
-        padding: 20px;
-        border-bottom: 1px solid var(--grey-border);
-        box-shadow: var(--shadow-md);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .app-card {
-        padding: 24px 18px;
-      }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--grey-border); box-shadow: var(--shadow-md); }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .app-card { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -909,7 +233,7 @@
     </div>
   </div>
 
-  <!-- MAIN APPLICATION SHELL (Hidden until language is chosen) -->
+  <!-- MAIN APPLICATION SHELL -->
   <div id="app-shell" class="hidden">
     <header class="site-header">
       <div class="nav-wrap">
@@ -958,21 +282,9 @@
             <p data-i18n="about_desc">CARE INTERNATIONAL FUNDS is a nonprofit support and awards initiative designed to guide eligible individuals in Ethiopia through available assistance opportunities and clear, fair application procedures.</p>
           </div>
           <div class="grid-3">
-            <div class="card">
-              <div class="card-icon">★</div>
-              <h3 data-i18n="val1_title">Equal Opportunities</h3>
-              <p data-i18n="val1_desc">We provide a structured, accessible application process so individuals across Ethiopia can present their goals clearly and fairly.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">◈</div>
-              <h3 data-i18n="val2_title">Financial Empowerment</h3>
-              <p data-i18n="val2_desc">Our initiatives focus on helping applicants plan practical steps toward personal stability, education, and community growth.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">✓</div>
-              <h3 data-i18n="val3_title">Integrity &amp; Trust</h3>
-              <p data-i18n="val3_desc">We never request passwords, banking PINs, OTP codes, or activation deposits as part of submitting an application.</p>
-            </div>
+            <div class="card"><div class="card-icon">★</div><h3 data-i18n="val1_title">Equal Opportunities</h3><p data-i18n="val1_desc">We provide a structured, accessible application process so individuals across Ethiopia can present their goals clearly and fairly.</p></div>
+            <div class="card"><div class="card-icon">◈</div><h3 data-i18n="val2_title">Financial Empowerment</h3><p data-i18n="val2_desc">Our initiatives focus on helping applicants plan practical steps toward personal stability, education, and community growth.</p></div>
+            <div class="card"><div class="card-icon">✓</div><h3 data-i18n="val3_title">Integrity &amp; Trust</h3><p data-i18n="val3_desc">We never request passwords, banking PINs, OTP codes, or activation deposits as part of submitting an application.</p></div>
           </div>
         </div>
       </section>
@@ -985,21 +297,9 @@
             <p data-i18n="mission_desc">We believe meaningful support begins with listening to people's needs, reviewing each application responsibly, and fostering long-term resilience across regions.</p>
           </div>
           <div id="programs" class="grid-3">
-            <div class="card">
-              <div class="card-icon">1</div>
-              <h3 data-i18n="prog1_title">Livelihood &amp; Entrepreneurship</h3>
-              <p data-i18n="prog1_desc">Guidance for individuals aiming to start, stabilize, or expand small community-focused income activities.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">2</div>
-              <h3 data-i18n="prog2_title">Education &amp; Skill Growth</h3>
-              <p data-i18n="prog2_desc">Support pathways focused on learning, vocational training, and building future-ready capabilities.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">3</div>
-              <h3 data-i18n="prog3_title">Community Resilience</h3>
-              <p data-i18n="prog3_desc">Assistance opportunities designed to help households overcome immediate challenges and plan ahead.</p>
-            </div>
+            <div class="card"><div class="card-icon">1</div><h3 data-i18n="prog1_title">Livelihood &amp; Entrepreneurship</h3><p data-i18n="prog1_desc">Guidance for individuals aiming to start, stabilize, or expand small community-focused income activities.</p></div>
+            <div class="card"><div class="card-icon">2</div><h3 data-i18n="prog2_title">Education &amp; Skill Growth</h3><p data-i18n="prog2_desc">Support pathways focused on learning, vocational training, and building future-ready capabilities.</p></div>
+            <div class="card"><div class="card-icon">3</div><h3 data-i18n="prog3_title">Community Resilience</h3><p data-i18n="prog3_desc">Assistance opportunities designed to help households overcome immediate challenges and plan ahead.</p></div>
           </div>
         </div>
       </section>
@@ -1012,31 +312,11 @@
             <p data-i18n="how_desc">Complete your application step by step in your preferred language.</p>
           </div>
           <div class="steps-grid">
-            <div class="step-card">
-              <span class="step-num">1</span>
-              <h3 data-i18n="step1_title">Choose your language</h3>
-              <p data-i18n="step1_desc">Select English, Amharic, or Afaan Oromo.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">2</span>
-              <h3 data-i18n="step2_title">Complete the questions</h3>
-              <p data-i18n="step2_desc">Answer five short questions one at a time.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">3</span>
-              <h3 data-i18n="step3_title">Personal information</h3>
-              <p data-i18n="step3_desc">Provide your contact details, region, and background.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">4</span>
-              <h3 data-i18n="step4_title">Review and submit</h3>
-              <p data-i18n="step4_desc">Verify your answers and provide consent.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">5</span>
-              <h3 data-i18n="step5_title">Await assessment</h3>
-              <p data-i18n="step5_desc">Keep your reference number for future follow-up.</p>
-            </div>
+            <div class="step-card"><span class="step-num">1</span><h3 data-i18n="step1_title">Choose your language</h3><p data-i18n="step1_desc">Select English, Amharic, or Afaan Oromo.</p></div>
+            <div class="step-card"><span class="step-num">2</span><h3 data-i18n="step2_title">Complete the questions</h3><p data-i18n="step2_desc">Answer five short questions one at a time.</p></div>
+            <div class="step-card"><span class="step-num">3</span><h3 data-i18n="step3_title">Personal information</h3><p data-i18n="step3_desc">Provide your contact details, region, and background.</p></div>
+            <div class="step-card"><span class="step-num">4</span><h3 data-i18n="step4_title">Review and submit</h3><p data-i18n="step4_desc">Verify your answers and provide consent.</p></div>
+            <div class="step-card"><span class="step-num">5</span><h3 data-i18n="step5_title">Await assessment</h3><p data-i18n="step5_desc">Keep your reference number for future follow-up.</p></div>
           </div>
         </div>
       </section>
@@ -1058,27 +338,9 @@
             <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
           </div>
           <div class="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-btn">
-                <span data-i18n="faq1_q">Is there a fee to submit an application?</span>
-                <span class="faq-sign">+</span>
-              </button>
-              <div class="faq-answer" data-i18n="faq1_a">No. Submitting an application is completely free. Never send passwords, OTPs, banking PINs, or activation deposits.</div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-btn">
-                <span data-i18n="faq2_q">Which country is currently supported?</span>
-                <span class="faq-sign">+</span>
-              </button>
-              <div class="faq-answer" data-i18n="faq2_a">This initial version is exclusively open to applicants residing in Ethiopia.</div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-btn">
-                <span data-i18n="faq3_q">Does submitting mean I have been awarded financial assistance?</span>
-                <span class="faq-sign">+</span>
-              </button>
-              <div class="faq-answer" data-i18n="faq3_a">No. Submission confirms that your application has been received for assessment. The relevant team will contact you if further clarification is needed.</div>
-            </div>
+            <div class="faq-item"><button type="button" class="faq-btn"><span data-i18n="faq1_q">Is there a fee to submit an application?</span><span class="faq-sign">+</span></button><div class="faq-answer" data-i18n="faq1_a">No. Submitting an application is completely free. Never send passwords, OTPs, banking PINs, or activation deposits.</div></div>
+            <div class="faq-item"><button type="button" class="faq-btn"><span data-i18n="faq2_q">Which country is currently supported?</span><span class="faq-sign">+</span></button><div class="faq-answer" data-i18n="faq2_a">This initial version is exclusively open to applicants residing in Ethiopia.</div></div>
+            <div class="faq-item"><button type="button" class="faq-btn"><span data-i18n="faq3_q">Does submitting mean I have been awarded financial assistance?</span><span class="faq-sign">+</span></button><div class="faq-answer" data-i18n="faq3_a">No. Submission confirms that your application has been received for assessment. The relevant team will contact you if further clarification is needed.</div></div>
           </div>
         </div>
       </section>
@@ -1089,15 +351,13 @@
             <span class="section-tag" data-i18n="nav_contact">Contact Us</span>
             <h2 data-i18n="contact_title">Ready to Take the Next Step?</h2>
             <p data-i18n="contact_desc">Begin your application online and keep your reference number safe after submission.</p>
-            <div style="margin-top:24px;">
-              <button type="button" class="btn btn-primary btn-lg" data-apply-now data-i18n="btn_apply_now">APPLY NOW</button>
-            </div>
+            <div style="margin-top:24px;"><button type="button" class="btn btn-primary btn-lg" data-apply-now data-i18n="btn_apply_now">APPLY NOW</button></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- MULTI-STEP APPLICATION VIEW -->
+    <!-- MULTI-STEP APPLICATION & VERIFICATION VIEW -->
     <section id="application-view" class="hidden" aria-live="polite">
       <div class="app-card">
         <div class="progress-wrap">
@@ -1105,11 +365,8 @@
             <span id="progress-label">Step 1 of 7</span>
             <span id="progress-percent">14%</span>
           </div>
-          <div class="progress-bar">
-            <div id="progress-fill" class="progress-fill" style="width:14%"></div>
-          </div>
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:14%"></div></div>
         </div>
-
         <div id="app-error" class="error-banner hidden" role="alert"></div>
         <div id="app-step-content"></div>
       </div>
@@ -1117,30 +374,21 @@
 
     <footer class="site-footer">
       <div class="footer-grid">
-        <div>
-          <h4>CARE INTERNATIONAL FUNDS</h4>
-          <p data-i18n="footer_about">A nonprofit support and awards initiative initially serving applicants across Ethiopia with transparency and care.</p>
-        </div>
-        <div>
-          <h4 data-i18n="footer_links">Quick Links</h4>
-          <ul>
-            <li><a href="#home" data-nav-home data-i18n="nav_home">Home</a></li>
-            <li><a href="#about" data-nav-home data-i18n="nav_about">About Us</a></li>
-            <li><a href="#how-it-works" data-nav-home data-i18n="nav_how">How It Works</a></li>
-            <li><a href="#faq" data-nav-home data-i18n="faq_tag">FAQ</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 data-i18n="footer_legal">Legal &amp; Privacy</h4>
-          <ul>
-            <li><a href="#privacy" data-legal="privacy" data-i18n="privacy_link">Privacy Policy</a></li>
-            <li><a href="#terms" data-legal="terms" data-i18n="terms_link">Terms of Service</a></li>
-          </ul>
-        </div>
+        <div><h4>CARE INTERNATIONAL FUNDS</h4><p data-i18n="footer_about">A nonprofit support and awards initiative initially serving applicants across Ethiopia with transparency and care.</p></div>
+        <div><h4 data-i18n="footer_links">Quick Links</h4><ul>
+          <li><a href="#home" data-nav-home data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" data-nav-home data-i18n="nav_about">About Us</a></li>
+          <li><a href="#how-it-works" data-nav-home data-i18n="nav_how">How It Works</a></li>
+          <li><a href="#faq" data-nav-home data-i18n="faq_tag">FAQ</a></li>
+        </ul></div>
+        <div><h4 data-i18n="footer_legal">Legal &amp; Privacy</h4><ul>
+          <li><a href="#privacy" data-legal="privacy" data-i18n="privacy_link">Privacy Policy</a></li>
+          <li><a href="#terms" data-legal="terms" data-i18n="terms_link">Terms of Service</a></li>
+        </ul></div>
       </div>
       <div class="footer-bottom">
         <span>© 2027 CARE INTERNATIONAL FUNDS – Ethiopia</span>
-        <span data-i18n="footer_note">Ethiopia (Version 1.0)</span>
+        <span data-i18n="footer_note">Ethiopia (Version 1.2)</span>
       </div>
     </footer>
   </div>
@@ -1156,6 +404,9 @@
 
   <script>
     (function () {
+      // Populate with filenames uploaded to public/ once provided by user (no placeholders).
+      const EMAIL_GUIDANCE_IMAGES = [];
+
       const MIN_AGE = 15;
       const MIN_YEAR_OF_BIRTH = 1920;
       const MAX_YEAR_OF_BIRTH = new Date().getFullYear() - MIN_AGE;
@@ -1225,28 +476,40 @@
           faq3_q: 'Does submitting mean I have been awarded financial assistance?', faq3_a: 'No. Submission confirms that your application has been received for assessment. The relevant team will contact you if further clarification is needed.',
           contact_title: 'Ready to Take the Next Step?', contact_desc: 'Begin your application online and keep your reference number safe after submission.',
           footer_about: 'A nonprofit support and awards initiative initially serving applicants across Ethiopia with transparency and care.',
-          footer_links: 'Quick Links', footer_legal: 'Legal & Privacy', privacy_link: 'Privacy Policy', terms_link: 'Terms of Service', footer_note: 'Ethiopia (Version 1.0)',
+          footer_links: 'Quick Links', footer_legal: 'Legal & Privacy', privacy_link: 'Privacy Policy', terms_link: 'Terms of Service', footer_note: 'Ethiopia (Version 1.2)',
           privacy_notice: 'Your personal information is collected solely for reviewing your application and contacting you if additional clarification is required. It is stored securely and never exposed publicly.',
           terms_notice: 'Submitting an application does not guarantee selection or financial assistance. All applicants must provide truthful information.',
           btn_back: 'Back', btn_continue: 'Continue', btn_submit: 'Submit Application', btn_submitting: 'Submitting...',
-          btn_edit: 'Edit', btn_home: 'Return to Homepage', btn_close: 'Close',
+          btn_edit: 'Edit', btn_home: 'Return to Homepage', btn_close: 'Close', btn_refresh: 'Refresh Status',
+          btn_resubmit: 'Save & Resubmit for Review', btn_upload_ss: 'Upload Screenshot',
           step_label: 'Step {current} of {total}', q_label: 'Question {num} of {total}',
           err_required: 'Please complete this field before continuing.',
+          err_email: 'Please enter a valid email address.',
+          err_phone: 'Please enter a valid Telegram-registered phone number (e.g., +251911223344).',
           err_personal: 'Please fill in all required personal information fields accurately.',
           err_consent: 'You must agree to the privacy notice and consent before submitting.',
           err_network: 'Could not reach the server. Please check your connection and try again.',
+          err_screenshot: 'Please select a PNG, JPG, or WEBP screenshot image (max 5 MB).',
           personal_title: 'Personal Information', personal_desc: 'Provide accurate details for your application record (Ethiopia only).',
-          lbl_name: 'Full Name *', lbl_telegram: 'Telegram Contact Number *', lbl_yob: 'Year of Birth *',
-          lbl_country: 'Country', lbl_region: 'Region *', lbl_region_ph: 'Select your region',
+          lbl_name: 'Full Name *', lbl_email: 'Email Address *', lbl_telegram: 'Telegram-Registered Phone Number *',
+          telegram_important: 'IMPORTANT: Please provide the phone number registered with your Telegram account. Our support team may need to contact you through Telegram to communicate important information.',
+          lbl_yob: 'Year of Birth *', lbl_country: 'Country', lbl_region: 'Region *', lbl_region_ph: 'Select your region',
           lbl_income: 'Monthly Income (ETB) *', lbl_occupation: 'Occupation / Job *', lbl_occ_ph: 'Select your occupation',
           lbl_occ_other: 'Please specify your occupation *',
           review_title: 'Review Your Application', review_desc: 'Please check all your information carefully before submitting.',
           review_q_section: 'Questionnaire Answers', review_p_section: 'Personal Information',
           consent_text: 'I confirm that the information I have provided is accurate to the best of my knowledge, and I consent to CARE INTERNATIONAL FUNDS processing my application data confidentially for assessment purposes.',
-          confirm_title: 'THANK YOU FOR YOUR APPLICATION!',
-          confirm_desc: 'Your application has been successfully submitted. The relevant team will review the information provided and contact you if additional information or clarification is required.',
+          verify_contact_title: 'Preliminary Contact Verification',
+          verify_contact_desc: 'Your application is under preliminary contact review by an administrator via Telegram. Please keep your reference number and wait for approval before proceeding.',
+          verify_rejected_title: 'Correction Required',
+          verify_rejected_note: 'Please review the administrator feedback below, update your information (especially your Telegram-registered phone number if requested), and resubmit.',
+          email_verify_title: 'VERIFY YOUR EMAIL ADDRESS',
+          email_verify_desc: 'We need to confirm that you have access to the email address provided in your application. Please check your inbox for an official verification message from CARE INTERNATIONAL FUNDS.',
+          email_screenshot_bold: 'Take a screenshot of the Gmail page displaying the congratulations message and upload the screenshot here.',
+          email_guidance_pending: 'Official verification guidance images will be displayed here once provided for this deployment.',
+          complete_title: 'Verification Complete',
+          complete_desc: 'Your screenshot has been received and your verification record has been updated. Note that submitting an application and completing verification does not guarantee qualification or an award.',
           confirm_ref_label: 'Application Reference Number',
-          confirm_note: 'Please save this reference number. Note that submitting an application does not guarantee qualification or an award.',
           opt_yes: 'Yes', opt_no: 'No',
           optional_hint: 'Optional — you may leave this blank or share additional context.'
         },
@@ -1281,30 +544,42 @@
           faq3_q: 'ማመልከት ድጋፍ እንዳገኘሁ ያረጋግጣል?', faq3_a: 'አይ። ማመልከቻዎ ለግምገማ መድረሱን ብቻ ያረጋግጣል።',
           contact_title: 'ቀጣዩን እርምጃ ለመውሰድ ዝግጁ ነዎት?', contact_desc: 'ማመልከቻዎን በመስመር ላይ ይጀምሩ እና የመለያ ቁጥርዎን ይያዙ።',
           footer_about: 'በኢትዮጵያ የሚገኙ አመልካቾችን በግልጽነት እና በእንክብካቤ የሚያገለግል ለትርፍ ያልተቋቋመ ተነሳሽነት።',
-          footer_links: 'ፈጣን አገናኞች', footer_legal: 'ህግ እና ግላዊነት', privacy_link: 'የግላዊነት ፖሊሲ', terms_link: 'የአገልግሎት ውል', footer_note: 'ኢትዮጵያ (ስሪት 1.0)',
+          footer_links: 'ፈጣን አገናኞች', footer_legal: 'ህግ እና ግላዊነት', privacy_link: 'የግላዊነት ፖሊሲ', terms_link: 'የአገልግሎት ውል', footer_note: 'ኢትዮጵያ (ስሪት 1.2)',
           privacy_notice: 'የግል መረጃዎ ማመልከቻዎን ለመገምገም እና አስፈላጊ ሆኖ ሲገኝ እርስዎን ለማግኘት ብቻ ይውላል።',
           terms_notice: 'ማመልከቻ ማስገባት ሽልማት ወይም ድጋፍ ማግኘትን አያረጋግጥም።',
           btn_back: 'ተመለስ', btn_continue: 'ቀጥል', btn_submit: 'ማመልከቻ አስገባ', btn_submitting: 'በማስገባት ላይ...',
-          btn_edit: 'አስተካክል', btn_home: 'ወደ መነሻ ገጽ ተመለስ', btn_close: 'ዝጋ',
+          btn_edit: 'አስተካክል', btn_home: 'ወደ መነሻ ገጽ ተመለስ', btn_close: 'ዝጋ', btn_refresh: 'ሁኔታ አድስ',
+          btn_resubmit: 'አስተካክል እና እንደገና አስገባ', btn_upload_ss: 'ቅጽበታዊ ገጽ እይታ ስቀል',
           step_label: 'እርምጃ {current} ከ {total}', q_label: 'ጥያቄ {num} ከ {total}',
           err_required: 'እባክዎ ከመቀጠልዎ በፊት ይህን መስክ ይሙሉ።',
+          err_email: 'እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።',
+          err_phone: 'እባክዎ ትክክለኛ የቴሌግራም ስልክ ቁጥር ያስገቡ (ለምሳሌ +251911223344)።',
           err_personal: 'እባክዎ ሁሉንም አስፈላጊ የግል መረጃ መስኮች በትክክል ይሙሉ።',
           err_consent: 'ከማስገባትዎ በፊት በግላዊነት ማስታወቂያው መስማማት አለብዎት።',
           err_network: 'ከሰርቨሩ ጋር መገናኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
+          err_screenshot: 'እባክዎ PNG፣ JPG ወይም WEBP ምስል ይምረጡ (ከፍተኛ 5 MB)።',
           personal_title: 'የግል መረጃ', personal_desc: 'ለማመልከቻዎ ትክክለኛ መረጃ ያቅርቡ (ኢትዮጵያ ብቻ)።',
-          lbl_name: 'ሙሉ ስም *', lbl_telegram: 'የቴሌግራም ስልክ ቁጥር *', lbl_yob: 'የትውልድ ዓመት *',
-          lbl_country: 'ሀገር', lbl_region: 'ክልል *', lbl_region_ph: 'ክልልዎን ይምረጡ',
+          lbl_name: 'ሙሉ ስም *', lbl_email: 'የኢሜይል አድራሻ *', lbl_telegram: 'ከቴሌግራም ጋር የተመዘገበ ስልክ ቁጥር *',
+          telegram_important: 'አስፈላጊ: እባክዎ ከቴሌግራም መለያዎ ጋር የተመዘገበውን ስልክ ቁጥር ያስገቡ። የድጋፍ ቡድናችን አስፈላጊ መረጃ ለማድረስ በቴሌግራም ሊያገኝዎት ይችላል።',
+          lbl_yob: 'የትውልድ ዓመት *', lbl_country: 'ሀገር', lbl_region: 'ክልል *', lbl_region_ph: 'ክልልዎን ይምረጡ',
           lbl_income: 'ወርሃዊ ገቢ (ETB) *', lbl_occupation: 'ስራ / ሙያ *', lbl_occ_ph: 'ስራዎን ይምረጡ',
           lbl_occ_other: 'እባክዎ ስራዎን ይግለጹ *',
           review_title: 'ማመልከቻዎን ይገምግሙ', review_desc: 'ከማስገባትዎ በፊት መረጃዎን በጥንቃቄ ያረጋግጡ።',
           review_q_section: 'የጥያቄዎች መልሶች', review_p_section: 'የግል መረጃ',
           consent_text: 'ያቀረብኩት መረጃ ትክክል መሆኑን አረጋግጣለሁ፣ እና CARE INTERNATIONAL FUNDS መረጃዬን በሚስጥር ለግምገማ እንዲጠቀምበት እስማማለሁ።',
-          confirm_title: 'ስለ ማመልከቻዎ እናመሰግናለን!',
-          confirm_desc: 'ማመልከቻዎ በተሳካ ሁኔታ ገብቷል። የሚመለከተው ቡድን መረጃውን ገምግሞ ተጨማሪ ማብራሪያ ካስፈለገ ያገኝዎታል።',
+          verify_contact_title: 'የመጀመሪያ የመገናኛ ማረጋገጫ',
+          verify_contact_desc: 'ማመልከቻዎ በቴሌግራም በአስተዳዳሪ እየተገመገመ ነው። እባክዎ መለያ ቁጥርዎን ይያዙ እና እስኪጸድቅ ይጠብቁ።',
+          verify_rejected_title: 'ማስተካከያ ያስፈልጋል',
+          verify_rejected_note: 'እባክዎ ከዚህ በታች ያለውን የአስተዳዳሪ አስተያየት ይመልከቱ፣ መረጃዎን ያስተካክሉ (በተለይ የቴሌግራም ስልክ ቁጥርን) እና እንደገና ያስገቡ።',
+          email_verify_title: 'የኢሜይል አድራሻዎን ያረጋግጡ',
+          email_verify_desc: 'በማመልከቻዎ ላይ ያስገቡትን የኢሜይል አድራሻ መጠቀም እንደሚችሉ ማረጋገጥ አለብን። እባክዎ ከ CARE INTERNATIONAL FUNDS የተላከውን መልዕክት ይመልከቱ።',
+          email_screenshot_bold: 'የእንኳን ደስ አለዎት መልዕክት የሚያሳየውን የ Gmail ገጽ ቅጽበታዊ ገጽ እይታ ያንሱ እና እዚህ ይስቀሉ።',
+          email_guidance_pending: 'ይፋዊ የማረጋገጫ መመሪያ ምስሎች ሲቀርቡ እዚህ ይታያሉ።',
+          complete_title: 'ማረጋገጫ ተጠናቋል',
+          complete_desc: 'ቅጽበታዊ ገጽ እይታዎ ደርሷል እና የማረጋገጫ መዝገብዎ ተዘምኗል። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
           confirm_ref_label: 'የማመልከቻ መለያ ቁጥር',
-          confirm_note: 'እባክዎ ይህንን መለያ ቁጥር ይያዙ። ማመልከቻ ማስገባት ድጋፍ ማግኘትን አያረጋግጥም።',
           opt_yes: 'አዎ', opt_no: 'አይ',
-          optional_hint: 'አማራጭ — ባዶ መተው ወይም ተጨማሪ መረጃ መጻፍ ይችላሉ።'
+          optional_hint: 'አማራጭ — ባዶ መተው ወይም ተጨማሪ መረጃ መጻፍ ይችላሉ.'
         },
         om: {
           nav_home: 'Fuula Duraa', nav_about: 'Waa’ee Keenya', nav_mission: 'Ergama Keenya', nav_programs: 'Sagantaalee Deeggarsaa',
@@ -1337,103 +612,66 @@
           faq3_q: 'Iyyachuun deeggarsa argachuu mirkaneessaa?', faq3_a: 'Lakki. Iyyannoon keessan madaalliif akka ga’e qofa mirkaneessa.',
           contact_title: 'Tarkaanfii Itti Aanu Fudhachuuf Qophii Dhaa?', contact_desc: 'Iyyannoo keessan toora interneetiitiin jalqabaa.',
           footer_about: 'Inishatiivii bu’aa hin barbaanne kan iyyattoota Itoophiyaa ifaafi kunuunsaan tajaajilu.',
-          footer_links: 'Geessituuwwan', footer_legal: 'Seeraafi Iccitii', privacy_link: 'Imaammata Iccitii', terms_link: 'Haala Tajaajilaa', footer_note: 'Itoophiyaa (Gosa 1.0)',
+          footer_links: 'Geessituuwwan', footer_legal: 'Seeraafi Iccitii', privacy_link: 'Imaammata Iccitii', terms_link: 'Haala Tajaajilaa', footer_note: 'Itoophiyaa (Gosa 1.2)',
           privacy_notice: 'Odeeffannoon keessan madaallii iyyannoo qofaaf iccitiin eegamee hojjetama.',
           terms_notice: 'Iyyannoo galchuun filatamuu yookiin deeggarsa argachuu hin mirkaneessu.',
           btn_back: 'Duubatti', btn_continue: 'Itti Fufi', btn_submit: 'Iyyannoo Galchi', btn_submitting: 'Galchaa jira...',
-          btn_edit: 'Gulaali', btn_home: 'Fuula Duraatti Deebi’i', btn_close: 'Cufi',
+          btn_edit: 'Gulaali', btn_home: 'Fuula Duraatti Deebi’i', btn_close: 'Cufi', btn_refresh: 'Haala Haaromsi',
+          btn_resubmit: 'Sirreessiitii Irra Deebi’ii Galchi', btn_upload_ss: 'Suuraa Galchi',
           step_label: 'Tarkaanfii {current} / {total}', q_label: 'Gaaffii {num} / {total}',
           err_required: 'Mee osoo itti hin fufin bakka kana guutaa.',
+          err_email: 'Mee teessoo imeelii sirrii galchaa.',
+          err_phone: 'Mee lakkoofsa bilbila Telegram sirrii galchaa (fkn +251911223344).',
           err_personal: 'Mee odeeffannoo dhuunfaa barbaachisaa hunda sirriitti guutaa.',
           err_consent: 'Osoo hin galchin imaammata iccitii irratti walii galuu qabdu.',
           err_network: 'Sarvaraan walquunnamuu hin dandeenye. Irra deebi’aa yaalaa.',
+          err_screenshot: 'Mee suuraa PNG, JPG yookiin WEBP filadhaa (hanga 5 MB).',
           personal_title: 'Odeeffannoo Dhuunfaa', personal_desc: 'Odeeffannoo sirrii galchaa (Itoophiyaa qofa).',
-          lbl_name: 'Maqaa Guutuu *', lbl_telegram: 'Lakkoofsa Telegram *', lbl_yob: 'Bara Dhalootaa *',
-          lbl_country: 'Biyya', lbl_region: 'Naannoo *', lbl_region_ph: 'Naannoo keessan filadhaa',
+          lbl_name: 'Maqaa Guutuu *', lbl_email: 'Teessoo Imeelii *', lbl_telegram: 'Lakkoofsa Bilbila Telegram Irratti Galmaa’e *',
+          telegram_important: 'BARBAACHISAA: Mee lakkoofsa bilbila herrega Telegram keessanii waliin walqabate galchaa. Gareen deeggarsaa keenya odeeffannoo barbaachisaa dabarsuuf Telegramiin isin quunnamuu danda’a.',
+          lbl_yob: 'Bara Dhalootaa *', lbl_country: 'Biyya', lbl_region: 'Naannoo *', lbl_region_ph: 'Naannoo keessan filadhaa',
           lbl_income: 'Galii Ji’aa (ETB) *', lbl_occupation: 'Hojii / Ogummaa *', lbl_occ_ph: 'Hojii keessan filadhaa',
           lbl_occ_other: 'Mee hojii keessan ibsaa *',
           review_title: 'Iyyannoo Keessan Mirkaneessaa', review_desc: 'Osoo hin galchin odeeffannoo keessan of eeggannoon ilaalaa.',
           review_q_section: 'Deebii Gaaffilee', review_p_section: 'Odeeffannoo Dhuunfaa',
           consent_text: 'Odeeffannoon ani kenne sirrii ta’uu nan mirkaneessa; CARE INTERNATIONAL FUNDS madaalliif iccitiin akka fayyadamu nan hayyama.',
-          confirm_title: 'IYYANNOO KEESSANIIF GALATOOMAA!',
-          confirm_desc: 'Iyyannoon keessan milkaa’inaan galmeeffameera. Gareen dhimmi ilaallatu ilaalee odeeffannoo dabalataa yoo barbaachise isin quunnama.',
+          verify_contact_title: 'Mirkaneessa Quunnamtii Jalqabaa',
+          verify_contact_desc: 'Iyyannoon keessan Telegramiin bulchaan ilaalaa jira. Lakkoofsa wabii keessanii eegaa hayyama eegaa.',
+          verify_rejected_title: 'Sirreeffamni Barbaachisaadha',
+          verify_rejected_note: 'Yaada bulchaa armaan gadii ilaalaa, odeeffannoo keessan (keessattuu lakkoofsa Telegram) sirreessaa, irra deebi’ii galchaa.',
+          email_verify_title: 'TEESSOO IMEELII KEESSAN MIRKANEESSAA',
+          email_verify_desc: 'Imeelii iyyannoo keessan irratti kennitan argachuu keessan mirkaneessuu qabna. Ergaa mirkaneessaa CARE INTERNATIONAL FUNDS irraa ergame ilaalaa.',
+          email_screenshot_bold: 'Fuula Gmail ergaa baga gammaddanii agarsiisu suuraa kaasuun asitti ol kaa’aa.',
+          email_guidance_pending: 'Suuroonni qajeelfamaa yeroo kennaman asitti mul’atu.',
+          complete_title: 'Mirkaneessi Xumurameera',
+          complete_desc: 'Suuraan keessan ga’eera, galmeen mirkaneessaa keessanis haaromfameera. Iyyannoo galchuun badhaasa hin mirkaneessu.',
           confirm_ref_label: 'Lakkoofsa Wabii Iyyannoo',
-          confirm_note: 'Mee lakkoofsa wabii kana ol kaa’aa. Iyyannoo galchuun badhaasa yookiin deeggarsa hin mirkaneessu.',
           opt_yes: 'Eeyyee', opt_no: 'Lakki',
           optional_hint: 'Filannoo — duwwaa dhiisuu yookiin yaada dabalataa barreessuu dandeessu.'
         }
       };
 
       const QUESTIONNAIRE = [
-        {
-          id: 'q1',
-          type: 'textarea',
-          required: true,
-          text: {
-            en: 'What would you intend to do with the financial support if your application is successful?',
-            am: 'ማመልከቻዎ ተቀባይነት ካገኘ የፋይናንስ ድጋፉን ለምን ለማዋል አስበዋል?',
-            om: 'Iyyannoon keessan yoo milkaa’e deeggarsa maallaqaa maaliif oolchuuf karoorsitu?'
-          }
-        },
-        {
-          id: 'q2',
-          type: 'radio',
-          required: true,
-          text: {
-            en: 'Have you ever received financial assistance or an award from CARE INTERNATIONAL FUNDS before?',
-            am: 'ከዚህ በፊት ከ CARE INTERNATIONAL FUNDS የፋይናንስ ድጋፍ ወይም ሽልማት አግኝተው ያውቃሉ?',
-            om: 'Kanaan dura CARE INTERNATIONAL FUNDS irraa deeggarsa maallaqaa yookiin badhaasa argattanii beektuu?'
-          },
-          options: [
-            { value: 'Yes', key: 'opt_yes' },
-            { value: 'No', key: 'opt_no' }
-          ]
-        },
-        {
-          id: 'q3',
-          type: 'textarea',
-          required: true,
-          text: {
-            en: 'How would receiving this support improve your current situation or contribute to your future goals?',
-            am: 'ይህንን ድጋፍ ማግኘት አሁን ያሉበትን ሁኔታ እንዴት ያሻሽላል ወይም ለወደፊት ግቦችዎ እንዴት አስተዋጽኦ ያደርጋል?',
-            om: 'Deeggarsa kana argachuun haala keessan ammaa akkamitti fooyyessa yookiin kaayyoo boruutiif akkamitti gumaacha?'
-          }
-        },
-        {
-          id: 'q4',
-          type: 'radio',
-          required: true,
-          text: {
-            en: 'How would you describe your current financial situation?',
-            am: 'አሁን ያለዎትን የፋይናንስ ሁኔታ እንዴት ይገልጹታል?',
-            om: 'Haala diinagdee keessan ammaa akkamitti ibsitu?'
-          },
-          options: [
-            { value: 'Struggling to meet basic needs', label: { en: 'Struggling to meet basic needs', am: 'መሰረታዊ ፍላጎቶችን ለማሟላት እየተቸገርኩ ነው', om: 'Fedhii bu’uuraa guuttachuuf rakkachaan jira' } },
-            { value: 'Managing basic needs only', label: { en: 'Managing basic needs only', am: 'መሰረታዊ ፍላጎቶችን ብቻ እያሟላሁ ነው', om: 'Fedhii bu’uuraa qofa guuttachaan jira' } },
-            { value: 'Stable but need support to grow', label: { en: 'Stable but need support to grow', am: 'የተረጋጋ ነገር ግን ለማደግ ድጋፍ ያስፈልገኛል', om: 'Tasgabbaa’aa garuu guddachuuf deeggarsa barbaada' } },
-            { value: 'Temporarily affected by hardship', label: { en: 'Temporarily affected by hardship', am: 'በጊዜያዊ ችግር ተጎድቻለሁ', om: 'Yeroof rakkoon na mudateera' } }
-          ]
-        },
-        {
-          id: 'q5',
-          type: 'textarea',
-          required: false,
-          text: {
-            en: 'Is there anything else you would like the organization to know when reviewing your application?',
-            am: 'ማመልከቻዎ በሚገመገምበት ጊዜ ድርጅቱ እንዲያውቀው የሚፈልጉት ተጨማሪ ነገር አለ?',
-            om: 'Yeroo iyyannoon keessan ilaalamu dhaabbatichi akka beeku kan barbaaddan wanti biraan jiraa?'
-          }
-        }
+        { id: 'q1', type: 'textarea', required: true, text: { en: 'What would you intend to do with the financial support if your application is successful?', am: 'ማመልከቻዎ ተቀባይነት ካገኘ የፋይናንስ ድጋፉን ለምን ለማዋል አስበዋል?', om: 'Iyyannoon keessan yoo milkaa’e deeggarsa maallaqaa maaliif oolchuuf karoorsitu?' } },
+        { id: 'q2', type: 'radio', required: true, text: { en: 'Have you ever received financial assistance or an award from CARE INTERNATIONAL FUNDS before?', am: 'ከዚህ በፊት ከ CARE INTERNATIONAL FUNDS የፋይናንስ ድጋፍ ወይም ሽልማት አግኝተው ያውቃሉ?', om: 'Kanaan dura CARE INTERNATIONAL FUNDS irraa deeggarsa maallaqaa yookiin badhaasa argattanii beektuu?' }, options: [{ value: 'Yes', key: 'opt_yes' }, { value: 'No', key: 'opt_no' }] },
+        { id: 'q3', type: 'textarea', required: true, text: { en: 'How would receiving this support improve your current situation or contribute to your future goals?', am: 'ይህንን ድጋፍ ማግኘት አሁን ያሉበትን ሁኔታ እንዴት ያሻሽላል ወይም ለወደፊት ግቦችዎ እንዴት አስተዋጽኦ ያደርጋል?', om: 'Deeggarsa kana argachuun haala keessan ammaa akkamitti fooyyessa yookiin kaayyoo boruutiif akkamitti gumaacha?' } },
+        { id: 'q4', type: 'radio', required: true, text: { en: 'How would you describe your current financial situation?', am: 'አሁን ያለዎትን የፋይናንስ ሁኔታ እንዴት ይገልጹታል?', om: 'Haala diinagdee keessan ammaa akkamitti ibsitu?' }, options: [
+          { value: 'Struggling to meet basic needs', label: { en: 'Struggling to meet basic needs', am: 'መሰረታዊ ፍላጎቶችን ለማሟላት እየተቸገርኩ ነው', om: 'Fedhii bu’uuraa guuttachuuf rakkachaan jira' } },
+          { value: 'Managing basic needs only', label: { en: 'Managing basic needs only', am: 'መሰረታዊ ፍላጎቶችን ብቻ እያሟላሁ ነው', om: 'Fedhii bu’uuraa qofa guuttachaan jira' } },
+          { value: 'Stable but need support to grow', label: { en: 'Stable but need support to grow', am: 'የተረጋጋ ነገር ግን ለማደግ ድጋፍ ያስፈልገኛል', om: 'Tasgabbaa’aa garuu guddachuuf deeggarsa barbaada' } },
+          { value: 'Temporarily affected by hardship', label: { en: 'Temporarily affected by hardship', am: 'በጊዜያዊ ችግር ተጎድቻለሁ', om: 'Yeroof rakkoon na mudateera' } }
+        ] },
+        { id: 'q5', type: 'textarea', required: false, text: { en: 'Is there anything else you would like the organization to know when reviewing your application?', am: 'ማመልከቻዎ በሚገመገምበት ጊዜ ድርጅቱ እንዲያውቀው የሚፈልጉት ተጨማሪ ነገር አለ?', om: 'Yeroo iyyannoon keessan ilaalamu dhaabbatichi akka beeku kan barbaaddan wanti biraan jiraa?' } }
       ];
 
       const state = {
         lang: 'en',
-        step: 0,
+        step: 0, // 0..4 questions, 5 personal, 6 review, 7 verification portal
         submitting: false,
         answers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
         personal: {
           fullName: '',
+          email: '',
           telegramNumber: '',
           yearOfBirth: '',
           country: 'ETHIOPIA',
@@ -1444,7 +682,11 @@
         },
         consent: false,
         honeypot: '',
-        referenceNumber: ''
+        referenceNumber: '',
+        accessToken: '',
+        applicationRecord: null,
+        guidanceConfirmed: false,
+        editModeAfterRejection: false
       };
 
       function t(key) {
@@ -1458,6 +700,25 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || '').trim());
+      }
+
+      function isValidPhone(val) {
+        const cleaned = String(val || '').trim();
+        return /^\+?[0-9\s\-()]{7,20}$/.test(cleaned) && cleaned.replace(/\D/g, '').length >= 7;
+      }
+
+      function saveSession() {
+        try {
+          sessionStorage.setItem('cif_lang', state.lang);
+          if (state.referenceNumber && state.accessToken) {
+            sessionStorage.setItem('cif_ref', state.referenceNumber);
+            sessionStorage.setItem('cif_tok', state.accessToken);
+          }
+        } catch (_e) {}
       }
 
       function applyTranslations() {
@@ -1476,11 +737,7 @@
 
       function selectLanguage(lang) {
         state.lang = I18N[lang] ? lang : 'en';
-        try {
-          sessionStorage.setItem('cif_lang', state.lang);
-        } catch (_e) {
-          // Ignore storage restrictions
-        }
+        saveSession();
         document.getElementById('language-gate').classList.add('hidden');
         document.getElementById('app-shell').classList.remove('hidden');
         applyTranslations();
@@ -1493,10 +750,7 @@
         document.getElementById('nav-links').classList.remove('open');
         if (targetId && targetId !== '#home') {
           const el = document.querySelector(targetId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-            return;
-          }
+          if (el) { el.scrollIntoView({ behavior: 'smooth' }); return; }
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1505,7 +759,9 @@
         document.getElementById('homepage-view').classList.add('hidden');
         document.getElementById('application-view').classList.remove('hidden');
         document.getElementById('nav-links').classList.remove('open');
-        if (state.step === 7) {
+        if (state.referenceNumber && state.accessToken && state.applicationRecord && state.applicationRecord.status !== 'EMAIL_VERIFIED') {
+          state.step = 7;
+        } else if (state.step === 7) {
           state.step = 0;
           state.answers = { q1: '', q2: '', q3: '', q4: '', q5: '' };
           state.consent = false;
@@ -1516,10 +772,8 @@
 
       function openLegalModal(type) {
         const modal = document.getElementById('legal-modal');
-        document.getElementById('legal-modal-title').textContent =
-          type === 'terms' ? t('terms_link') : t('privacy_link');
-        document.getElementById('legal-modal-body').textContent =
-          type === 'terms' ? t('terms_notice') : t('privacy_notice');
+        document.getElementById('legal-modal-title').textContent = type === 'terms' ? t('terms_link') : t('privacy_link');
+        document.getElementById('legal-modal-body').textContent = type === 'terms' ? t('terms_notice') : t('privacy_notice');
         modal.classList.remove('hidden');
       }
 
@@ -1529,30 +783,36 @@
 
       function showError(msg) {
         const box = document.getElementById('app-error');
-        if (!msg) {
-          box.classList.add('hidden');
-          box.textContent = '';
-        } else {
-          box.textContent = msg;
-          box.classList.remove('hidden');
+        if (!msg) { box.classList.add('hidden'); box.textContent = ''; }
+        else { box.textContent = msg; box.classList.remove('hidden'); }
+      }
+
+      async function fetchApplicationStatus() {
+        if (!state.referenceNumber || !state.accessToken) return;
+        const url = `/api/applications/${encodeURIComponent(state.referenceNumber)}?token=${encodeURIComponent(state.accessToken)}`;
+        const res = await fetch(url);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success && data.application) {
+          state.applicationRecord = data.application;
+          if (data.application.personal) {
+            state.personal = Object.assign({}, state.personal, data.application.personal);
+          }
         }
       }
 
       function renderAppStep() {
         showError('');
-        const totalSteps = QUESTIONNAIRE.length + 2;
+        const totalSteps = 8;
         const displayStep = Math.min(state.step + 1, totalSteps);
-        const pct = state.step === 7 ? 100 : Math.round((displayStep / totalSteps) * 100);
+        const pct = Math.round((displayStep / totalSteps) * 100);
 
-        document.getElementById('progress-label').textContent =
-          state.step === 7
-            ? t('confirm_title')
-            : t('step_label').replace('{current}', displayStep).replace('{total}', totalSteps);
+        document.getElementById('progress-label').textContent = t('step_label').replace('{current}', displayStep).replace('{total}', totalSteps);
         document.getElementById('progress-percent').textContent = pct + '%';
         document.getElementById('progress-fill').style.width = pct + '%';
 
         const container = document.getElementById('app-step-content');
 
+        // Steps 0..4: Sequential Questionnaire
         if (state.step < QUESTIONNAIRE.length) {
           const q = QUESTIONNAIRE[state.step];
           const qHeading = q.text[state.lang] || q.text.en;
@@ -1560,37 +820,22 @@
           let fieldHtml = '';
 
           if (q.type === 'textarea') {
-            fieldHtml =
-              '<div class="form-group">' +
-              '<textarea id="q-input" class="form-control" maxlength="1500" placeholder="' +
-              (q.required ? '' : escapeHtml(t('optional_hint'))) +
-              '">' + escapeHtml(currentVal) + '</textarea>' +
-              '</div>';
-          } else if (q.type === 'radio') {
+            fieldHtml = '<div class="form-group"><textarea id="q-input" class="form-control" maxlength="1500" placeholder="' + (q.required ? '' : escapeHtml(t('optional_hint'))) + '">' + escapeHtml(currentVal) + '</textarea></div>';
+          } else {
             fieldHtml = '<div class="radio-group">' + q.options.map((opt) => {
               const label = opt.key ? t(opt.key) : (opt.label[state.lang] || opt.label.en);
               const checked = currentVal === opt.value ? 'checked' : '';
               const selectedCls = currentVal === opt.value ? 'selected' : '';
-              return (
-                '<label class="radio-option ' + selectedCls + '">' +
-                '<input type="radio" name="q-radio" value="' + escapeHtml(opt.value) + '" ' + checked + ' />' +
-                '<span>' + escapeHtml(label) + '</span>' +
-                '</label>'
-              );
+              return '<label class="radio-option ' + selectedCls + '"><input type="radio" name="q-radio" value="' + escapeHtml(opt.value) + '" ' + checked + ' /><span>' + escapeHtml(label) + '</span></label>';
             }).join('') + '</div>';
           }
 
           container.innerHTML =
-            '<div style="color:var(--green-emerald);font-weight:700;font-size:0.88rem;margin-bottom:6px;">' +
-            escapeHtml(t('q_label').replace('{num}', state.step + 1).replace('{total}', QUESTIONNAIRE.length)) +
-            '</div>' +
+            '<div style="color:var(--green-emerald);font-weight:700;font-size:0.88rem;margin-bottom:6px;">' + escapeHtml(t('q_label').replace('{num}', state.step + 1).replace('{total}', QUESTIONNAIRE.length)) + '</div>' +
             '<h2 class="app-heading">' + escapeHtml(qHeading) + '</h2>' +
             '<p class="app-desc">' + (q.required ? '' : escapeHtml(t('optional_hint'))) + '</p>' +
             fieldHtml +
-            '<div class="form-actions">' +
-            '<button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button>' +
-            '<button type="button" class="btn btn-primary" id="btn-next-q">' + escapeHtml(t('btn_continue')) + '</button>' +
-            '</div>';
+            '<div class="form-actions"><button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button><button type="button" class="btn btn-primary" id="btn-next-q">' + escapeHtml(t('btn_continue')) + '</button></div>';
 
           container.querySelectorAll('input[name="q-radio"]').forEach((input) => {
             input.addEventListener('change', () => {
@@ -1599,77 +844,37 @@
               if (parent) parent.classList.add('selected');
             });
           });
-
           document.getElementById('btn-back').addEventListener('click', goBack);
           document.getElementById('btn-next-q').addEventListener('click', nextFromQuestion);
           return;
         }
 
+        // Step 5: Personal Information (8 mandatory fields)
         if (state.step === QUESTIONNAIRE.length) {
-          const regionOptions = ACTIVE_COUNTRY.regions.map((r) => {
-            const sel = state.personal.region === r.id ? 'selected' : '';
-            return '<option value="' + escapeHtml(r.id) + '" ' + sel + '>' + escapeHtml(r[state.lang] || r.en) + '</option>';
-          }).join('');
-
-          const occOptions = OCCUPATIONS.map((o) => {
-            const sel = state.personal.occupation === o.id ? 'selected' : '';
-            return '<option value="' + escapeHtml(o.id) + '" ' + sel + '>' + escapeHtml(o[state.lang] || o.en) + '</option>';
-          }).join('');
-
+          const regionOptions = ACTIVE_COUNTRY.regions.map((r) => '<option value="' + escapeHtml(r.id) + '" ' + (state.personal.region === r.id ? 'selected' : '') + '>' + escapeHtml(r[state.lang] || r.en) + '</option>').join('');
+          const occOptions = OCCUPATIONS.map((o) => '<option value="' + escapeHtml(o.id) + '" ' + (state.personal.occupation === o.id ? 'selected' : '') + '>' + escapeHtml(o[state.lang] || o.en) + '</option>').join('');
           const showOther = state.personal.occupation === 'Other' ? '' : 'hidden';
 
           container.innerHTML =
             '<h2 class="app-heading">' + escapeHtml(t('personal_title')) + '</h2>' +
             '<p class="app-desc">' + escapeHtml(t('personal_desc')) + '</p>' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-name">' + escapeHtml(t('lbl_name')) + '</label>' +
-            '<input id="p-name" class="form-control" type="text" maxlength="120" autocomplete="name" value="' + escapeHtml(state.personal.fullName) + '" />' +
+            '<div class="form-group"><label class="form-label" for="p-name">' + escapeHtml(t('lbl_name')) + '</label><input id="p-name" class="form-control" type="text" maxlength="120" autocomplete="name" value="' + escapeHtml(state.personal.fullName) + '" /></div>' +
+            '<div class="grid-2">' +
+            '<div class="form-group"><label class="form-label" for="p-email">' + escapeHtml(t('lbl_email')) + '</label><input id="p-email" class="form-control" type="email" maxlength="160" autocomplete="email" placeholder="name@example.com" value="' + escapeHtml(state.personal.email) + '" /></div>' +
+            '<div class="form-group"><label class="form-label" for="p-telegram">' + escapeHtml(t('lbl_telegram')) + '</label><input id="p-telegram" class="form-control" type="tel" maxlength="25" autocomplete="tel" placeholder="+251911223344" value="' + escapeHtml(state.personal.telegramNumber) + '" /><div class="field-note-important">' + escapeHtml(t('telegram_important')) + '</div></div>' +
             '</div>' +
             '<div class="grid-2">' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-telegram">' + escapeHtml(t('lbl_telegram')) + '</label>' +
-            '<input id="p-telegram" class="form-control" type="tel" maxlength="25" autocomplete="tel" placeholder="+2519..." value="' + escapeHtml(state.personal.telegramNumber) + '" />' +
-            '</div>' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-yob">' + escapeHtml(t('lbl_yob')) + '</label>' +
-            '<input id="p-yob" class="form-control" type="number" min="' + MIN_YEAR_OF_BIRTH + '" max="' + MAX_YEAR_OF_BIRTH + '" placeholder="1995" value="' + escapeHtml(state.personal.yearOfBirth) + '" />' +
-            '</div>' +
+            '<div class="form-group"><label class="form-label" for="p-yob">' + escapeHtml(t('lbl_yob')) + '</label><input id="p-yob" class="form-control" type="number" min="' + MIN_YEAR_OF_BIRTH + '" max="' + MAX_YEAR_OF_BIRTH + '" placeholder="1995" value="' + escapeHtml(state.personal.yearOfBirth) + '" /></div>' +
+            '<div class="form-group"><label class="form-label" for="p-country">' + escapeHtml(t('lbl_country')) + '</label><input id="p-country" class="form-control" type="text" readonly value="' + escapeHtml(ACTIVE_COUNTRY.name[state.lang] || 'ETHIOPIA') + '" /></div>' +
             '</div>' +
             '<div class="grid-2">' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-country">' + escapeHtml(t('lbl_country')) + '</label>' +
-            '<input id="p-country" class="form-control" type="text" readonly value="' + escapeHtml(ACTIVE_COUNTRY.name[state.lang] || 'ETHIOPIA') + '" />' +
+            '<div class="form-group"><label class="form-label" for="p-region">' + escapeHtml(t('lbl_region')) + '</label><select id="p-region" class="form-control"><option value="">' + escapeHtml(t('lbl_region_ph')) + '</option>' + regionOptions + '</select></div>' +
+            '<div class="form-group"><label class="form-label" for="p-income">' + escapeHtml(t('lbl_income')) + '</label><input id="p-income" class="form-control" type="number" min="0" step="1" value="' + escapeHtml(state.personal.monthlyIncome) + '" /></div>' +
             '</div>' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-region">' + escapeHtml(t('lbl_region')) + '</label>' +
-            '<select id="p-region" class="form-control">' +
-            '<option value="">' + escapeHtml(t('lbl_region_ph')) + '</option>' +
-            regionOptions +
-            '</select>' +
-            '</div>' +
-            '</div>' +
-            '<div class="grid-2">' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-income">' + escapeHtml(t('lbl_income')) + '</label>' +
-            '<input id="p-income" class="form-control" type="number" min="0" step="1" value="' + escapeHtml(state.personal.monthlyIncome) + '" />' +
-            '</div>' +
-            '<div class="form-group">' +
-            '<label class="form-label" for="p-occ">' + escapeHtml(t('lbl_occupation')) + '</label>' +
-            '<select id="p-occ" class="form-control">' +
-            '<option value="">' + escapeHtml(t('lbl_occ_ph')) + '</option>' +
-            occOptions +
-            '</select>' +
-            '</div>' +
-            '</div>' +
-            '<div id="occ-other-wrap" class="form-group ' + showOther + '">' +
-            '<label class="form-label" for="p-occ-other">' + escapeHtml(t('lbl_occ_other')) + '</label>' +
-            '<input id="p-occ-other" class="form-control" type="text" maxlength="100" value="' + escapeHtml(state.personal.occupationOther) + '" />' +
-            '</div>' +
+            '<div class="form-group"><label class="form-label" for="p-occ">' + escapeHtml(t('lbl_occupation')) + '</label><select id="p-occ" class="form-control"><option value="">' + escapeHtml(t('lbl_occ_ph')) + '</option>' + occOptions + '</select></div>' +
+            '<div id="occ-other-wrap" class="form-group ' + showOther + '"><label class="form-label" for="p-occ-other">' + escapeHtml(t('lbl_occ_other')) + '</label><input id="p-occ-other" class="form-control" type="text" maxlength="100" value="' + escapeHtml(state.personal.occupationOther) + '" /></div>' +
             '<input type="text" id="hp-website" class="hp-field" tabindex="-1" autocomplete="off" value="' + escapeHtml(state.honeypot) + '" />' +
-            '<div class="form-actions">' +
-            '<button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button>' +
-            '<button type="button" class="btn btn-primary" id="btn-next-p">' + escapeHtml(t('btn_continue')) + '</button>' +
-            '</div>';
+            '<div class="form-actions"><button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button><button type="button" class="btn btn-primary" id="btn-next-p">' + escapeHtml(t('btn_continue')) + '</button></div>';
 
           document.getElementById('p-occ').addEventListener('change', (e) => {
             const wrap = document.getElementById('occ-other-wrap');
@@ -1681,113 +886,136 @@
           return;
         }
 
+        // Step 6: Review & Submit / Resubmit
         if (state.step === QUESTIONNAIRE.length + 1) {
-          const qItems = QUESTIONNAIRE.map((q) => {
-            const val = state.answers[q.id] || '—';
-            return (
-              '<div class="review-item">' +
-              '<div class="review-label">' + escapeHtml(q.text[state.lang] || q.text.en) + '</div>' +
-              '<div class="review-val">' + escapeHtml(val) + '</div>' +
-              '</div>'
-            );
-          }).join('');
-
-          const finalOcc = state.personal.occupation === 'Other'
-            ? state.personal.occupationOther
-            : state.personal.occupation;
+          const qItems = QUESTIONNAIRE.map((q) => '<div class="review-item"><div class="review-label">' + escapeHtml(q.text[state.lang] || q.text.en) + '</div><div class="review-val">' + escapeHtml(state.answers[q.id] || '—') + '</div></div>').join('');
+          const finalOcc = state.personal.occupation === 'Other' ? state.personal.occupationOther : state.personal.occupation;
+          const isResubmit = Boolean(state.editModeAfterRejection && state.referenceNumber);
 
           container.innerHTML =
             '<h2 class="app-heading">' + escapeHtml(t('review_title')) + '</h2>' +
             '<p class="app-desc">' + escapeHtml(t('review_desc')) + '</p>' +
-            '<div class="review-section">' +
-            '<div class="review-section-header">' +
-            '<h3>' + escapeHtml(t('review_q_section')) + '</h3>' +
-            '<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-q-btn">' + escapeHtml(t('btn_edit')) + '</button>' +
-            '</div>' +
-            qItems +
-            '</div>' +
-            '<div class="review-section">' +
-            '<div class="review-section-header">' +
-            '<h3>' + escapeHtml(t('review_p_section')) + '</h3>' +
-            '<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-p-btn">' + escapeHtml(t('btn_edit')) + '</button>' +
-            '</div>' +
+            '<div class="review-section"><div class="review-section-header"><h3>' + escapeHtml(t('review_q_section')) + '</h3><button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-q-btn">' + escapeHtml(t('btn_edit')) + '</button></div>' + qItems + '</div>' +
+            '<div class="review-section"><div class="review-section-header"><h3>' + escapeHtml(t('review_p_section')) + '</h3><button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" id="edit-p-btn">' + escapeHtml(t('btn_edit')) + '</button></div>' +
             '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_name')) + '</div><div class="review-val">' + escapeHtml(state.personal.fullName) + '</div></div>' +
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_email')) + '</div><div class="review-val">' + escapeHtml(state.personal.email) + '</div></div>' +
             '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_telegram')) + '</div><div class="review-val">' + escapeHtml(state.personal.telegramNumber) + '</div></div>' +
             '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_yob')) + '</div><div class="review-val">' + escapeHtml(state.personal.yearOfBirth) + '</div></div>' +
             '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_country')) + '</div><div class="review-val">ETHIOPIA</div></div>' +
             '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_region')) + '</div><div class="review-val">' + escapeHtml(state.personal.region) + '</div></div>' +
             '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_income')) + '</div><div class="review-val">' + escapeHtml(state.personal.monthlyIncome) + ' ETB</div></div>' +
-            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_occupation')) + '</div><div class="review-val">' + escapeHtml(finalOcc) + '</div></div>' +
-            '</div>' +
-            '<label class="consent-box">' +
-            '<input type="checkbox" id="consent-check" ' + (state.consent ? 'checked' : '') + ' />' +
-            '<span style="font-size:0.92rem;color:var(--text-dark);">' + escapeHtml(t('consent_text')) + '</span>' +
-            '</label>' +
-            '<div class="form-actions">' +
-            '<button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button>' +
-            '<button type="button" id="submit-btn" class="btn btn-gold" ' + (state.submitting ? 'disabled' : '') + '>' +
-            escapeHtml(state.submitting ? t('btn_submitting') : t('btn_submit')) +
-            '</button>' +
-            '</div>';
+            '<div class="review-item"><div class="review-label">' + escapeHtml(t('lbl_occupation')) + '</div><div class="review-val">' + escapeHtml(finalOcc) + '</div></div></div>' +
+            '<label class="consent-box"><input type="checkbox" id="consent-check" ' + (state.consent ? 'checked' : '') + ' /><span style="font-size:0.92rem;color:var(--text-dark);">' + escapeHtml(t('consent_text')) + '</span></label>' +
+            '<div class="form-actions"><button type="button" class="btn btn-outline" id="btn-back">' + escapeHtml(t('btn_back')) + '</button><button type="button" id="submit-btn" class="btn btn-gold" ' + (state.submitting ? 'disabled' : '') + '>' + escapeHtml(state.submitting ? t('btn_submitting') : (isResubmit ? t('btn_resubmit') : t('btn_submit'))) + '</button></div>';
 
-          document.getElementById('edit-q-btn').addEventListener('click', () => {
-            state.step = 0;
-            renderAppStep();
-          });
-          document.getElementById('edit-p-btn').addEventListener('click', () => {
-            state.step = QUESTIONNAIRE.length;
-            renderAppStep();
-          });
-          document.getElementById('consent-check').addEventListener('change', (e) => {
-            state.consent = e.target.checked;
-          });
+          document.getElementById('edit-q-btn').addEventListener('click', () => { state.step = 0; renderAppStep(); });
+          document.getElementById('edit-p-btn').addEventListener('click', () => { state.step = QUESTIONNAIRE.length; renderAppStep(); });
+          document.getElementById('consent-check').addEventListener('change', (e) => { state.consent = e.target.checked; });
           document.getElementById('btn-back').addEventListener('click', goBack);
-          document.getElementById('submit-btn').addEventListener('click', submitApplication);
+          document.getElementById('submit-btn').addEventListener('click', isResubmit ? resubmitApplication : submitApplication);
           return;
         }
 
-        if (state.step === 7) {
+        // Step 7: Server-Enforced Verification Portal
+        const rec = state.applicationRecord || { status: 'APPLICATION_RECEIVED', rejectionReason: '' };
+        const status = rec.status;
+
+        if (status === 'EMAIL_VERIFIED') {
           container.innerHTML =
-            '<div class="confirm-box">' +
-            '<div class="confirm-icon">✓</div>' +
-            '<h2 class="app-heading">' + escapeHtml(t('confirm_title')) + '</h2>' +
-            '<p class="app-desc">' + escapeHtml(t('confirm_desc')) + '</p>' +
-            '<div style="font-size:0.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">' + escapeHtml(t('confirm_ref_label')) + '</div>' +
+            '<div class="confirm-box"><div class="confirm-icon">✓</div>' +
+            '<h2 class="app-heading">' + escapeHtml(t('complete_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('complete_desc')) + '</p>' +
             '<div class="ref-pill">' + escapeHtml(state.referenceNumber) + '</div>' +
-            '<p class="app-desc" style="max-width:540px;margin:10px auto 28px;">' + escapeHtml(t('confirm_note')) + '</p>' +
-            '<button type="button" class="btn btn-primary btn-lg" id="btn-home-confirm">' + escapeHtml(t('btn_home')) + '</button>' +
-            '</div>';
-          document.getElementById('btn-home-confirm').addEventListener('click', () => {
-            showHomepage('#home');
-          });
+            '<div style="margin-bottom:20px;"><span class="status-badge">EMAIL_VERIFIED</span></div>' +
+            '<button type="button" class="btn btn-primary btn-lg" id="btn-home-done">' + escapeHtml(t('btn_home')) + '</button></div>';
+          document.getElementById('btn-home-done').addEventListener('click', () => showHomepage('#home'));
+          return;
         }
+
+        if (status === 'CONTACT_VERIFICATION_APPROVED' || status === 'EMAIL_VERIFICATION_PENDING' || status === 'EMAIL_VERIFICATION_SENT') {
+          const imagesHtml = EMAIL_GUIDANCE_IMAGES.length
+            ? '<div class="guidance-gallery">' + EMAIL_GUIDANCE_IMAGES.map((fname, idx) => '<img src="/' + encodeURIComponent(fname) + '" alt="Verification guidance ' + (idx + 1) + '" />').join('') + '</div>'
+            : '<div class="info-banner">' + escapeHtml(t('email_guidance_pending')) + '</div>';
+
+          container.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
+            '<span class="ref-pill" style="margin:0;">' + escapeHtml(state.referenceNumber) + '</span>' +
+            '<span class="status-badge">' + escapeHtml(status) + '</span></div>' +
+            '<h2 class="app-heading">' + escapeHtml(t('email_verify_title')) + '</h2>' +
+            '<p class="app-desc">' + escapeHtml(t('email_verify_desc')) + '</p>' +
+            imagesHtml +
+            '<div class="form-actions" style="margin-top:12px;margin-bottom:24px;">' +
+            '<button type="button" class="btn btn-primary" id="btn-continue-email">' + escapeHtml(t('btn_continue')) + '</button></div>' +
+            '<div class="upload-box" id="screenshot-section">' +
+            '<p style="font-size:1rem;color:var(--green-deep);margin-bottom:14px;"><strong>' + escapeHtml(t('email_screenshot_bold')) + '</strong></p>' +
+            '<input type="file" id="screenshot-file" class="form-control" accept="image/png,image/jpeg,image/webp" />' +
+            '<div style="margin-top:14px;"><button type="button" class="btn btn-gold" id="btn-upload-ss">' + escapeHtml(t('btn_upload_ss')) + '</button></div></div>';
+
+          document.getElementById('btn-continue-email').addEventListener('click', () => {
+            state.guidanceConfirmed = true;
+            const sec = document.getElementById('screenshot-section');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          });
+          document.getElementById('btn-upload-ss').addEventListener('click', uploadScreenshot);
+          return;
+        }
+
+        if (status === 'CONTACT_VERIFICATION_REJECTED') {
+          container.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
+            '<span class="ref-pill" style="margin:0;">' + escapeHtml(state.referenceNumber) + '</span>' +
+            '<span class="status-badge" style="background:var(--danger);color:#fff;">CONTACT_VERIFICATION_REJECTED</span></div>' +
+            '<h2 class="app-heading">' + escapeHtml(t('verify_rejected_title')) + '</h2>' +
+            '<div class="error-banner">' + escapeHtml(rec.rejectionReason || t('verify_rejected_note')) + '</div>' +
+            '<p class="app-desc">' + escapeHtml(t('verify_rejected_note')) + '</p>' +
+            '<div class="form-actions"><button type="button" class="btn btn-primary" id="btn-fix-info">' + escapeHtml(t('btn_edit')) + '</button></div>';
+
+          document.getElementById('btn-fix-info').addEventListener('click', () => {
+            state.editModeAfterRejection = true;
+            state.step = QUESTIONNAIRE.length;
+            renderAppStep();
+          });
+          return;
+        }
+
+        // Default: APPLICATION_RECEIVED / CONTACT_VERIFICATION_PENDING
+        container.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
+          '<span class="ref-pill" style="margin:0;">' + escapeHtml(state.referenceNumber) + '</span>' +
+          '<span class="status-badge">' + escapeHtml(status) + '</span></div>' +
+          '<h2 class="app-heading">' + escapeHtml(t('verify_contact_title')) + '</h2>' +
+          '<div class="warn-banner">' + escapeHtml(t('verify_contact_desc')) + '</div>' +
+          '<div class="form-actions"><button type="button" class="btn btn-outline" id="btn-home-wait">' + escapeHtml(t('btn_home')) + '</button><button type="button" class="btn btn-primary" id="btn-refresh-status">' + escapeHtml(t('btn_refresh')) + '</button></div>';
+
+        document.getElementById('btn-home-wait').addEventListener('click', () => showHomepage('#home'));
+        document.getElementById('btn-refresh-status').addEventListener('click', async () => {
+          const btn = document.getElementById('btn-refresh-status');
+          btn.disabled = true;
+          try {
+            await fetchApplicationStatus();
+            renderAppStep();
+          } finally {
+            btn.disabled = false;
+          }
+        });
       }
 
       function goBack() {
-        if (state.step === 0) {
-          showHomepage('#home');
-        } else {
-          state.step -= 1;
-          renderAppStep();
-        }
+        if (state.step === 0) showHomepage('#home');
+        else { state.step -= 1; renderAppStep(); }
       }
 
       function nextFromQuestion() {
         const q = QUESTIONNAIRE[state.step];
         let val = '';
         if (q.type === 'textarea') {
-          const input = document.getElementById('q-input');
-          val = input ? input.value.trim() : '';
-        } else if (q.type === 'radio') {
+          const el = document.getElementById('q-input');
+          val = el ? el.value.trim() : '';
+        } else {
           const checked = document.querySelector('input[name="q-radio"]:checked');
           val = checked ? checked.value : '';
         }
-
-        if (q.required && !val) {
-          showError(t('err_required'));
-          return;
-        }
-
+        if (q.required && !val) { showError(t('err_required')); return; }
         state.answers[q.id] = val;
         state.step += 1;
         renderAppStep();
@@ -1795,6 +1023,7 @@
 
       function nextFromPersonal() {
         const fullName = document.getElementById('p-name').value.trim();
+        const email = document.getElementById('p-email').value.trim();
         const telegramNumber = document.getElementById('p-telegram').value.trim();
         const yearOfBirth = document.getElementById('p-yob').value.trim();
         const region = document.getElementById('p-region').value.trim();
@@ -1805,78 +1034,45 @@
         const hpEl = document.getElementById('hp-website');
         state.honeypot = hpEl ? hpEl.value : '';
 
+        if (!fullName || !region || !occupation || (occupation === 'Other' && !occupationOther)) {
+          showError(t('err_personal')); return;
+        }
+        if (!isValidEmail(email)) { showError(t('err_email')); return; }
+        if (!isValidPhone(telegramNumber)) { showError(t('err_phone')); return; }
+
         const yobNum = Number(yearOfBirth);
         const incNum = Number(monthlyIncome);
-
-        if (
-          !fullName ||
-          telegramNumber.length < 7 ||
-          !yearOfBirth || !Number.isInteger(yobNum) || yobNum < MIN_YEAR_OF_BIRTH || yobNum > MAX_YEAR_OF_BIRTH ||
-          !region ||
-          monthlyIncome === '' || !Number.isFinite(incNum) || incNum < 0 ||
-          !occupation ||
-          (occupation === 'Other' && !occupationOther)
-        ) {
-          showError(t('err_personal'));
-          return;
+        if (!Number.isInteger(yobNum) || yobNum < MIN_YEAR_OF_BIRTH || yobNum > MAX_YEAR_OF_BIRTH || monthlyIncome === '' || !Number.isFinite(incNum) || incNum < 0) {
+          showError(t('err_personal')); return;
         }
 
-        state.personal = {
-          fullName,
-          telegramNumber,
-          yearOfBirth: yobNum,
-          country: 'ETHIOPIA',
-          region,
-          monthlyIncome: incNum,
-          occupation,
-          occupationOther
-        };
-
+        state.personal = { fullName, email, telegramNumber, yearOfBirth: yobNum, country: 'ETHIOPIA', region, monthlyIncome: incNum, occupation, occupationOther };
         state.step += 1;
         renderAppStep();
       }
 
       async function submitApplication() {
         if (state.submitting) return;
-        if (!state.consent) {
-          showError(t('err_consent'));
-          return;
-        }
-
+        if (!state.consent) { showError(t('err_consent')); return; }
         state.submitting = true;
         const btn = document.getElementById('submit-btn');
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = t('btn_submitting');
-        }
+        if (btn) { btn.disabled = true; btn.textContent = t('btn_submitting'); }
         showError('');
 
         try {
           const res = await fetch('/api/applications', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              language: state.lang,
-              answers: state.answers,
-              personal: state.personal,
-              consent: state.consent,
-              website: state.honeypot
-            })
+            body: JSON.stringify({ language: state.lang, answers: state.answers, personal: state.personal, consent: state.consent, website: state.honeypot })
           });
-
-          const rawText = await res.text();
-          let data = {};
-          try {
-            data = rawText ? JSON.parse(rawText) : {};
-          } catch (_parseErr) {
-            data = {};
-          }
-
-          if (!res.ok || !data.success || !data.referenceNumber) {
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success || !data.referenceNumber || !data.accessToken) {
             throw new Error(data.error || t('err_network'));
           }
-
           state.referenceNumber = data.referenceNumber;
+          state.accessToken = data.accessToken;
+          state.applicationRecord = data.application || { status: 'APPLICATION_RECEIVED' };
+          saveSession();
           state.step = 7;
           state.submitting = false;
           renderAppStep();
@@ -1884,77 +1080,105 @@
           state.submitting = false;
           showError(err && err.message ? err.message : t('err_network'));
           const retryBtn = document.getElementById('submit-btn');
-          if (retryBtn) {
-            retryBtn.disabled = false;
-            retryBtn.textContent = t('btn_submit');
-          }
+          if (retryBtn) { retryBtn.disabled = false; retryBtn.textContent = t('btn_submit'); }
         }
       }
 
-      document.querySelectorAll('[data-select-lang]').forEach((btn) => {
-        btn.addEventListener('click', () => selectLanguage(btn.getAttribute('data-select-lang')));
-      });
+      async function resubmitApplication() {
+        if (state.submitting) return;
+        if (!state.consent) { showError(t('err_consent')); return; }
+        state.submitting = true;
+        const btn = document.getElementById('submit-btn');
+        if (btn) { btn.disabled = true; btn.textContent = t('btn_submitting'); }
+        showError('');
 
-      document.getElementById('lang-switcher').addEventListener('change', (e) => {
-        state.lang = I18N[e.target.value] ? e.target.value : 'en';
         try {
-          sessionStorage.setItem('cif_lang', state.lang);
-        } catch (_e) {
-          // Ignore storage restrictions
+          const res = await fetch(`/api/applications/${encodeURIComponent(state.referenceNumber)}/resubmit`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: state.accessToken, language: state.lang, answers: state.answers, personal: state.personal, consent: state.consent })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) throw new Error(data.error || t('err_network'));
+          state.applicationRecord = data.application || { status: 'APPLICATION_RECEIVED' };
+          state.editModeAfterRejection = false;
+          state.step = 7;
+          state.submitting = false;
+          renderAppStep();
+        } catch (err) {
+          state.submitting = false;
+          showError(err && err.message ? err.message : t('err_network'));
+          const retryBtn = document.getElementById('submit-btn');
+          if (retryBtn) { retryBtn.disabled = false; retryBtn.textContent = t('btn_resubmit'); }
         }
-        applyTranslations();
-      });
-
-      document.getElementById('menu-toggle').addEventListener('click', () => {
-        document.getElementById('nav-links').classList.toggle('open');
-      });
-
-      document.querySelectorAll('[data-nav-home]').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          const href = link.getAttribute('href');
-          if (href && href.startsWith('#')) {
-            e.preventDefault();
-            showHomepage(href);
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-apply-now]').forEach((btn) => {
-        btn.addEventListener('click', startApplication);
-      });
-
-      document.querySelectorAll('.faq-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.parentElement;
-          item.classList.toggle('open');
-          const sign = btn.querySelector('.faq-sign');
-          if (sign) sign.textContent = item.classList.contains('open') ? '−' : '+';
-        });
-      });
-
-      document.querySelectorAll('[data-legal]').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          openLegalModal(link.getAttribute('data-legal'));
-        });
-      });
-
-      document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
-      document.getElementById('legal-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'legal-modal') closeLegalModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeLegalModal();
-      });
-
-      try {
-        const saved = sessionStorage.getItem('cif_lang');
-        if (saved && I18N[saved]) {
-          selectLanguage(saved);
-        }
-      } catch (_e) {
-        // Ignore storage restrictions
       }
+
+      async function uploadScreenshot() {
+        const input = document.getElementById('screenshot-file');
+        const file = input && input.files && input.files[0];
+        if (!file) { showError(t('err_screenshot')); return; }
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+          showError(t('err_screenshot')); return;
+        }
+
+        const btn = document.getElementById('btn-upload-ss');
+        btn.disabled = true;
+        showError('');
+
+        try {
+          const formData = new FormData();
+          formData.append('token', state.accessToken);
+          formData.append('screenshot', file);
+
+          const res = await fetch(`/api/applications/${encodeURIComponent(state.referenceNumber)}/screenshot`, {
+            method: 'POST',
+            body: formData
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) throw new Error(data.error || t('err_network'));
+          state.applicationRecord = data.application || { status: 'EMAIL_VERIFIED' };
+          renderAppStep();
+        } catch (err) {
+          showError(err && err.message ? err.message : t('err_network'));
+          const retry = document.getElementById('btn-upload-ss');
+          if (retry) retry.disabled = false;
+        }
+      }
+
+      document.querySelectorAll('[data-select-lang]').forEach((btn) => btn.addEventListener('click', () => selectLanguage(btn.getAttribute('data-select-lang'))));
+      document.getElementById('lang-switcher').addEventListener('change', (e) => { state.lang = I18N[e.target.value] ? e.target.value : 'en'; saveSession(); applyTranslations(); });
+      document.getElementById('menu-toggle').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
+      document.querySelectorAll('[data-nav-home]').forEach((link) => link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) { e.preventDefault(); showHomepage(href); }
+      }));
+      document.querySelectorAll('[data-apply-now]').forEach((btn) => btn.addEventListener('click', startApplication));
+      document.querySelectorAll('.faq-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        const sign = btn.querySelector('.faq-sign');
+        if (sign) sign.textContent = item.classList.contains('open') ? '−' : '+';
+      }));
+      document.querySelectorAll('[data-legal]').forEach((link) => link.addEventListener('click', (e) => { e.preventDefault(); openLegalModal(link.getAttribute('data-legal')); }));
+      document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
+      document.getElementById('legal-modal').addEventListener('click', (e) => { if (e.target.id === 'legal-modal') closeLegalModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLegalModal(); });
+
+      (async function initSession() {
+        try {
+          const savedLang = sessionStorage.getItem('cif_lang');
+          const savedRef = sessionStorage.getItem('cif_ref');
+          const savedTok = sessionStorage.getItem('cif_tok');
+          if (savedLang && I18N[savedLang]) {
+            selectLanguage(savedLang);
+          }
+          if (savedRef && savedTok) {
+            state.referenceNumber = savedRef;
+            state.accessToken = savedTok;
+            await fetchApplicationStatus();
+          }
+        } catch (_e) {}
+      })();
     })();
   </script>
 </body>
