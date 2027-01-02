@@ -36,6 +36,9 @@ const STATUSES = {
   CONTACT_VERIFICATION_REJECTED: 'CONTACT_VERIFICATION_REJECTED',
   EMAIL_VERIFICATION_PENDING: 'EMAIL_VERIFICATION_PENDING',
   EMAIL_VERIFICATION_SENT: 'EMAIL_VERIFICATION_SENT',
+  SCREENSHOT_PENDING_REVIEW: 'SCREENSHOT_PENDING_REVIEW',
+  SCREENSHOT_APPROVED: 'SCREENSHOT_APPROVED',
+  SCREENSHOT_REJECTED: 'SCREENSHOT_REJECTED',
   EMAIL_VERIFIED: 'EMAIL_VERIFIED'
 };
 
@@ -68,7 +71,7 @@ app.use(
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", "'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
         connectSrc: ["'self'"]
       }
     }
@@ -79,15 +82,15 @@ app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 180, standardHeaders: true, legacyHeaders: false });
-const submitLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 20, standardHeaders: true, legacyHeaders: false });
+const submitLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false });
 app.use('/api/', apiLimiter);
 
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (['image/png', 'image/jpeg', 'image/webp'].includes(file.mimetype)) cb(null, true);
-    else cb(new Error('Unsupported screenshot format.'));
+    if (['image/jpeg', 'image/png'].includes(file.mimetype)) cb(null, true);
+    else cb(new Error('Unsupported screenshot format. Only JPG, JPEG, and PNG are allowed.'));
   }
 });
 
@@ -303,14 +306,15 @@ function buildAdminMessage(appRecord) {
 }
 
 function buildAdminKeyboard(referenceNumber, status) {
-  if (status === STATUSES.EMAIL_VERIFIED) {
+  if (status === STATUSES.EMAIL_VERIFIED || status === STATUSES.SCREENSHOT_APPROVED) {
     return { inline_keyboard: [] };
   }
   const rows = [];
   if (
     status !== STATUSES.CONTACT_VERIFICATION_APPROVED &&
     status !== STATUSES.EMAIL_VERIFICATION_SENT &&
-    status !== STATUSES.EMAIL_VERIFICATION_PENDING
+    status !== STATUSES.EMAIL_VERIFICATION_PENDING &&
+    status !== STATUSES.SCREENSHOT_PENDING_REVIEW
   ) {
     rows.push([
       { text: 'Approve Contact', callback_data: `approve:${referenceNumber}` },
@@ -323,12 +327,26 @@ function buildAdminKeyboard(referenceNumber, status) {
   return { inline_keyboard: rows };
 }
 
-async function sendTelegramPhoto(caption, buffer, filename, mimeType) {
+function buildScreenshotKeyboard(referenceNumber) {
+  return {
+    inline_keyboard: [
+      [
+        { text: 'APPROVE SCREENSHOT', callback_data: `ss_approve:${referenceNumber}` },
+        { text: 'REJECT SCREENSHOT', callback_data: `ss_reject:${referenceNumber}` }
+      ]
+    ]
+  };
+}
+
+async function sendTelegramPhotoWithMarkup(caption, buffer, filename, mimeType, replyMarkup) {
   if (!BOT_TOKEN || !CHAT_ID) throw new Error('BOT_TOKEN or CHAT_ID is not configured.');
   const form = new FormData();
   form.append('chat_id', String(CHAT_ID));
   form.append('caption', caption.slice(0, 1000));
   form.append('photo', new Blob([buffer], { type: mimeType }), filename);
+  if (replyMarkup) {
+    form.append('reply_markup', JSON.stringify(replyMarkup));
+  }
 
   const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
     method: 'POST',
@@ -554,30 +572,46 @@ app.post('/api/applications/:reference/screenshot', submitLimiter, upload.single
     const allowedForUpload = new Set([
       STATUSES.CONTACT_VERIFICATION_APPROVED,
       STATUSES.EMAIL_VERIFICATION_PENDING,
-      STATUSES.EMAIL_VERIFICATION_SENT
+      STATUSES.EMAIL_VERIFICATION_SENT,
+      STATUSES.SCREENSHOT_REJECTED
     ]);
     if (!allowedForUpload.has(record.status)) {
       return res.status(409).json({ success: false, error: 'Contact verification must be approved before uploading a screenshot.' });
     }
-    if (!req.file) {
-      return res.status(400).json({ success: false, error: 'Screenshot file is required.' });
+    if (!req.file || !['image/jpeg', 'image/png'].includes(req.file.mimetype)) {
+      return res.status(400).json({ success: false, error: 'Please upload a valid JPG, JPEG, or PNG screenshot (max 5 MB).' });
     }
 
-    const ext = req.file.mimetype === 'image/png' ? 'png' : req.file.mimetype === 'image/webp' ? 'webp' : 'jpg';
+    const ext = req.file.mimetype === 'image/png' ? 'png' : 'jpg';
     const filename = `${ref}-${Date.now()}.${ext}`;
     await fsp.writeFile(path.join(UPLOADS_DIR, filename), req.file.buffer);
 
-    await sendTelegramPhoto(
-      `Email Verification Screenshot\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nEmail: ${record.personal.email}`,
+    const caption = [
+      'EMAIL SCREENSHOT REVIEW REQUEST',
+      `Reference: ${ref}`,
+      `Applicant: ${record.personal.fullName}`,
+      `Email: ${record.personal.email}`,
+      `Telegram: ${record.personal.telegramNumber}`,
+      `Region: ${record.personal.region}`
+    ].join('\n');
+
+    const sentPhoto = await sendTelegramPhotoWithMarkup(
+      caption,
       req.file.buffer,
       filename,
-      req.file.mimetype
+      req.file.mimetype,
+      buildScreenshotKeyboard(ref)
     );
 
     record.screenshot = { filename, uploadedAt: new Date().toISOString() };
-    record.status = STATUSES.EMAIL_VERIFIED;
+    record.rejectionReason = '';
+    record.status = STATUSES.SCREENSHOT_PENDING_REVIEW;
     record.updatedAt = new Date().toISOString();
-    addAudit(record, STATUSES.EMAIL_VERIFIED, 'applicant', `Uploaded Gmail screenshot ${filename}.`);
+    addAudit(record, STATUSES.SCREENSHOT_PENDING_REVIEW, 'applicant', `Uploaded Gmail screenshot ${filename} for review.`);
+
+    if (sentPhoto && sentPhoto.message_id) {
+      storeCache.messageToRef[String(sentPhoto.message_id)] = ref;
+    }
 
     await persistStore();
     return res.json({ success: true, application: sanitizeApplicantView(record) });
@@ -616,7 +650,7 @@ async function handleCallbackQuery(cb) {
     return;
   }
 
-  const match = data.match(/^(approve|reject|emailsent):([A-Z0-9-]+)$/);
+  const match = data.match(/^(approve|reject|emailsent|ss_approve|ss_reject):([A-Z0-9-]+)$/);
   if (!match) {
     if (cbId) {
       await telegramRequest('answerCallbackQuery', {
@@ -646,7 +680,7 @@ async function handleCallbackQuery(cb) {
   }
 
   if (action === 'approve') {
-    if (record.status === STATUSES.EMAIL_VERIFIED) {
+    if (record.status === STATUSES.EMAIL_VERIFIED || record.status === STATUSES.SCREENSHOT_APPROVED) {
       await persistStore();
       await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already verified.' });
       return;
@@ -669,15 +703,16 @@ async function handleCallbackQuery(cb) {
     await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Approved ${ref}` });
     await telegramRequest('sendMessage', {
       chat_id: chatObj.id || CHAT_ID,
-      text: `APPROVED (${new Date().toISOString()})\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nBy: ${actorLabel}\nNext Stage: Email Verification unlocked.`
+      text: `APPROVED (${new Date().toISOString()})\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nBy: ${actorLabel}\nNext Stage: Email Verification Guidance unlocked.`
     });
   } else if (action === 'reject') {
-    if (record.status === STATUSES.EMAIL_VERIFIED) {
+    if (record.status === STATUSES.EMAIL_VERIFIED || record.status === STATUSES.SCREENSHOT_APPROVED) {
       await persistStore();
       await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already verified.' });
       return;
     }
     storeCache.pendingRejections[actorId] = {
+      type: 'contact',
       referenceNumber: ref,
       chatId: chatObj.id || CHAT_ID,
       sourceMessageId: msgObj.message_id || null,
@@ -692,11 +727,6 @@ async function handleCallbackQuery(cb) {
       text: `CORRECTION REASON REQUIRED\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nTelegram Phone: ${record.personal.telegramNumber}\n\nReply to this message with the specific reason/correction needed (or send /cancel).`
     });
   } else if (action === 'emailsent') {
-    if (record.status === STATUSES.EMAIL_VERIFIED) {
-      await persistStore();
-      await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: 'Already verified.' });
-      return;
-    }
     record.status = STATUSES.EMAIL_VERIFICATION_SENT;
     record.updatedAt = new Date().toISOString();
     addAudit(record, STATUSES.EMAIL_VERIFICATION_SENT, `tg:${actorLabel}`, 'Email verification message marked as sent.');
@@ -706,6 +736,56 @@ async function handleCallbackQuery(cb) {
     await telegramRequest('sendMessage', {
       chat_id: chatObj.id || CHAT_ID,
       text: `EMAIL_VERIFICATION_SENT\nReference: ${ref}\nEmail: ${record.personal.email}\nBy: ${actorLabel}`
+    });
+  } else if (action === 'ss_approve') {
+    delete storeCache.pendingRejections[actorId];
+    record.status = STATUSES.EMAIL_VERIFIED;
+    record.rejectionReason = '';
+    record.updatedAt = new Date().toISOString();
+    addAudit(record, STATUSES.SCREENSHOT_APPROVED, `tg:${actorLabel}`, 'Email screenshot approved.');
+
+    if (msgObj.message_id) {
+      await telegramRequest('editMessageReplyMarkup', {
+        chat_id: chatObj.id,
+        message_id: msgObj.message_id,
+        reply_markup: { inline_keyboard: [] }
+      }).catch(() => {});
+    }
+
+    await persistStore();
+    await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Screenshot approved for ${ref}` });
+    await telegramRequest('sendMessage', {
+      chat_id: chatObj.id || CHAT_ID,
+      text: `SCREENSHOT APPROVED (${record.updatedAt})\nReference: ${ref}\nApplicant: ${record.personal.fullName}\nBy: ${actorLabel}`
+    });
+  } else if (action === 'ss_reject') {
+    record.status = STATUSES.SCREENSHOT_REJECTED;
+    record.rejectionReason = 'The uploaded email screenshot could not be verified. Please upload a clear screenshot of the Gmail page containing the message.';
+    record.updatedAt = new Date().toISOString();
+    addAudit(record, STATUSES.SCREENSHOT_REJECTED, `tg:${actorLabel}`, 'Email screenshot rejected.');
+
+    storeCache.pendingRejections[actorId] = {
+      type: 'screenshot',
+      referenceNumber: ref,
+      chatId: chatObj.id || CHAT_ID,
+      sourceMessageId: msgObj.message_id || null,
+      requestedAt: new Date().toISOString()
+    };
+
+    if (msgObj.message_id) {
+      await telegramRequest('editMessageReplyMarkup', {
+        chat_id: chatObj.id,
+        message_id: msgObj.message_id,
+        reply_markup: { inline_keyboard: [] }
+      }).catch(() => {});
+    }
+
+    await persistStore();
+    await telegramRequest('answerCallbackQuery', { callback_query_id: cbId, text: `Screenshot rejected for ${ref}` });
+    await telegramRequest('sendMessage', {
+      chat_id: chatObj.id || CHAT_ID,
+      reply_to_message_id: msgObj.message_id || undefined,
+      text: `SCREENSHOT REJECTED\nReference: ${ref}\nApplicant: ${record.personal.fullName}\n\nOptional: Reply with a specific reason for the applicant (or send /cancel).`
     });
   }
 }
@@ -739,9 +819,24 @@ async function handleAdminMessage(msg) {
     return;
   }
 
-  const reason = text.replace(/^\/reject\s*/i, '').trim() || 'Please verify and correct your Telegram-registered phone number and contact details.';
   const actorLabel = fromObj.username ? `@${fromObj.username}` : actorId;
 
+  if (pending && pending.type === 'screenshot') {
+    const reason = text.replace(/^\/reject\s*/i, '').trim() || record.rejectionReason;
+    record.status = STATUSES.SCREENSHOT_REJECTED;
+    record.rejectionReason = reason;
+    record.updatedAt = new Date().toISOString();
+    addAudit(record, STATUSES.SCREENSHOT_REJECTED, `tg:${actorLabel}`, reason);
+    delete storeCache.pendingRejections[actorId];
+    await persistStore();
+    await telegramRequest('sendMessage', {
+      chat_id: chatObj.id,
+      text: `SCREENSHOT REJECTION REASON SAVED (${record.updatedAt})\nReference: ${ref}\nReason: ${reason}\nBy: ${actorLabel}`
+    });
+    return;
+  }
+
+  const reason = text.replace(/^\/reject\s*/i, '').trim() || 'Please verify and correct your Telegram-registered phone number and contact details.';
   record.status = STATUSES.CONTACT_VERIFICATION_REJECTED;
   record.rejectionReason = reason;
   record.updatedAt = new Date().toISOString();
